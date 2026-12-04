@@ -1,0 +1,43 @@
+name: Delete stale branches
+
+# Manual only. Deletes every remote branch except the default branch and
+# branches with an open pull request. Default is a dry run (list only).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'List only. Set to false to delete.'
+        required: true
+        type: choice
+        default: 'true'
+        options: ['true', 'false']
+
+permissions:
+  contents: read
+
+jobs:
+  prune:
+    if: github.repository == 'ErChulo/ocr-llm-pipeline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Delete branches with no open pull request
+        run: |
+          default=$(gh api "repos/$REPO" --jq .default_branch)
+          open=$(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" --jq '.[].head.ref' | sort -u)
+          count=0
+          for b in $(gh api --paginate "repos/$REPO/branches?per_page=100" --jq '.[].name'); do
+            [ "$b" = "$default" ] && continue
+            if printf '%s\n' "$open" | grep -qxF "$b"; then echo "KEEP (open PR): $b"; continue; fi
+            count=$((count+1))
+            if [ "$DRY_RUN" = "true" ]; then echo "WOULD DELETE: $b"
+            else gh api -X DELETE "repos/$REPO/git/refs/heads/$b" && echo "DELETED: $b"; fi
+          done
+          echo "Branches selected: $count (dry_run=$DRY_RUN)"
