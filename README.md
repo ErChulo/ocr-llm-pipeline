@@ -3,11 +3,11 @@
 [![Build and source tests](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/build.yml)
 [![Offline browser test](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/browser-smoke.yml/badge.svg?branch=main)](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/browser-smoke.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version: beta](https://img.shields.io/badge/version-0.3.0--beta.1-002D72.svg)](CHANGELOG.md)
+[![Version: rc](https://img.shields.io/badge/version-0.3.0--rc.1-002D72.svg)](CHANGELOG.md)
 
 **Offline document OCR, local GGUF language-model extraction, source review and JSON export.**
 
-**Release: `0.3.0-beta.1` — beta, not production-ready.** The project is not authorized to handle protected PBGC participant or plan-case information. Use only entirely fictional test documents unless you obtain explicit agency authorization and the remaining production acceptance gates pass.
+**Release: `0.3.0-rc.1` — software release candidate, not production-ready.** "Software release candidate" means: code frozen, all CI checks green, durable release file with SHA-256. It does **not** mean the eight [production acceptance gates](docs/PRODUCTION_ACCEPTANCE_GATES.md) pass; they remain open. The project is not authorized to handle protected PBGC participant or plan-case information. Use only entirely fictional test documents unless you obtain explicit agency authorization and the remaining production acceptance gates pass.
 
 ## Start here: office end-to-end test
 
@@ -25,14 +25,14 @@ You need **two separate files**. The compiled HTML does **not** contain the GGUF
 
 | File | Where to get it | What you do |
 | --- | --- | --- |
-| Application: `index.html` | [GitHub Actions — Build and source tests](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/build.yml) | Open the **latest successful `main`** run. Under **Artifacts**, download `ocr-llm-pipeline-single-html`. Extract the ZIP to obtain `index.html`. |
+| Application: `index.html` | [GitHub Release `v0.3.0-rc.1`](https://github.com/ErChulo/ocr-llm-pipeline/releases/tag/v0.3.0-rc.1) | Under **Assets**, download `index.html` and `index.html.sha256`. Release assets do not expire. Fallback: the latest successful `main` run of [Build and source tests](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/build.yml) → **Artifacts** → `ocr-llm-pipeline-single-html`. |
 | AI model: `qwen2.5-0.5b-instruct-q4_k_m.gguf` | [Official Qwen2.5-0.5B-Instruct Q4_K_M model file](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/main/qwen2.5-0.5b-instruct-q4_k_m.gguf) | Download the GGUF file separately (approximately 491 MB). No model weights are supplied in the application artifact. |
 
 **Direct model download:** https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf
 
 **Verified model SHA-256 used by CI:** `74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db`.
 
-**Verified application build snapshot:** [successful `main` build run #1206, November 10, 2026](https://github.com/ErChulo/ocr-llm-pipeline/actions/runs/42726864113), commit `d72d1e97`. **GitHub workflow artifacts expire.** If its ZIP is no longer available, return to the general workflow page above and choose a newer successful `main` build. Do not assume a run-specific artifact will remain downloadable indefinitely. The workflow URL and repository checklist are the durable entry points.
+**Verify the application file:** in PowerShell or Command Prompt, run `certutil -hashfile index.html SHA256`. The result must equal the value in `index.html.sha256` from the [release](https://github.com/ErChulo/ocr-llm-pipeline/releases/tag/v0.3.0-rc.1). If it is different, do not open the file. Workflow artifacts expire; the release asset is the durable download.
 
 **Do not use GitHub's Code → Download ZIP as the runnable app.** It downloads source code, not the compiled `index.html`.
 
@@ -50,8 +50,8 @@ If a policy prevents the file transfer, `file://` execution, WebAssembly, or loc
 
 The [clickable checklist](https://github.com/ErChulo/ocr-llm-pipeline/issues/124) gives one checkbox and a Pass condition for every step. The complete instructions are also [stored in Git](docs/OFFICE_TEST_CHECKLIST.md).
 
-1. Open [Build and source tests](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/build.yml). Select a successful **`main`** run. Download the **`ocr-llm-pipeline-single-html`** artifact.
-2. In File Explorer, right-click the ZIP and select **Extract All**. Confirm that `index.html` exists.
+1. Open the [`v0.3.0-rc.1` release](https://github.com/ErChulo/ocr-llm-pipeline/releases/tag/v0.3.0-rc.1). Under **Assets**, download `index.html` and `index.html.sha256`.
+2. Run `certutil -hashfile index.html SHA256`. Confirm that the hash equals the value in `index.html.sha256`.
 3. Download the [official Qwen 0.5B Q4_K_M GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/main/qwen2.5-0.5b-instruct-q4_k_m.gguf) as a **separate** file.
 4. Put `index.html` and the GGUF into an **approved** folder.
 5. Open `index.html` with approved **Edge** or **Chrome**. Confirm that the application appears and the address starts with `file:///`.
@@ -116,7 +116,7 @@ These are **development results on fictional sources**, not independent producti
 
 | Test | What has been measured | Limitation |
 | --- | --- | --- |
-| Source tests and compiled single HTML | [Successful main build](https://github.com/ErChulo/ocr-llm-pipeline/actions/runs/42726864113), **420/420 source tests**, on the verified Nov 10 snapshot. | Build success does not prove managed Windows 11 deployment. |
+| Source tests and compiled single HTML | [Build and source tests](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/build.yml): **429/429 source tests** at `v0.3.0-rc.1`. The release workflow runs the same tests again before it publishes. | Build success does not prove managed Windows 11 deployment. |
 | Offline browser | [Offline Chromium smoke](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/browser-smoke.yml) exercises `file://`, local GGUF and zero external browser requests. | Not the user's office browser, group policy or device. |
 | Integrated fictional scanned PDF | [Integrated raster benchmark](docs/INTEGRATED_RASTER_BROWSER_BENCHMARK.md) reported **48/48 numeric literals** and **22/22 eligible spatial associations** on one corrected, fixed 12-page development fixture. | A different **raw original-JPEG** experiment remains **16/22** (72.73%) spatial association recall. These are distinct cohorts; do not pool. |
 | Actual local instruction model | [Full Playwright workflow](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/full-playwright-acceptance.yml) tested official Qwen 0.5B against a small fictional eight-case set, with **7/8 exact cases** and approximately **93.75% strict micro F1** in specified verified runs. | Model accuracy varies with the cohort; this is not a 100-case blinded holdout. |
@@ -143,7 +143,7 @@ npm test
 npm run build
 ```
 
-The output is `dist/index.html`. GitHub Actions publishes that file as `ocr-llm-pipeline-single-html` when the [build workflow](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/build.yml) succeeds. **The office test uses the artifact**, not these commands or an installer.
+The output is `dist/index.html`. GitHub Actions publishes that file as `ocr-llm-pipeline-single-html` when the [build workflow](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/build.yml) succeeds. A tag `v*` runs the [release workflow](.github/workflows/release.yml): tests, build, SHA-256, and a GitHub Release with `index.html`. **The office test uses the release asset**, not these commands or an installer.
 
 The separate project [`ErChulo/bulk-ocr-studio`](https://github.com/ErChulo/bulk-ocr-studio) is **not modified by this repository**. This app can import supported JSON/JSONC exports from that project.
 
