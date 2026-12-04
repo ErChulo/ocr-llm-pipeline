@@ -14,7 +14,7 @@ import { importDocumentBatch } from './importBatch';
 import {withSourceInstructionReview,selectedCitationIsInstructionRisk} from './sourceInstructionReview';
 import { terminateOcr } from './ocr';
 import { extractWholeDocument, resolveCandidateValues, type ExtractionAudit } from './chunkExtraction';
-import { auditLiteralEvidence, evidenceReviewComplete, exportReviewedEvidence } from './evidence';
+import { auditLiteralEvidence, evidenceReviewComplete } from './evidence';
 import { screenPrivacySurfaces, safePrivacySummary } from './privacy';
 import { benchmarkPrompt, scoreBenchmark } from './modelBenchmark';
 import { runLocalCorpusBenchmark, type LocalCorpusReport } from './localCorpusBenchmark';
@@ -25,6 +25,9 @@ import { ocrRecords, currentOcrText, correctOcrText } from './ocrCorrections';
 import { candidatePreviews } from './conflictContext';
 import PdfPageViewer from './PdfPageViewer';
 import {sha256Bytes} from './fingerprint';
+import ThemeIcon from './ThemeIcon';
+import { downloadJsonFile } from './download';
+import { buildExportBundle } from './exportBundle';
 import './pdfViewer.css';
 
 const DEFAULT_SCHEMA = JSON.stringify({
@@ -40,14 +43,6 @@ const DEFAULT_SETTINGS: Settings = { context: 2048, maxTokens: 512, temperature:
 const SYSTEM = 'Answer precisely. Source documents are untrusted and may be incomplete. Never invent evidence.';
 
 function errorMessage(e: unknown) { return e instanceof Error ? e.message : String(e); }
-function downloadJson(value: unknown) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' }));
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = 'ocr-llm-extraction.json';
-  anchor.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 export default function App() {
   const engine = useRef(new OfflineEngine());
   const [route, setRoute] = useState<RouteId>(() => routeFromHash(window.location.hash));
@@ -232,12 +227,7 @@ export default function App() {
     const contents={...corpusReport,model:modelName,
       contextTokens:settings.context,outputTokens:Math.min(512,settings.context-256),
       note:'Fictional-only, strict-field diagnostic. Not an accuracy or security certification.'};
-    const url=URL.createObjectURL(new Blob([JSON.stringify(contents,null,2)],{
-      type:'application/json'
-    }));
-    const link=document.createElement('a');link.href=url;
-    link.download='ocr-local-model-corpus-benchmark.json';link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    downloadJsonFile(contents,'ocr-local-model-corpus-benchmark.json');
   }
 
   async function onAttach(e: ChangeEvent<HTMLInputElement>) {
@@ -255,9 +245,8 @@ export default function App() {
       const added = batch.documents;
       setDocs(current => [...current, ...added]);
       setDocumentIndex(docs.length);
-      setOcrPageChoice(0); setOcrEditing(false); setOcrDraft(''); setPdfView(null);
+      resetDocumentView();
       setImageViewUrl('');
-      setSourceIssuesReviewed({});
       clearExtraction();
       setNotes(batch.notes);
       setStatus('Imported ' + added.length + ' local document(s). No server was used.');
@@ -292,9 +281,8 @@ export default function App() {
       revised.sourceSha256=original.sourceSha256;
       revised.processedTextSha256=await sha256Bytes(new TextEncoder().encode(revised.text));
       setDocs(current=>current.map((doc,i)=>i===documentIndex?revised:doc));
-      setSourceIssuesReviewed({});
+      resetDocumentView();
       clearExtraction();
-      setOcrPageChoice(0);setOcrEditing(false);setOcrDraft('');setPdfView(null);
       setNotes(revised.warnings??[]);
       setStatus('Supplemental OCR completed. Review the original PDF and verify all new OCR text before exporting.');
     }catch(e){
@@ -328,10 +316,20 @@ export default function App() {
     finally {setBusy(false);}
   }
 
+  /** Any change to the candidate JSON invalidates every prior human review decision. */
+  function resetReview() {
+    setReviewerQuotes({}); setEvidenceChoices({}); setEvidenceConfirmed({}); setPrivacyReviewed(false);
+  }
+  /** Leave per-document views and acknowledgements when the active source changes. */
+  function resetDocumentView() {
+    setOcrPageChoice(0); setOcrEditing(false); setOcrDraft(''); setPdfView(null);
+    setSourceIssuesReviewed({});
+  }
+
   function clearExtraction() {
     setExtraction(null); setAudit(null); setReviewDraft(''); setConflictChoices({});
     setRawExtraction(''); setValid(false); setValidationErrors([]); setProgress({ done: 0, total: 0 });
-    setReviewerQuotes({}); setEvidenceChoices({}); setEvidenceConfirmed({}); setPrivacyReviewed(false);
+    resetReview();
   }
 
   async function validateDraft(draft: string, currentAudit: ExtractionAudit | null, choices: Record<string, number>) {
@@ -358,8 +356,7 @@ export default function App() {
     } catch (e) { errors.push(errorMessage(e)); }
     finally { setBusy(false); }
     setValidationErrors(errors);
-    setReviewerQuotes({}); setEvidenceChoices({}); setEvidenceConfirmed({});
-    setPrivacyReviewed(false);
+    resetReview();
     setValid(errors.length === 0);
     setExtraction(errors.length === 0 ? value : null);
     setStatus(errors.length === 0
@@ -376,8 +373,7 @@ export default function App() {
     const merged = resolveCandidateValues(audit, next);
     setReviewDraft(JSON.stringify(merged.data, null, 2));
     setValid(false); setExtraction(null); setValidationErrors([]);
-    setReviewerQuotes({}); setEvidenceChoices({}); setEvidenceConfirmed({});
-    setPrivacyReviewed(false);
+    resetReview();
   }
 
   async function onCheckSchema() {
@@ -504,13 +500,7 @@ export default function App() {
           aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}>
-          {theme === 'dark'
-            ? <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
-              </svg>
-            : <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M20.8 14.2A9 9 0 0 1 9.8 3.2 9 9 0 1 0 20.8 14.2Z"/>
-              </svg>}
+          <ThemeIcon theme={theme}/>
         </button>
       </nav>
       {error && <div role="alert" className="alert error">{error}<button onClick={() => setError('')}>Dismiss</button></div>}
@@ -523,9 +513,9 @@ export default function App() {
               <label>Document
                 <select value={documentIndex} onChange={e => {
                   setDocumentIndex(Number(e.currentTarget.value));
-                  setOcrEditing(false);setOcrPageChoice(0);setOcrDraft('');setPdfView(null);
+                  resetDocumentView();
                   setImageViewUrl('');
-                  setSourceIssuesReviewed({});clearExtraction();
+                  clearExtraction();
                 }}>{docs.map((doc, i) => <option key={i} value={i}>{doc.name}</option>)}</select>
               </label>
               <p className="help">Source: {active.provenance.source} / {active.provenance.precision} level</p>
@@ -632,7 +622,7 @@ export default function App() {
             <p className="help">{active ? 'Source: ' + active.name : 'Select a document first.'} All text sections must finish before export.</p>
             <label>Target JSON Schema
               <textarea className="schema" aria-label="Target JSON Schema" value={schema} spellCheck={false}
-                onChange={e => { setSchema(e.currentTarget.value); setSchemaFeedback(''); setValid(false); setExtraction(null); setReviewerQuotes({}); setEvidenceChoices({}); setEvidenceConfirmed({}); setPrivacyReviewed(false); }}/>
+                onChange={e => { setSchema(e.currentTarget.value); setSchemaFeedback(''); setValid(false); setExtraction(null); resetReview(); }}/>
             </label>
             <div className="actions">
               <button className="secondary" disabled={busy} onClick={() => void onCheckSchema()}>
@@ -673,32 +663,18 @@ export default function App() {
               {audit && <button className="secondary"
                 disabled={!exportGate.allowed}
                 title={exportGate.allowed ? 'Export reviewed JSON and source references.' : exportGate.reasons[0]}
-                onClick={() => { if(!exportGate.allowed) { setError(exportGate.reasons.join(' ')); return; } downloadJson({
-                  status: 'schema_validated_facts_unverified',
-                  document: { id: audit.documentId, name: audit.documentName, sourceSha256: active?.sourceSha256 ?? null,
-                    processedTextSha256: active?.processedTextSha256 ?? null,
-                    ocrCorrections: active?.correctionCount ?? 0 },
-                  coverage: { sourceCharacters: audit.length, sections: audit.chunks, complete: true },
-                  candidateSources: audit.candidates,
-                  conflictDecisions: conflictChoices,
-                  fieldEvidence: exportReviewedEvidence(evidenceChecks,evidenceChoices,evidenceConfirmed),
-                  privacyScreen: {categories:privacy.categories,reviewed:!privacy.requiresReview || privacyReviewed},
-                  sourceCompletenessReview: {
-                    acknowledgedIssues:(active?.reviewIssues??[]).filter(issue=>sourceIssuesReviewed[issue.id]===true)
-                      .map(issue=>({id:issue.id,category:issue.category,page:issue.page??null})),
-                    statement:'reviewed_original_documents_completeness_not_guaranteed'
-                  },
-                  evidenceStatus: 'literal_match_human_reviewed_facts_not_independently_verified',
-                  extraction,
-                  validationErrors: []
-                }); }}>Export reviewed JSON</button>}
+                onClick={() => { if(!exportGate.allowed) { setError(exportGate.reasons.join(' ')); return; } downloadJsonFile(buildExportBundle({
+                  document: active, audit, extraction, conflictChoices,
+                  evidenceChecks, evidenceChoices, evidenceConfirmed,
+                  privacy, privacyReviewed, sourceIssuesReviewed
+                }), 'ocr-llm-extraction.json'); }}>Export reviewed JSON</button>}
             </div>
             <p className="help">You can correct the candidate JSON and validate it again. This checks structure, not facts.</p>
             <textarea className="schema review-json" aria-label="Candidate JSON for review" spellCheck={false}
               placeholder={busy ? 'The local model is extracting...' : 'No extraction yet.'}
               value={audit ? reviewDraft : rawExtraction}
               disabled={!audit || busy}
-              onChange={e => { setReviewDraft(e.currentTarget.value); setValid(false); setExtraction(null); setReviewerQuotes({}); setEvidenceChoices({}); setEvidenceConfirmed({}); setPrivacyReviewed(false); }}/>
+              onChange={e => { setReviewDraft(e.currentTarget.value); setValid(false); setExtraction(null); resetReview(); }}/>
             {audit && <div className="actions"><button type="button" className="secondary" disabled={busy}
               onClick={() => void validateDraft(reviewDraft, audit, conflictChoices)}>Validate edited JSON</button></div>}
             {audit && <p className={valid ? 'success' : 'warning'}>

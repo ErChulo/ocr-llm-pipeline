@@ -1,6 +1,6 @@
 {
   "name": "ocr-llm-pipeline",
-  "version": "0.3.0-beta.1",
+  "version": "0.3.0-rc.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,16 +9,16 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@hyperjump/json-schema": "1.18.1",
+    "@tesseract.js-data/eng": "1.0.0",
     "@wllama/wllama": "3.8.1",
+    "@wllama/wllama-compat": "3.8.1",
+    "@xmldom/xmldom": "0.9.12",
+    "fflate": "0.8.3",
+    "pdfjs-dist": "6.5.438",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "@wllama/wllama-compat": "3.8.1",
-    "fflate": "0.8.3",
-    "@xmldom/xmldom": "0.9.12",
-    "pdfjs-dist": "6.5.438",
-    "tesseract.js": "7.0.0",
-    "@tesseract.js-data/eng": "1.0.0",
-    "@hyperjump/json-schema": "1.18.0"
+    "tesseract.js": "7.0.0"
   },
   "devDependencies": {
     "@types/node": "22.15.0",
