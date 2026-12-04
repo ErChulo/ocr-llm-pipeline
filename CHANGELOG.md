@@ -6,6 +6,7 @@ Not production-ready. All eight production acceptance gates remain open. Full no
 
 - Added tag-triggered release workflow: tests, build, `index.html` + `index.html.sha256` as durable GitHub Release assets.
 - Pinned GitHub Actions to commit SHAs; read-only default token permissions; removed `generate-lockfile.yml` (direct push to `main`).
+- Pinned CI runners to `ubuntu-24.04` (`ubuntu-latest` = 26.04 broke pinned Playwright browser checks).
 - Benchmark workflows (GGUF, OCR raster, adversarial sweeps) now run on manual dispatch only.
 - Refactored `App.tsx` without behavior change: `src/exportBundle.ts`, `src/download.ts`, `src/ThemeIcon.tsx`; 5 new unit tests (429 total).
 - `@hyperjump/json-schema` 1.18.0 → 1.18.1.
