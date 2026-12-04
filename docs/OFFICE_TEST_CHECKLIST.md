@@ -7,21 +7,22 @@ This document is the permanent, version-controlled instruction copy. Checkbox se
 
 ---
 
-**Purpose:** Test `OCR + LLM Pipeline Studio` on an approved Dell/Windows 11 office laptop using **fictional documents only**. The application remains **0.3.0-beta.1** and is **not authorized for PBGC production data**.
+**Purpose:** Test `OCR + LLM Pipeline Studio` on an approved Dell/Windows 11 office laptop using **fictional documents only**. The application is **0.3.0-rc.1** (software release candidate) and is **not authorized for PBGC production data**.
 
 **How to use:** Open this issue while signed in to GitHub. Select each checkbox after the step succeeds. GitHub saves the checklist. If a step fails, leave it unchecked and add a comment with the exact error text, the browser, and the step number. No sensitive data in comments.
 
 **Download links (stable entry points):**
 
-- **Application:** [Build and source tests — all runs](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/build.yml). Select the **latest successful `main`** run, then **Artifacts → `ocr-llm-pipeline-single-html`**. Extract `index.html`. Do **not** use **Code → Download ZIP**; it contains source, not the built app.
-- **Verified build snapshot (Nov 10, 2026):** [Build run #1206](https://github.com/ErChulo/ocr-llm-pipeline/actions/runs/42726864113), commit `d72d1e97`. **Workflow artifacts expire.** When this artifact is no longer available, use the workflow link above and a newer successful `main` build.
+- **Application:** [GitHub Release `v0.3.0-rc.1`](https://github.com/ErChulo/ocr-llm-pipeline/releases/tag/v0.3.0-rc.1) → **Assets** → `index.html` and `index.html.sha256`. Release assets do not expire. Do **not** use **Code → Download ZIP**; it contains source, not the built app.
+- **Verify the file:** `certutil -hashfile index.html SHA256` must equal the value in `index.html.sha256`. If not equal, stop.
+- **Fallback only:** [Build and source tests](https://github.com/ErChulo/ocr-llm-pipeline/actions/workflows/build.yml) → latest successful `main` run → **Artifacts → `ocr-llm-pipeline-single-html`**. Workflow artifacts expire.
 - **Separate AI model:** [Qwen2.5-0.5B-Instruct Q4_K_M — official model page](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/main/qwen2.5-0.5b-instruct-q4_k_m.gguf). [Direct model download](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf) (~491 MB), file `qwen2.5-0.5b-instruct-q4_k_m.gguf`. Known CI SHA-256: `74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db`.
 - **Printable official guide:** [docs/USER_GUIDE.md](https://github.com/ErChulo/ocr-llm-pipeline/blob/main/docs/USER_GUIDE.md). The built application has **Guide → Office setup → Print / Save PDF**.
 
 ## A. Get the files
 
-- [ ] **01. Download the application ZIP.** Open the build-workflow link above. Select a successful `main` run. Under **Artifacts**, select `ocr-llm-pipeline-single-html`. **Pass:** The ZIP file is in Downloads.
-- [ ] **02. Extract `index.html`.** In File Explorer, right-click the ZIP and select **Extract All**. **Pass:** `index.html` exists.
+- [ ] **01. Download the application.** Open the release link above. Under **Assets**, download `index.html` and `index.html.sha256`. **Pass:** Both files are in Downloads.
+- [ ] **02. Verify `index.html`.** Run `certutil -hashfile index.html SHA256`. **Pass:** The hash equals the value in `index.html.sha256`.
 - [ ] **03. Download the model.** Open the official Qwen model link. Select **Download**. **Pass:** The entire `.gguf` file is present; it is separate from the HTML.
 - [ ] **04. Put both files in an approved folder.** Obtain all required office authorization before download or transfer. Move `index.html` and the model to an approved local folder, such as `OCR-LLM-Test`. **Pass:** You can find both files with File Explorer.
 

@@ -1,13 +1,6 @@
 name: Experimental fictional pension corpus benchmark
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/fictional-corpus-benchmark.yml"
-      - "tests/real-corpus-benchmark.mjs"
-      - "tests/fixtures/syntheticPensionCases.mjs"
-      - "src/syntheticQuality.ts"
   workflow_dispatch:
 
 concurrency:
@@ -19,11 +12,11 @@ permissions:
 
 jobs:
   local-gguf-corpus:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - name: Install locked application and build
@@ -50,7 +43,7 @@ jobs:
         run: node --experimental-strip-types tests/real-corpus-benchmark.mjs
       - name: Upload synthetic-only quality metrics
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: fictional-pension-corpus-metrics
           path: |

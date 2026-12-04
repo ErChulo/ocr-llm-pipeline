@@ -10,9 +10,9 @@ type GuideSection = 'office' | 'workflow';
 const officeSteps = [
   { title: 'Get the application HTML', instructions: [
     'On an internet-connected computer where downloading is permitted, open the GitHub repository ErChulo/ocr-llm-pipeline.',
-    'Open Actions, then Build and source tests. Select a successful run on the main branch.',
-    'Under Artifacts, download ocr-llm-pipeline-single-html. Sign in to GitHub if the artifact requires it.',
-    'Extract the ZIP file. Keep the extracted index.html. Do not use Code > Download ZIP: that contains source code, not the ready-to-open application.'
+    'Open Releases, then the newest release (for example v0.3.0-rc.1). Under Assets, download index.html and index.html.sha256.',
+    'Check the file: run certutil -hashfile index.html SHA256. The result must equal the value in index.html.sha256. If it is different, stop.',
+    'Do not use Code > Download ZIP: that contains source code, not the ready-to-open application.'
   ] },
   { title: 'Get a GGUF model separately', instructions: [
     'Download a compatible GGUF model from an approved, trustworthy model publisher while still on the permitted internet-connected computer.',
