@@ -40,5 +40,11 @@ jobs:
           case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease";; esac
           notes="docs/releases/${GITHUB_REF_NAME}.md"
           test -f "$notes" || { echo "Missing release notes $notes"; exit 1; }
-          gh release create "$GITHUB_REF_NAME" dist/index.html dist/index.html.sha256 \
-            --title "$GITHUB_REF_NAME" --notes-file "$notes" $prerelease --verify-tag
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            # Release already made in the GitHub web UI for this tag: attach the verified build.
+            gh release upload "$GITHUB_REF_NAME" dist/index.html dist/index.html.sha256 --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file "$notes" $prerelease
+          else
+            gh release create "$GITHUB_REF_NAME" dist/index.html dist/index.html.sha256 \
+              --title "$GITHUB_REF_NAME" --notes-file "$notes" $prerelease --verify-tag
+          fi
