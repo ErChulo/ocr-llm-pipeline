@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./bench/ocr-spatial/acceptance*/**)",
+      "Edit(./bench/ocr-spatial/acceptance*/**)",
+      "Write(./bench/ocr-spatial/acceptance*/**)",
+      "Edit(./tests/fixtures/associationMetrics.mjs)",
+      "Read(./node_modules/**)",
+      "Read(./bench/**/*.jpg)",
+      "Read(./package-lock.json)",
+      "Read(./tmp/**/*.png)"
+    ],
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm run build)",
+      "Bash(node --experimental-strip-types tests/*)",
+      "Bash(python3 tools/ocrbench/*)",
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git add*)",
+      "Bash(git commit*)"
+    ]
+  }
+}

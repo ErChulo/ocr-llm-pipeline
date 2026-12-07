@@ -10,7 +10,7 @@ Usage: generate.py OUT_DIR --split dev|acceptance
 import argparse, hashlib, json, math, os, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-FONT_DIR = '/usr/share/fonts/truetype/liberation/'
+FONT_DIR = os.environ.get('OCRBENCH_FONT_DIR', '/usr/share/fonts/truetype/liberation/').rstrip('/\\') + '/'
 FONTS = {'sans': 'LiberationSans-Regular.ttf', 'bold': 'LiberationSans-Bold.ttf',
          'serif': 'LiberationSerif-Regular.ttf', 'mono': 'LiberationMono-Regular.ttf'}
 W = 1100
