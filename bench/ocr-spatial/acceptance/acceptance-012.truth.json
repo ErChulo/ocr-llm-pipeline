@@ -1,0 +1,144 @@
+{
+ "document": "acceptance-012",
+ "family": "kv-stacked",
+ "degradation": "lowres",
+ "rotation": 0,
+ "seed": 5012,
+ "width": 660,
+ "height": 312,
+ "associations": [
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN158999",
+   "valueRect": [
+    36.0,
+    141.6,
+    106.8,
+    151.8
+   ],
+   "labelRect": [
+    36.0,
+    105.0,
+    132.6,
+    118.8
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "09/08/1945",
+   "valueRect": [
+    180.0,
+    141.0,
+    255.0,
+    151.8
+   ],
+   "labelRect": [
+    180.0,
+    105.0,
+    270.0,
+    115.8
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "03/26/2025",
+   "valueRect": [
+    336.0,
+    141.0,
+    411.0,
+    151.8
+   ],
+   "labelRect": [
+    336.0,
+    105.6,
+    489.6,
+    115.8
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 0,
+   "value": "$2,175.22",
+   "valueRect": [
+    498.0,
+    140.4,
+    564.6,
+    153.6
+   ],
+   "labelRect": [
+    498.0,
+    105.0,
+    610.8,
+    118.8
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "11/22/1980",
+   "valueRect": [
+    36.0,
+    243.0,
+    109.8,
+    253.8
+   ],
+   "labelRect": [
+    36.0,
+    207.0,
+    120.0,
+    217.8
+   ],
+   "critical": false
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 0,
+   "value": "28.4",
+   "valueRect": [
+    180.0,
+    243.6,
+    209.4,
+    253.8
+   ],
+   "labelRect": [
+    180.0,
+    207.0,
+    277.2,
+    217.8
+   ],
+   "critical": false
+  },
+  {
+   "field": "status",
+   "section": null,
+   "ordinal": 0,
+   "value": "Vested",
+   "valueRect": [
+    336.0,
+    243.0,
+    381.6,
+    253.8
+   ],
+   "labelRect": [
+    336.0,
+    207.0,
+    463.8,
+    220.8
+   ],
+   "critical": false
+  }
+ ]
+}

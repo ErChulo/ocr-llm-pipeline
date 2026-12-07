@@ -1,0 +1,120 @@
+/**
+ * OCR orchestration for label-value association with measured orientation
+ * and resolution selection. Original page coordinates are preserved: every
+ * box returned is expressed in the pixel frame of the ORIGINAL input image.
+ * Decode, encode, rotate and scale are injected, so the same logic runs in
+ * the browser (canvas) and in the Node test harness.
+ */
+import {associateLabelValues,type Association,type AssociationConfig} from './ocrAssociate.ts';
+import {reorientedBoxToOriginalPixels,type RasterQuarterTurn} from './ocrGeometryRotation.ts';
+import type {MeasuredOcrWord,MeasuredRasterBox} from './ocrSpatial.ts';
+
+export type GrayRaster={width:number;height:number;gray:Uint8ClampedArray};
+export type ImageOps={
+  decode(bytes:Uint8Array):GrayRaster;
+  encode(r:GrayRaster):Uint8Array;
+  rotate(r:GrayRaster,turn:RasterQuarterTurn):GrayRaster;
+  scale(r:GrayRaster,factor:number):GrayRaster;
+  enhance(r:GrayRaster):GrayRaster;
+};
+type OcrWorker={recognize(image:any,opts:any,out:any):Promise<{data:any}>};
+export type PassSummary={turn:RasterQuarterTurn;scale:number;enhanced:boolean;count:number;confidence:number;medianWordHeight:number};
+export type RecognizeResult={
+  status:'associations'|'abstain';
+  reason:string;
+  turn:RasterQuarterTurn|null;
+  scale:number|null;
+  enhanced?:boolean;
+  associations:Association[];
+  passes:PassSummary[];
+};
+export const MIN_ASSOCIATIONS=3;
+/** Mean OCR confidence below this triggers an enhanced re-read. */
+export const WEAK_CONFIDENCE=88;
+/** Text below this measured height is re-read at higher resolution. */
+export const MIN_WORD_HEIGHT_PX=16;
+type Pass=PassSummary&{associations:Association[]};
+
+/** Read pixel size from a baseline or progressive JPEG header. Null if absent. */
+export function jpegSize(b:Uint8Array):{width:number;height:number}|null{
+  if(b.length<4||b[0]!==0xFF||b[1]!==0xD8)return null;
+  let i=2;
+  while(i+9<b.length){
+    if(b[i]!==0xFF){i++;continue;}
+    const m=b[i+1];
+    if(m===0xFF){i++;continue;}
+    if(m===0xD8||m===0x01||(m>=0xD0&&m<=0xD7)){i+=2;continue;}
+    const len=(b[i+2]<<8)|b[i+3];
+    if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC)
+      return {height:(b[i+5]<<8)|b[i+6],width:(b[i+7]<<8)|b[i+8]};
+    i+=2+len;
+  }
+  return null;
+}
+const median=(a:number[])=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.floor(s.length/2)]:0;};
+function backToOriginal(box:MeasuredRasterBox,scale:number,ow:number,oh:number,turn:RasterQuarterTurn){
+  const b={x0:box.x0/scale,y0:box.y0/scale,x1:box.x1/scale,y1:box.y1/scale};
+  const cw=turn===90||turn===270?oh:ow,ch=turn===90||turn===270?ow:oh;
+  b.x1=Math.min(b.x1,cw);b.y1=Math.min(b.y1,ch);
+  return reorientedBoxToOriginalPixels(b,ow,oh,turn);
+}
+export async function recognizeAssociations(args:{
+  worker:OcrWorker;jpeg:Uint8Array;page:number;config:AssociationConfig;
+  orient:boolean;imageOps?:ImageOps;
+  measuredTesseractWords:(blocks:any,w:number,h:number)=>MeasuredOcrWord[];
+}):Promise<RecognizeResult>{
+  const {worker,jpeg,page,config,measuredTesseractWords,imageOps}=args;
+  const raster=imageOps?imageOps.decode(jpeg):null;
+  const size=raster??jpegSize(jpeg);
+  const ow=size?.width as number,oh=size?.height as number;
+  const abstain=(reason:string,passes:PassSummary[]=[]):RecognizeResult=>
+    ({status:'abstain',reason,turn:null,scale:null,associations:[],passes});
+  if(!Number.isSafeInteger(ow)||!Number.isSafeInteger(oh))return abstain('unknown-source-geometry');
+  const run=async(turn:RasterQuarterTurn,scale:number,enh=false):Promise<Pass>=>{
+    let bytes=jpeg,w=ow,h=oh;
+    if(turn!==0||scale!==1||enh){
+      if(!imageOps||!raster)throw new Error('imageOps required');
+      let r=turn===0?raster:imageOps.rotate(raster,turn);
+      if(scale!==1)r=imageOps.scale(r,scale);
+      if(enh)r=imageOps.enhance(r);
+      bytes=imageOps.encode(r);w=r.width;h=r.height;
+    }
+    const {data}=await worker.recognize(bytes,{},{text:true,blocks:true});
+    const words=measuredTesseractWords(data.blocks,w,h);
+    const res=associateLabelValues({page,imageWidth:w,imageHeight:h,words,config});
+    const associations=res.associations.map(a=>({...a,
+      valueBox:backToOriginal(a.valueBox,scale,ow,oh,turn),
+      labelBox:backToOriginal(a.labelBox,scale,ow,oh,turn)}));
+    return {turn,scale,enhanced:enh,count:associations.length,confidence:data.confidence??0,
+      medianWordHeight:median(words.map(x=>x.bbox.y1-x.bbox.y0)),associations};
+  };
+  const better=(a:Pass,b:Pass)=>a.count!==b.count?a.count>b.count:a.confidence>b.confidence;
+  const passes:Pass[]=[await run(0,1)];
+  const summary=()=>passes.map(({associations:_a,...s})=>s);
+  const upright=passes[0];
+  // Resolution normalization: small measured text is re-read at 2x.
+  if(imageOps&&upright.medianWordHeight>0&&upright.medianWordHeight<MIN_WORD_HEIGHT_PX)
+    passes.push(await run(0,2));
+  // Degraded page: weak OCR confidence triggers one enhanced re-read.
+  if(imageOps&&upright.confidence<WEAK_CONFIDENCE){
+    passes.push(await run(0,upright.medianWordHeight>0&&upright.medianWordHeight<MIN_WORD_HEIGHT_PX?2:1,true));
+  }
+  let best=passes.reduce((a,b)=>better(b,a)?b:a);
+  if(best.count>=MIN_ASSOCIATIONS)
+    return {status:'associations',reason:'upright-measured',turn:best.turn,scale:best.scale,enhanced:best.enhanced,
+      associations:best.associations,passes:summary()};
+  if(!args.orient||!imageOps)return abstain('weak-without-orientation-pass',summary());
+  for(const turn of [90,180,270] as RasterQuarterTurn[]){
+    const p=await run(turn,1);passes.push(p);
+    if(imageOps&&p.medianWordHeight>0&&p.medianWordHeight<MIN_WORD_HEIGHT_PX)passes.push(await run(turn,2));
+  }
+  const perTurn=([0,90,180,270] as RasterQuarterTurn[]).map(t=>
+    passes.filter(p=>p.turn===t).reduce((a,b)=>better(b,a)?b:a)).sort((a,b)=>b.count-a.count);
+  best=perTurn[0];
+  const second=perTurn[1];
+  if(best.count<MIN_ASSOCIATIONS)return abstain('no-orientation-reached-minimum-associations',summary());
+  if(second&&second.count>0&&best.count<second.count*1.5)
+    return abstain('competing-orientation-candidates',summary());
+  return {status:'associations',reason:'unique-measured-orientation',turn:best.turn,scale:best.scale,
+    associations:best.associations,passes:summary()};
+}

@@ -1,0 +1,106 @@
+{
+ "document": "dev-033",
+ "family": "repeated-labels",
+ "degradation": "rot90",
+ "rotation": 90,
+ "seed": 1033,
+ "width": 720,
+ "height": 1100,
+ "associations": [
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN347113",
+   "valueRect": [
+    567,
+    420,
+    584,
+    536
+   ],
+   "labelRect": [
+    562,
+    60,
+    585,
+    217
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Single Life Annuity",
+   "ordinal": 0,
+   "value": "$6,294.19",
+   "valueRect": [
+    428,
+    420,
+    450,
+    531
+   ],
+   "labelRect": [
+    426,
+    80,
+    449,
+    259
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Single Life Annuity",
+   "ordinal": 0,
+   "value": "02/27/2025",
+   "valueRect": [
+    375,
+    420,
+    393,
+    545
+   ],
+   "labelRect": [
+    375,
+    80,
+    393,
+    269
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Joint and Survivor Annuity",
+   "ordinal": 0,
+   "value": "$2,723.85",
+   "valueRect": [
+    220,
+    420,
+    242,
+    531
+   ],
+   "labelRect": [
+    218,
+    80,
+    241,
+    259
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Joint and Survivor Annuity",
+   "ordinal": 0,
+   "value": "01/06/2032",
+   "valueRect": [
+    167,
+    420,
+    185,
+    545
+   ],
+   "labelRect": [
+    167,
+    80,
+    185,
+    269
+   ],
+   "critical": true
+  }
+ ]
+}

@@ -1,0 +1,467 @@
+{
+ "document": "dev-022",
+ "family": "borderless-table",
+ "degradation": "lowres",
+ "rotation": 0,
+ "seed": 1022,
+ "width": 660,
+ "height": 350,
+ "associations": [
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN681536",
+   "valueRect": [
+    36.0,
+    130.2,
+    103.8,
+    140.4
+   ],
+   "labelRect": [
+    36.0,
+    93.0,
+    137.4,
+    106.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "05/16/1941",
+   "valueRect": [
+    174.0,
+    130.2,
+    246.0,
+    140.4
+   ],
+   "labelRect": [
+    174.0,
+    93.0,
+    205.8,
+    103.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "12/13/2028",
+   "valueRect": [
+    324.0,
+    130.2,
+    396.0,
+    140.4
+   ],
+   "labelRect": [
+    324.0,
+    93.0,
+    444.6,
+    103.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 0,
+   "value": "$5,368.15",
+   "valueRect": [
+    498.0,
+    129.6,
+    562.2,
+    142.2
+   ],
+   "labelRect": [
+    498.0,
+    93.0,
+    606.0,
+    106.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 1,
+   "value": "PN267029",
+   "valueRect": [
+    36.0,
+    162.6,
+    103.8,
+    172.8
+   ],
+   "labelRect": [
+    36.0,
+    93.0,
+    137.4,
+    106.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 1,
+   "value": "01/11/1948",
+   "valueRect": [
+    174.0,
+    162.6,
+    244.8,
+    172.8
+   ],
+   "labelRect": [
+    174.0,
+    93.0,
+    205.8,
+    103.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": null,
+   "ordinal": 1,
+   "value": "10/21/2030",
+   "valueRect": [
+    324.0,
+    162.6,
+    396.0,
+    172.8
+   ],
+   "labelRect": [
+    324.0,
+    93.0,
+    444.6,
+    103.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 1,
+   "value": "$2,257.88",
+   "valueRect": [
+    498.0,
+    162.0,
+    562.2,
+    174.6
+   ],
+   "labelRect": [
+    498.0,
+    93.0,
+    606.0,
+    106.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 2,
+   "value": "PN775787",
+   "valueRect": [
+    36.0,
+    195.0,
+    103.8,
+    205.2
+   ],
+   "labelRect": [
+    36.0,
+    93.0,
+    137.4,
+    106.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 2,
+   "value": "02/03/1976",
+   "valueRect": [
+    174.0,
+    195.0,
+    246.0,
+    205.2
+   ],
+   "labelRect": [
+    174.0,
+    93.0,
+    205.8,
+    103.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": null,
+   "ordinal": 2,
+   "value": "04/22/2023",
+   "valueRect": [
+    324.0,
+    195.0,
+    396.0,
+    205.2
+   ],
+   "labelRect": [
+    324.0,
+    93.0,
+    444.6,
+    103.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 2,
+   "value": "$8,733.65",
+   "valueRect": [
+    498.0,
+    194.4,
+    562.2,
+    207.0
+   ],
+   "labelRect": [
+    498.0,
+    93.0,
+    606.0,
+    106.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 3,
+   "value": "PN236119",
+   "valueRect": [
+    36.0,
+    227.4,
+    103.2,
+    237.6
+   ],
+   "labelRect": [
+    36.0,
+    93.0,
+    137.4,
+    106.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 3,
+   "value": "11/12/1985",
+   "valueRect": [
+    174.0,
+    227.4,
+    244.8,
+    237.6
+   ],
+   "labelRect": [
+    174.0,
+    93.0,
+    205.8,
+    103.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": null,
+   "ordinal": 3,
+   "value": "11/26/2038",
+   "valueRect": [
+    324.0,
+    227.4,
+    394.8,
+    237.6
+   ],
+   "labelRect": [
+    324.0,
+    93.0,
+    444.6,
+    103.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 3,
+   "value": "$7,262.84",
+   "valueRect": [
+    498.0,
+    226.8,
+    562.2,
+    239.4
+   ],
+   "labelRect": [
+    498.0,
+    93.0,
+    606.0,
+    106.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 4,
+   "value": "PN555324",
+   "valueRect": [
+    36.0,
+    259.8,
+    103.8,
+    270.0
+   ],
+   "labelRect": [
+    36.0,
+    93.0,
+    137.4,
+    106.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 4,
+   "value": "09/03/1947",
+   "valueRect": [
+    174.0,
+    259.8,
+    246.0,
+    270.0
+   ],
+   "labelRect": [
+    174.0,
+    93.0,
+    205.8,
+    103.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": null,
+   "ordinal": 4,
+   "value": "10/07/2030",
+   "valueRect": [
+    324.0,
+    259.8,
+    396.0,
+    270.0
+   ],
+   "labelRect": [
+    324.0,
+    93.0,
+    444.6,
+    103.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 4,
+   "value": "$1,728.27",
+   "valueRect": [
+    498.0,
+    259.2,
+    562.2,
+    271.8
+   ],
+   "labelRect": [
+    498.0,
+    93.0,
+    606.0,
+    106.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 5,
+   "value": "PN927017",
+   "valueRect": [
+    36.0,
+    292.2,
+    103.8,
+    302.4
+   ],
+   "labelRect": [
+    36.0,
+    93.0,
+    137.4,
+    106.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 5,
+   "value": "01/01/1939",
+   "valueRect": [
+    174.0,
+    292.2,
+    246.0,
+    302.4
+   ],
+   "labelRect": [
+    174.0,
+    93.0,
+    205.8,
+    103.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": null,
+   "ordinal": 5,
+   "value": "05/10/2034",
+   "valueRect": [
+    324.0,
+    292.2,
+    396.0,
+    302.4
+   ],
+   "labelRect": [
+    324.0,
+    93.0,
+    444.6,
+    103.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 5,
+   "value": "$3,544.98",
+   "valueRect": [
+    498.0,
+    291.6,
+    562.2,
+    304.2
+   ],
+   "labelRect": [
+    498.0,
+    93.0,
+    606.0,
+    106.2
+   ],
+   "critical": true
+  }
+ ]
+}

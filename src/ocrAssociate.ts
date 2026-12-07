@@ -1,0 +1,290 @@
+/**
+ * General geometry-only label-value association from measured OCR word boxes.
+ * Pure function. No image access, no model, no fixture knowledge.
+ * Every association keeps page, source bounding box, OCR text and confidence.
+ * Ambiguity yields no association (abstention), never a guessed value.
+ */
+import type {MeasuredOcrWord, MeasuredRasterBox} from './ocrSpatial.ts';
+
+export type FieldSpec={
+  field:string;
+  labels:readonly string[];
+  /** Whole-string syntax check for a candidate value. Not a correction. */
+  valuePattern:RegExp;
+  critical?:boolean;
+};
+export type AssociationConfig={
+  fields:readonly FieldSpec[];
+  /** Section headings. A label inherits the nearest heading above it. */
+  sections?:readonly string[];
+};
+export type Association={
+  page:number;
+  field:string;
+  section:string|null;
+  ordinal:number;
+  valueText:string;
+  valueBox:MeasuredRasterBox;
+  confidence:number;
+  labelText:string;
+  labelBox:MeasuredRasterBox;
+  relation:'inline'|'right'|'below'|'table-cell';
+  /** True when the value text matches the field syntax. False means a spatial
+   *  association exists but OCR text is not trustworthy; callers must not accept it. */
+  syntaxValid:boolean;
+};
+export type AssociationResult={
+  status:'associations'|'abstain';
+  reason:string;
+  associations:Association[];
+  /** Labels that were found but produced no value (empty cell or ambiguity). */
+  unresolved:{field:string;reason:string;labelBox:MeasuredRasterBox}[];
+};
+
+type W=MeasuredOcrWord;
+type Line={words:W[];yc:number;h:number;idx:number};
+type Seg={words:W[];line:number;x0:number;x1:number;y0:number;y1:number;text:string};
+const MAX_WORDS=10000;
+/** Fold OCR-confusable glyphs (I, 1, | read for l) so a label survives one such error. */
+const fold=(s:string)=>s.replace(/[i1|]/g,'l');
+const norm=(s:string)=>fold(s.toLowerCase()).replace(/[:;,]+$/,'').replace(/[^a-z0-9.\s/]/g,'').replace(/\s+/g,' ').trim();
+const union=(ws:W[]):MeasuredRasterBox=>({
+  x0:Math.min(...ws.map(w=>w.bbox.x0)),y0:Math.min(...ws.map(w=>w.bbox.y0)),
+  x1:Math.max(...ws.map(w=>w.bbox.x1)),y1:Math.max(...ws.map(w=>w.bbox.y1))
+});
+const hgt=(w:W)=>w.bbox.y1-w.bbox.y0;
+const cy=(w:W)=>(w.bbox.y0+w.bbox.y1)/2;
+const cx=(w:W)=>(w.bbox.x0+w.bbox.x1)/2;
+const median=(a:number[])=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.floor(s.length/2)]:0;};
+function sameRow(a:W,b:W){
+  const ov=Math.min(a.bbox.y1,b.bbox.y1)-Math.max(a.bbox.y0,b.bbox.y0);
+  return ov>0&&ov>=Math.min(hgt(a),hgt(b))*0.4&&
+    Math.abs(cy(a)-cy(b))<=Math.max(hgt(a),hgt(b))*0.6;
+}
+function validWord(w:W,iw:number,ih:number){
+  const b=w?.bbox;
+  return !!b&&typeof w.text==='string'&&w.text.length>0&&w.text.length<=100&&
+    Number.isFinite(w.confidence)&&w.confidence>=0&&w.confidence<=100&&
+    [b.x0,b.y0,b.x1,b.y1].every(Number.isFinite)&&b.x0>=0&&b.y0>=0&&
+    b.x1>b.x0&&b.y1>b.y0&&b.x1<=iw&&b.y1<=ih;
+}
+function clusterLines(words:readonly W[]):Line[]{
+  const sorted=[...words].sort((a,b)=>a.bbox.x0-b.bbox.x0);
+  const lines:W[][]=[];
+  for(const w of sorted){
+    let best=-1,bestGap=Infinity;
+    for(let i=0;i<lines.length;i++){
+      const last=lines[i][lines[i].length-1];
+      if(!sameRow(last,w))continue;
+      const gap=w.bbox.x0-last.bbox.x1;
+      if(gap<-hgt(w)||gap>hgt(w)*60)continue;
+      if(gap<bestGap){bestGap=gap;best=i;}
+    }
+    if(best>=0)lines[best].push(w);else lines.push([w]);
+  }
+  return lines.map(ws=>({words:ws.sort((a,b)=>a.bbox.x0-b.bbox.x0),
+    yc:ws.reduce((s,w)=>s+cy(w),0)/ws.length,h:median(ws.map(hgt)),idx:0}))
+    .sort((a,b)=>a.yc-b.yc).map((l,i)=>({...l,idx:i}));
+}
+function segments(lines:Line[]):Seg[]{
+  const out:Seg[]=[];
+  for(const line of lines){
+    let cur:W[]=[];
+    const flush=()=>{if(cur.length){const b=union(cur);
+      out.push({words:cur,line:line.idx,x0:b.x0,x1:b.x1,y0:b.y0,y1:b.y1,
+        text:cur.map(w=>w.text).join(' ')});cur=[];}};
+    for(const w of line.words){
+      if(cur.length&&w.bbox.x0-cur[cur.length-1].bbox.x1>line.h*1.0)flush();
+      cur.push(w);
+    }
+    flush();
+  }
+  return out;
+}
+type LabelHit={seg:Seg;spec:FieldSpec;labelWords:W[];rest:W[];labelText:string};
+function matchLabel(seg:Seg,specs:readonly FieldSpec[]):LabelHit|null{
+  let best:LabelHit|null=null,bestLen=0;
+  for(let n=seg.words.length;n>=1;n--){
+    const text=norm(seg.words.slice(0,n).map(w=>w.text).join(' '));
+    for(const spec of specs)for(const alias of spec.labels){
+      if(norm(alias)===text&&n>bestLen){
+        best={seg,spec,labelWords:seg.words.slice(0,n),rest:seg.words.slice(n),
+          labelText:seg.words.slice(0,n).map(w=>w.text).join(' ')};
+        bestLen=n;
+      }
+    }
+  }
+  return best;
+}
+function valueFrom(ws:W[],spec:FieldSpec){
+  if(!ws.length)return null;
+  // A numeric field cannot be filled by a purely alphabetic cell (likely an unread label).
+  if(/\\d/.test(spec.valuePattern.source)&&!ws.some(w=>/[0-9$]/.test(w.text)))return null;
+  // OCR may split a thousands-grouped number after its comma. Rejoin only that case.
+  const text=ws.reduce((acc,w,i)=>i===0?w.text:
+    acc+(/,$/.test(acc)&&/^\d/.test(w.text)?'':' ')+w.text,'');
+  return {text,box:union(ws),conf:Math.min(...ws.map(w=>w.confidence)),valid:spec.valuePattern.test(text)};
+}
+const overlapX=(a:{x0:number;x1:number},b:{x0:number;x1:number})=>
+  Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0);
+
+export function associateLabelValues(args:{
+  page:number;imageWidth:number;imageHeight:number;
+  words:readonly MeasuredOcrWord[];config:AssociationConfig;
+}):AssociationResult{
+  const {page,imageWidth:iw,imageHeight:ih,words,config}=args;
+  const none=(reason:string):AssociationResult=>({status:'abstain',reason,associations:[],unresolved:[]});
+  if(!Number.isSafeInteger(page)||page<1||!Number.isSafeInteger(iw)||!Number.isSafeInteger(ih)||
+     iw<1||ih<1||iw>8000||ih>8000||!Array.isArray(words)||words.length>MAX_WORDS)
+    return none('invalid-source-geometry');
+  if(words.some(w=>!validWord(w,iw,ih)))return none('untrusted-word-box');
+  // Drop OCR noise: punctuation-only tokens and specks far smaller than body text.
+  const bodyH=median(words.map(hgt));
+  const kept=words.filter(w=>/[A-Za-z0-9$]/.test(w.text)&&hgt(w)>=bodyH*0.4);
+  const lines=clusterLines(kept);
+  const segs=segments(lines);
+  const hits:LabelHit[]=[];
+  const labelSegs=new Set<Seg>();
+  const subseg=(ws:W[],line:number):Seg=>{const b=union(ws);
+    return {words:ws,line,x0:b.x0,x1:b.x1,y0:b.y0,y1:b.y1,text:ws.map(w=>w.text).join(' ')};};
+  const expanded:Seg[]=[];
+  for(const s of segs){
+    // Adjacent column headers can touch ("Commencement Date  Monthly Amount").
+    // If the whole segment parses as a run of known labels, split it into them.
+    const parts:Seg[]=[];let rest=s.words,ok=true;
+    while(rest.length){
+      const h=matchLabel(subseg(rest,s.line),config.fields);
+      if(!h){ok=false;break;}
+      parts.push(subseg(h.labelWords,s.line));rest=h.rest;
+    }
+    if(ok&&parts.length>1)expanded.push(...parts);else expanded.push(s);
+  }
+  segs.length=0;segs.push(...expanded);
+  for(const s of segs){const h=matchLabel(s,config.fields);if(h){hits.push(h);labelSegs.add(s);}}
+  const sectionHeads=(config.sections??[]).flatMap(name=>
+    segs.filter(s=>norm(s.text).replace(/ /g,'')===norm(name).replace(/ /g,'')).map(s=>({name,seg:s})));
+  const sectionOf=(box:{x0:number;x1:number;y0:number}):string|null=>{
+    let best:{name:string;dy:number}|null=null;
+    for(const h of sectionHeads){
+      const dy=box.y0-h.seg.y1;
+      if(dy<0)continue;
+      if(!best||dy<best.dy)best={name:h.name,dy};
+    }
+    return best?.name??null;
+  };
+  const associations:Association[]=[];
+  const unresolved:AssociationResult['unresolved']=[];
+  const consumed=new Set<W>();
+  // Header lines: a line holding two or more label segments is a column header.
+  const byLine=new Map<number,LabelHit[]>();
+  for(const h of hits){const a=byLine.get(h.seg.line)??[];a.push(h);byLine.set(h.seg.line,a);}
+  const headerLines=[...byLine.entries()].filter(([li,hs])=>hs.length>=2&&hs.every(h=>h.rest.length===0)&&
+    segs.filter(s=>s.line===li).every(s=>labelSegs.has(s)))
+    .map(([i])=>i).sort((a,b)=>a-b);
+  const handled=new Set<LabelHit>();
+  for(const li of headerLines){
+    const headers=byLine.get(li)!.sort((a,b)=>a.seg.x0-b.seg.x0);
+    const lineH=lines[li].h;
+    // Next header line or section heading bounds this block.
+    const nextHeader=headerLines.find(x=>x>li)??lines.length;
+    const nextSection=sectionHeads.map(h=>h.seg.line).filter(x=>x>li).sort((a,b)=>a-b)[0]??lines.length;
+    const limit=Math.min(nextHeader,nextSection);
+    let ordinalByField=new Map<string,number>();
+    let lastY=lines[li].yc;
+    for(let r=li+1;r<limit;r++){
+      const line=lines[r];
+      if(line.yc-lastY>lineH*6)break;
+      // A line holding any label segment ends the block.
+      if(segs.some(s=>s.line===r&&labelSegs.has(s)))break;
+      const cells=new Map<number,W[]>();
+      let ambiguous=false;
+      for(const w of line.words){
+        let bi=-1,bo=0;
+        headers.forEach((h,i)=>{const o=overlapX(w.bbox,h.seg);if(o>bo){bo=o;bi=i;}});
+        if(bi<0){
+          // No overlap: use nearest header edge distance, require clear winner.
+          const d=headers.map(h=>Math.max(h.seg.x0-w.bbox.x1,w.bbox.x0-h.seg.x1,0));
+          const order=d.map((v,i)=>[v,i] as const).sort((a,b)=>a[0]-b[0]);
+          if(order.length>1&&order[1][0]<order[0][0]*1.5+lineH*0.5)ambiguous=true;
+          bi=order[0][1];
+        }
+        const a=cells.get(bi)??[];a.push(w);cells.set(bi,a);
+      }
+      if(ambiguous&&cells.size===0)continue;
+      lastY=line.yc;
+      headers.forEach((h,i)=>{
+        const spec=h.spec;
+        const ws=(cells.get(i)??[]).sort((a,b)=>a.bbox.x0-b.bbox.x0);
+        const ordinal=ordinalByField.get(spec.field)??0;
+        ordinalByField.set(spec.field,ordinal+1);
+        const v=valueFrom(ws,spec);
+        if(!v)return;
+        ws.forEach(w=>consumed.add(w));
+        associations.push({page,field:spec.field,section:sectionOf(h.seg),ordinal,
+          valueText:v.text,valueBox:v.box,confidence:v.conf,labelText:h.labelText,
+          labelBox:union(h.labelWords),relation:'table-cell',syntaxValid:v.valid});
+      });
+    }
+    headers.forEach(h=>handled.add(h));
+  }
+  // Key-value mode for labels that are not column headers.
+  const ordinalKV=new Map<string,number>();
+  const kvHits=hits.filter(h=>!handled.has(h)).sort((a,b)=>
+    a.seg.line-b.seg.line||a.seg.x0-b.seg.x0);
+  for(const h of kvHits){
+    const spec=h.spec,labelBox=union(h.labelWords);
+    const key=spec.field+'|'+(sectionOf(h.seg)??'');
+    const ordinal=ordinalKV.get(key)??0;ordinalKV.set(key,ordinal+1);
+    let relation:Association['relation']|null=null,cand:W[]=[];
+    if(h.rest.length){relation='inline';cand=h.rest;}
+    else{
+      const right=segs.filter(s=>s.line===h.seg.line&&s.x0>=h.seg.x1&&!labelSegs.has(s))
+        .sort((a,b)=>a.x0-b.x0);
+      const nextLabelRight=segs.filter(s=>s.line===h.seg.line&&s.x0>=h.seg.x1&&labelSegs.has(s))
+        .sort((a,b)=>a.x0-b.x0)[0];
+      const r0=right[0];
+      if(r0&&(!nextLabelRight||r0.x0<nextLabelRight.x0)){relation='right';cand=r0.words;}
+    }
+    if(!relation){
+      const lineH=lines[h.seg.line].h;
+      const below=segs.filter(s=>s.line>h.seg.line&&!labelSegs.has(s)&&
+        s.y0-h.seg.y1<=lineH*3&&
+        overlapX(s,h.seg)>=Math.min(s.x1-s.x0,h.seg.x1-h.seg.x0)*0.3)
+        .sort((a,b)=>a.y0-b.y0)[0];
+      const blocker=segs.find(s=>below&&s.line>h.seg.line&&s.line<=below.line&&
+        labelSegs.has(s)&&overlapX(s,h.seg)>0);
+      if(below&&!blocker){relation='below';cand=below.words;}
+    }
+    const v=relation?valueFrom(cand,spec):null;
+    if(!v||!relation){
+      unresolved.push({field:spec.field,reason:'no-value-found',labelBox});
+      continue;
+    }
+    cand.forEach(w=>consumed.add(w));
+    associations.push({page,field:spec.field,section:sectionOf(h.seg),ordinal,
+      valueText:v.text,valueBox:v.box,confidence:v.conf,labelText:h.labelText,labelBox,relation,syntaxValid:v.valid});
+  }
+  return {status:associations.length?'associations':'abstain',
+    reason:associations.length?'observed-ocr-word-geometry-not-verified':'no-valid-label-value-pairs',
+    associations,unresolved};
+}
+
+/** Default pension field dictionary. Patterns check syntax only. */
+export const PENSION_FIELDS:AssociationConfig={
+  sections:['Single Life Annuity','Joint and Survivor Annuity','Accrued Benefit','Lump Sum Option','Projection'],
+  fields:[
+    {field:'participant_id',labels:['Participant ID','Participant No.','Member ID'],valuePattern:/^PN\d{6}$/,critical:true},
+    {field:'date_of_birth',labels:['Date of Birth','Birth Date','DOB'],valuePattern:/^\d{2}\/\d{2}\/\d{4}$/,critical:true},
+    {field:'retirement_date',labels:['Retirement Date','Benefit Start Date','Commencement Date'],valuePattern:/^\d{2}\/\d{2}\/\d{4}$/,critical:true},
+    {field:'monthly_benefit',labels:['Monthly Benefit','Benefit Amount','Monthly Amount'],valuePattern:/^\$\d{1,3}(,\d{3})*\.\d{2}$/,critical:true},
+    {field:'hire_date',labels:['Hire Date','Date of Hire'],valuePattern:/^\d{2}\/\d{2}\/\d{4}$/},
+    {field:'service_years',labels:['Credited Service','Service Years'],valuePattern:/^\d{1,2}\.\d$/},
+    {field:'normal_retirement_age',labels:['Normal Retirement Age','NRA'],valuePattern:/^\d{2}$/},
+    {field:'status',labels:['Status','Participant Status'],valuePattern:/^(Active|Retired|Vested|Beneficiary)$/},
+    {field:'age',labels:['Age'],valuePattern:/^\d{2}$/},
+    {field:'qx',labels:['qx'],valuePattern:/^\d\.\d{5}$/},
+    {field:'lx',labels:['lx'],valuePattern:/^\d{1,3}(,\d{3})*$/},
+    {field:'dx',labels:['dx'],valuePattern:/^\d{1,3}(,\d{3})*$/},
+    {field:'ex',labels:['ex'],valuePattern:/^\d{1,2}\.\d{2}$/}
+  ]
+};

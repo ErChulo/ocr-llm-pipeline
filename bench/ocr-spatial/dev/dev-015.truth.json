@@ -1,0 +1,163 @@
+{
+ "document": "dev-015",
+ "family": "two-column",
+ "degradation": "rot90",
+ "rotation": 90,
+ "seed": 1015,
+ "width": 560,
+ "height": 1100,
+ "associations": [
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN478646",
+   "valueRect": [
+    388,
+    250,
+    405,
+    363
+   ],
+   "labelRect": [
+    383,
+    50,
+    405,
+    201
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "08/24/2029",
+   "valueRect": [
+    388,
+    850,
+    405,
+    970
+   ],
+   "labelRect": [
+    388,
+    580,
+    405,
+    820
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "01/19/1987",
+   "valueRect": [
+    318,
+    250,
+    335,
+    370
+   ],
+   "labelRect": [
+    318,
+    50,
+    335,
+    109
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 0,
+   "value": "$1,948.52",
+   "valueRect": [
+    315,
+    850,
+    336,
+    957
+   ],
+   "labelRect": [
+    313,
+    580,
+    335,
+    759
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "09/11/2001",
+   "valueRect": [
+    248,
+    250,
+    265,
+    368
+   ],
+   "labelRect": [
+    248,
+    50,
+    265,
+    185
+   ],
+   "critical": false
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 0,
+   "value": "39.7",
+   "valueRect": [
+    248,
+    850,
+    265,
+    897
+   ],
+   "labelRect": [
+    248,
+    580,
+    265,
+    764
+   ],
+   "critical": false
+  },
+  {
+   "field": "status",
+   "section": null,
+   "ordinal": 0,
+   "value": "Vested",
+   "valueRect": [
+    178,
+    250,
+    195,
+    323
+   ],
+   "labelRect": [
+    178,
+    50,
+    195,
+    125
+   ],
+   "critical": false
+  },
+  {
+   "field": "normal_retirement_age",
+   "section": null,
+   "ordinal": 0,
+   "value": "62",
+   "valueRect": [
+    178,
+    850,
+    195,
+    877
+   ],
+   "labelRect": [
+    173,
+    580,
+    195,
+    836
+   ],
+   "critical": false
+  }
+ ]
+}
