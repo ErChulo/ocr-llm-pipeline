@@ -408,8 +408,19 @@ try{
  }
 }finally{await worker.terminate();}
 const ratio=(n,d)=>d?n/d:null;
+// Raw OCR path = measured Tesseract words + measured orientation selection
+// (no other image repair). Pages the upright pass abstains on use the blind selector.
+const rawWithOrientation={
+ definition:'upright raw pass, plus the blind four-way orientation selector on pages where the upright pass abstained',
+ truePositive:metric.truePositive+blindMetrics.truePositive,
+ falsePositive:metric.falsePositive+blindMetrics.falsePositive,
+ falseNegative:(metric.expectedRows-metric.truePositive-metric.falseNegative)+metric.falseNegative-blindMetrics.truePositive+blindMetrics.falseNegative,
+ expectedRows:metric.expectedRows
+};
+rawWithOrientation.falseNegative=metric.expectedRows-rawWithOrientation.truePositive;
 const report={
- cohort:'twelve-page-fictional-stratified-JPEG-XObject-Tesseract-v1',
+ rawWithOrientationSelection:rawWithOrientation,
+ cohort:'twelve-page-fictional-stratified-JPEG-XORject-Tesseract-v1'.replace('XORject','XObject'),
  source:'twelve raster-only pages in a parser-validated actual PDF',
  groundTruth:'fixed fixture-authored visual cell regions, never OCR-derived',
  provenance:'actual Tesseract word pixels and parser-derived PDF page numbers',
@@ -464,4 +475,5 @@ assert.equal(blindMetrics.falsePositive,0,
 assert.equal(blindMetrics.wrongPage,0,
  'Measured orientation selection must never invent a different PDF page');
 assert.equal(metric.requiredAmbiguousAbstentions,1);
+console.log('RAW WITH ORIENTATION',JSON.stringify(rawWithOrientation));
 assert.equal(external.length,0);

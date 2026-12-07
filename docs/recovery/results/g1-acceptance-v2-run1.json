@@ -1,0 +1,4430 @@
+{
+ "split": "acceptance",
+ "documents": 100,
+ "associations": 2044,
+ "overall": {
+  "n": 2044,
+  "spatialCorrect": 2012,
+  "exactCorrect": 1986,
+  "recognitionErrors": 26,
+  "wrongAssociation": 1,
+  "missed": 31,
+  "falsePositiveOnBlank": 0,
+  "ambiguousDuplicate": 0,
+  "tight": 1943,
+  "acceptedWrongText": 9,
+  "spatialAccuracy": 0.9843444227005871,
+  "exactAccuracy": 0.9716242661448141,
+  "wilson95": [
+   0.9779828960351183,
+   0.9888887604445625
+  ],
+  "clusterBootstrap95": [
+   0.9572352063649925,
+   0.9988365328679465
+  ]
+ },
+ "critical": {
+  "n": 1190,
+  "spatialCorrect": 1187,
+  "exactCorrect": 1181,
+  "recognitionErrors": 6,
+  "wrongAssociation": 0,
+  "missed": 3,
+  "falsePositiveOnBlank": 0,
+  "ambiguousDuplicate": 0,
+  "tight": 1124,
+  "acceptedWrongText": 0,
+  "spatialAccuracy": 0.9974789915966387,
+  "exactAccuracy": 0.992436974789916,
+  "wilson95": [
+   0.992614077451885,
+   0.999142282855881
+  ]
+ },
+ "extraPredictions": 4,
+ "byFamily": {
+  "kv-inline": {
+   "n": 70,
+   "spatialCorrect": 68,
+   "exactCorrect": 68,
+   "recognitionErrors": 0,
+   "wrongAssociation": 1,
+   "missed": 1,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 68,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 0.9714285714285714,
+   "exactAccuracy": 0.9714285714285714,
+   "wilson95": [
+    0.9016755648760819,
+    0.9921295531061937
+   ]
+  },
+  "kv-stacked": {
+   "n": 70,
+   "spatialCorrect": 70,
+   "exactCorrect": 69,
+   "recognitionErrors": 1,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 70,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 0.9857142857142858,
+   "wilson95": [
+    0.9479751251327164,
+    0.9999999999999998
+   ]
+  },
+  "two-column": {
+   "n": 80,
+   "spatialCorrect": 77,
+   "exactCorrect": 77,
+   "recognitionErrors": 0,
+   "wrongAssociation": 0,
+   "missed": 3,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 76,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 0.9625,
+   "exactAccuracy": 0.9625,
+   "wilson95": [
+    0.8954510802560569,
+    0.9871656636992112
+   ]
+  },
+  "borderless-table": {
+   "n": 284,
+   "spatialCorrect": 284,
+   "exactCorrect": 284,
+   "recognitionErrors": 0,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 284,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 1,
+   "wilson95": [
+    0.9866537706849879,
+    1.0000000000000002
+   ]
+  },
+  "dense-actuarial": {
+   "n": 625,
+   "spatialCorrect": 600,
+   "exactCorrect": 586,
+   "recognitionErrors": 14,
+   "wrongAssociation": 0,
+   "missed": 25,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 599,
+   "acceptedWrongText": 9,
+   "spatialAccuracy": 0.96,
+   "exactAccuracy": 0.9376,
+   "wilson95": [
+    0.9416179919967609,
+    0.9727617182514161
+   ]
+  },
+  "repeated-labels": {
+   "n": 50,
+   "spatialCorrect": 48,
+   "exactCorrect": 48,
+   "recognitionErrors": 0,
+   "wrongAssociation": 0,
+   "missed": 2,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 48,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 0.96,
+   "exactAccuracy": 0.96,
+   "wilson95": [
+    0.8653966212204532,
+    0.9889613473391734
+   ]
+  },
+  "pension-statement": {
+   "n": 110,
+   "spatialCorrect": 110,
+   "exactCorrect": 110,
+   "recognitionErrors": 0,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 109,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 1,
+   "wilson95": [
+    0.9662548664108728,
+    1.0000000000000002
+   ]
+  },
+  "adjacent-numerics": {
+   "n": 171,
+   "spatialCorrect": 171,
+   "exactCorrect": 165,
+   "recognitionErrors": 6,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 166,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 0.9649122807017544,
+   "wilson95": [
+    0.978028112302793,
+    1
+   ]
+  },
+  "empty-cells": {
+   "n": 312,
+   "spatialCorrect": 312,
+   "exactCorrect": 310,
+   "recognitionErrors": 2,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 253,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 0.9935897435897436,
+   "wilson95": [
+    0.9878369410489309,
+    1
+   ]
+  },
+  "ruled-table": {
+   "n": 272,
+   "spatialCorrect": 272,
+   "exactCorrect": 269,
+   "recognitionErrors": 3,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 270,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 0.9889705882352942,
+   "wilson95": [
+    0.9860731666289638,
+    1
+   ]
+  }
+ },
+ "byDegradation": {
+  "clean": {
+   "n": 204,
+   "spatialCorrect": 204,
+   "exactCorrect": 204,
+   "recognitionErrors": 0,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 197,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 1,
+   "wilson95": [
+    0.9815166934819592,
+    1
+   ]
+  },
+  "scan": {
+   "n": 385,
+   "spatialCorrect": 385,
+   "exactCorrect": 380,
+   "recognitionErrors": 5,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 373,
+   "acceptedWrongText": 2,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 0.987012987012987,
+   "wilson95": [
+    0.9901203986404745,
+    0.9999999999999998
+   ]
+  },
+  "lowres": {
+   "n": 201,
+   "spatialCorrect": 200,
+   "exactCorrect": 197,
+   "recognitionErrors": 3,
+   "wrongAssociation": 0,
+   "missed": 1,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 190,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 0.9950248756218906,
+   "exactAccuracy": 0.9800995024875622,
+   "wilson95": [
+    0.9723611046689565,
+    0.9991212504776544
+   ]
+  },
+  "skew+": {
+   "n": 211,
+   "spatialCorrect": 211,
+   "exactCorrect": 210,
+   "recognitionErrors": 1,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 208,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 0.995260663507109,
+   "wilson95": [
+    0.9821189192409663,
+    1
+   ]
+  },
+  "skew-": {
+   "n": 207,
+   "spatialCorrect": 206,
+   "exactCorrect": 205,
+   "recognitionErrors": 1,
+   "wrongAssociation": 0,
+   "missed": 1,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 200,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 0.9951690821256038,
+   "exactAccuracy": 0.9903381642512077,
+   "wilson95": [
+    0.9731471559571057,
+    0.9991467367092371
+   ]
+  },
+  "rot90": {
+   "n": 216,
+   "spatialCorrect": 216,
+   "exactCorrect": 215,
+   "recognitionErrors": 1,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 212,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 0.9953703703703703,
+   "wilson95": [
+    0.9825256002503622,
+    1.0000000000000002
+   ]
+  },
+  "rot180": {
+   "n": 206,
+   "spatialCorrect": 206,
+   "exactCorrect": 204,
+   "recognitionErrors": 2,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 200,
+   "acceptedWrongText": 1,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 0.9902912621359223,
+   "wilson95": [
+    0.9816928578508741,
+    1
+   ]
+  },
+  "rot270": {
+   "n": 218,
+   "spatialCorrect": 218,
+   "exactCorrect": 218,
+   "recognitionErrors": 0,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 214,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 1,
+   "wilson95": [
+    0.9826831396816468,
+    1
+   ]
+  },
+  "photocopy": {
+   "n": 196,
+   "spatialCorrect": 166,
+   "exactCorrect": 153,
+   "recognitionErrors": 13,
+   "wrongAssociation": 1,
+   "missed": 29,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 149,
+   "acceptedWrongText": 6,
+   "spatialAccuracy": 0.8469387755102041,
+   "exactAccuracy": 0.7806122448979592,
+   "wilson95": [
+    0.7899062829923551,
+    0.8906327038852521
+   ]
+  }
+ },
+ "byField": {
+  "service_years": {
+   "n": 85,
+   "spatialCorrect": 85,
+   "exactCorrect": 79,
+   "recognitionErrors": 6,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 83,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 0.9294117647058824,
+   "wilson95": [
+    0.9567589957857581,
+    1.0000000000000002
+   ]
+  },
+  "hire_date": {
+   "n": 30,
+   "spatialCorrect": 30,
+   "exactCorrect": 30,
+   "recognitionErrors": 0,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 29,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 1,
+   "wilson95": [
+    0.886482908609522,
+    1
+   ]
+  },
+  "participant_id": {
+   "n": 267,
+   "spatialCorrect": 267,
+   "exactCorrect": 263,
+   "recognitionErrors": 4,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 267,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 0.9850187265917603,
+   "wilson95": [
+    0.9858160637066093,
+    1
+   ]
+  },
+  "normal_retirement_age": {
+   "n": 85,
+   "spatialCorrect": 82,
+   "exactCorrect": 82,
+   "recognitionErrors": 0,
+   "wrongAssociation": 0,
+   "missed": 3,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 80,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 0.9647058823529412,
+   "exactAccuracy": 0.9647058823529412,
+   "wilson95": [
+    0.9012978896926875,
+    0.9879251769787816
+   ]
+  },
+  "date_of_birth": {
+   "n": 255,
+   "spatialCorrect": 254,
+   "exactCorrect": 254,
+   "recognitionErrors": 0,
+   "wrongAssociation": 0,
+   "missed": 1,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 237,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 0.996078431372549,
+   "exactAccuracy": 0.996078431372549,
+   "wilson95": [
+    0.9781243285712459,
+    0.9993074289205948
+   ]
+  },
+  "monthly_benefit": {
+   "n": 361,
+   "spatialCorrect": 360,
+   "exactCorrect": 359,
+   "recognitionErrors": 1,
+   "wrongAssociation": 0,
+   "missed": 1,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 331,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 0.997229916897507,
+   "exactAccuracy": 0.9944598337950139,
+   "wilson95": [
+    0.9844778105348165,
+    0.9995108574241004
+   ]
+  },
+  "retirement_date": {
+   "n": 307,
+   "spatialCorrect": 306,
+   "exactCorrect": 305,
+   "recognitionErrors": 1,
+   "wrongAssociation": 0,
+   "missed": 1,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 289,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 0.996742671009772,
+   "exactAccuracy": 0.993485342019544,
+   "wilson95": [
+    0.9817823639428666,
+    0.9994247846498573
+   ]
+  },
+  "status": {
+   "n": 29,
+   "spatialCorrect": 28,
+   "exactCorrect": 28,
+   "recognitionErrors": 0,
+   "wrongAssociation": 1,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 28,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 0.9655172413793104,
+   "exactAccuracy": 0.9655172413793104,
+   "wilson95": [
+    0.8282410893529976,
+    0.9938869433859677
+   ]
+  },
+  "age": {
+   "n": 125,
+   "spatialCorrect": 124,
+   "exactCorrect": 122,
+   "recognitionErrors": 2,
+   "wrongAssociation": 0,
+   "missed": 1,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 123,
+   "acceptedWrongText": 1,
+   "spatialAccuracy": 0.992,
+   "exactAccuracy": 0.976,
+   "wilson95": [
+    0.9560741652320811,
+    0.9985864412801013
+   ]
+  },
+  "qx": {
+   "n": 125,
+   "spatialCorrect": 125,
+   "exactCorrect": 119,
+   "recognitionErrors": 6,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 125,
+   "acceptedWrongText": 4,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 0.952,
+   "wilson95": [
+    0.9701835432034374,
+    1
+   ]
+  },
+  "lx": {
+   "n": 125,
+   "spatialCorrect": 113,
+   "exactCorrect": 112,
+   "recognitionErrors": 1,
+   "wrongAssociation": 0,
+   "missed": 12,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 113,
+   "acceptedWrongText": 1,
+   "spatialAccuracy": 0.904,
+   "exactAccuracy": 0.896,
+   "wilson95": [
+    0.8396789770994196,
+    0.9442293258089578
+   ]
+  },
+  "dx": {
+   "n": 125,
+   "spatialCorrect": 125,
+   "exactCorrect": 120,
+   "recognitionErrors": 5,
+   "wrongAssociation": 0,
+   "missed": 0,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 125,
+   "acceptedWrongText": 3,
+   "spatialAccuracy": 1,
+   "exactAccuracy": 0.96,
+   "wilson95": [
+    0.9701835432034374,
+    1
+   ]
+  },
+  "ex": {
+   "n": 125,
+   "spatialCorrect": 113,
+   "exactCorrect": 113,
+   "recognitionErrors": 0,
+   "wrongAssociation": 0,
+   "missed": 12,
+   "falsePositiveOnBlank": 0,
+   "ambiguousDuplicate": 0,
+   "tight": 113,
+   "acceptedWrongText": 0,
+   "spatialAccuracy": 0.904,
+   "exactAccuracy": 0.904,
+   "wilson95": [
+    0.8396789770994196,
+    0.9442293258089578
+   ]
+  }
+ },
+ "failures": [
+  {
+   "d": "acceptance-008",
+   "fam": "kv-inline",
+   "deg": "photocopy",
+   "f": "date_of_birth",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-008",
+   "fam": "kv-inline",
+   "deg": "photocopy",
+   "f": "status",
+   "o": "wrong-association",
+   "pred": {
+    "text": "J",
+    "box": [
+     261,
+     507,
+     269,
+     515
+    ]
+   },
+   "truthBox": [
+    482,
+    504,
+    555,
+    524
+   ],
+   "truthText": "Active"
+  },
+  {
+   "d": "acceptance-014",
+   "fam": "kv-stacked",
+   "deg": "skew-",
+   "f": "service_years",
+   "o": "recognition-error",
+   "pred": {
+    "text": "72",
+    "box": [
+     297,
+     399,
+     330,
+     417
+    ]
+   },
+   "truthBox": [
+    296,
+    399,
+    331,
+    417
+   ],
+   "truthText": "7.2"
+  },
+  {
+   "d": "acceptance-022",
+   "fam": "two-column",
+   "deg": "lowres",
+   "f": "normal_retirement_age",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-024",
+   "fam": "two-column",
+   "deg": "skew-",
+   "f": "normal_retirement_age",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-028",
+   "fam": "two-column",
+   "deg": "photocopy",
+   "f": "normal_retirement_age",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-041",
+   "fam": "dense-actuarial",
+   "deg": "scan",
+   "f": "lx",
+   "o": "recognition-error",
+   "pred": {
+    "text": "95,697",
+    "box": [
+     421,
+     317,
+     498,
+     335
+    ]
+   },
+   "truthBox": [
+    420,
+    317,
+    499,
+    335
+   ],
+   "truthText": "95,597"
+  },
+  {
+   "d": "acceptance-045",
+   "fam": "dense-actuarial",
+   "deg": "rot90",
+   "f": "dx",
+   "o": "recognition-error",
+   "pred": {
+    "text": "1,139;",
+    "box": [
+     482,
+     641,
+     509,
+     709
+    ]
+   },
+   "truthBox": [
+    487,
+    640,
+    505,
+    706
+   ],
+   "truthText": "1,139"
+  },
+  {
+   "d": "acceptance-046",
+   "fam": "dense-actuarial",
+   "deg": "rot180",
+   "f": "dx",
+   "o": "recognition-error",
+   "pred": {
+    "text": "a4.,.027",
+    "box": [
+     395,
+     306,
+     463,
+     333
+    ]
+   },
+   "truthBox": [
+    394,
+    311,
+    460,
+    329
+   ],
+   "truthText": "1,127"
+  },
+  {
+   "d": "acceptance-046",
+   "fam": "dense-actuarial",
+   "deg": "rot180",
+   "f": "dx",
+   "o": "recognition-error",
+   "pred": {
+    "text": "1,237",
+    "box": [
+     395,
+     267,
+     459,
+     285
+    ]
+   },
+   "truthBox": [
+    394,
+    267,
+    460,
+    285
+   ],
+   "truthText": "1,217"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "age",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "lx",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "ex",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "lx",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "ex",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "qx",
+   "o": "recognition-error",
+   "pred": {
+    "text": "9.01116",
+    "box": [
+     219,
+     276,
+     310,
+     291
+    ]
+   },
+   "truthBox": [
+    219,
+    276,
+    311,
+    291
+   ],
+   "truthText": "0.01116"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "lx",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "ex",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "qx",
+   "o": "recognition-error",
+   "pred": {
+    "text": "0.91076",
+    "box": [
+     220,
+     320,
+     311,
+     335
+    ]
+   },
+   "truthBox": [
+    219,
+    320,
+    311,
+    335
+   ],
+   "truthText": "0.01076"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "lx",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "ex",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "qx",
+   "o": "recognition-error",
+   "pred": {
+    "text": "9.91242",
+    "box": [
+     220,
+     364,
+     311,
+     379
+    ]
+   },
+   "truthBox": [
+    220,
+    364,
+    312,
+    379
+   ],
+   "truthText": "0.01243"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "lx",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "ex",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "qx",
+   "o": "recognition-error",
+   "pred": {
+    "text": "0 01336",
+    "box": [
+     221,
+     408,
+     312,
+     423
+    ]
+   },
+   "truthBox": [
+    220,
+    408,
+    312,
+    423
+   ],
+   "truthText": "0.01336"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "lx",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "ex",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "age",
+   "o": "recognition-error",
+   "pred": {
+    "text": "$5",
+    "box": [
+     62,
+     454,
+     86,
+     469
+    ]
+   },
+   "truthBox": [
+    61,
+    455,
+    87,
+    469
+   ],
+   "truthText": "55"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "qx",
+   "o": "recognition-error",
+   "pred": {
+    "text": "9.01357",
+    "box": [
+     221,
+     451,
+     311,
+     467
+    ]
+   },
+   "truthBox": [
+    221,
+    452,
+    313,
+    467
+   ],
+   "truthText": "0.01357"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "lx",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "dx",
+   "o": "recognition-error",
+   "pred": {
+    "text": "1,279",
+    "box": [
+     645,
+     447,
+     706,
+     465
+    ]
+   },
+   "truthBox": [
+    641,
+    447,
+    707,
+    466
+   ],
+   "truthText": "1,270"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "ex",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "lx",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "ex",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "qx",
+   "o": "recognition-error",
+   "pred": {
+    "text": "0 01594",
+    "box": [
+     223,
+     540,
+     313,
+     555
+    ]
+   },
+   "truthBox": [
+    222,
+    540,
+    314,
+    555
+   ],
+   "truthText": "0.01594"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "lx",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "ex",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "age",
+   "o": "recognition-error",
+   "pred": {
+    "text": "68",
+    "box": [
+     64,
+     586,
+     88,
+     601
+    ]
+   },
+   "truthBox": [
+    62,
+    587,
+    89,
+    601
+   ],
+   "truthText": "58"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "lx",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "ex",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "lx",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "ex",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "lx",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-048",
+   "fam": "dense-actuarial",
+   "deg": "photocopy",
+   "f": "ex",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-049",
+   "fam": "dense-actuarial",
+   "deg": "scan",
+   "f": "dx",
+   "o": "recognition-error",
+   "pred": {
+    "text": "3,292",
+    "box": [
+     641,
+     317,
+     705,
+     335
+    ]
+   },
+   "truthBox": [
+    640,
+    317,
+    706,
+    335
+   ],
+   "truthText": "1,292"
+  },
+  {
+   "d": "acceptance-058",
+   "fam": "repeated-labels",
+   "deg": "photocopy",
+   "f": "monthly_benefit",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-058",
+   "fam": "repeated-labels",
+   "deg": "photocopy",
+   "f": "retirement_date",
+   "o": "missed"
+  },
+  {
+   "d": "acceptance-071",
+   "fam": "adjacent-numerics",
+   "deg": "scan",
+   "f": "service_years",
+   "o": "recognition-error",
+   "pred": {
+    "text": "231",
+    "box": [
+     81,
+     345,
+     125,
+     362
+    ]
+   },
+   "truthBox": [
+    80,
+    345,
+    127,
+    362
+   ],
+   "truthText": "23.1"
+  },
+  {
+   "d": "acceptance-072",
+   "fam": "adjacent-numerics",
+   "deg": "lowres",
+   "f": "service_years",
+   "o": "recognition-error",
+   "pred": {
+    "text": "121",
+    "box": [
+     49,
+     207,
+     75,
+     218
+    ]
+   },
+   "truthBox": [
+    48,
+    207,
+    76,
+    217
+   ],
+   "truthText": "12.1"
+  },
+  {
+   "d": "acceptance-073",
+   "fam": "adjacent-numerics",
+   "deg": "skew+",
+   "f": "service_years",
+   "o": "recognition-error",
+   "pred": {
+    "text": "29 2",
+    "box": [
+     88,
+     506,
+     132,
+     520
+    ]
+   },
+   "truthBox": [
+    86,
+    506,
+    134,
+    524
+   ],
+   "truthText": "29.3"
+  },
+  {
+   "d": "acceptance-078",
+   "fam": "adjacent-numerics",
+   "deg": "photocopy",
+   "f": "service_years",
+   "o": "recognition-error",
+   "pred": {
+    "text": "‘13",
+    "box": [
+     59,
+     385,
+     126,
+     418
+    ]
+   },
+   "truthBox": [
+    82,
+    400,
+    127,
+    418
+   ],
+   "truthText": "11.3"
+  },
+  {
+   "d": "acceptance-078",
+   "fam": "adjacent-numerics",
+   "deg": "photocopy",
+   "f": "monthly_benefit",
+   "o": "recognition-error",
+   "pred": {
+    "text": "$3430.01",
+    "box": [
+     522,
+     381,
+     638,
+     414
+    ]
+   },
+   "truthBox": [
+    522,
+    393,
+    629,
+    415
+   ],
+   "truthText": "$3,430.01"
+  },
+  {
+   "d": "acceptance-078",
+   "fam": "adjacent-numerics",
+   "deg": "photocopy",
+   "f": "service_years",
+   "o": "recognition-error",
+   "pred": {
+    "text": "20770",
+    "box": [
+     83,
+     440,
+     148,
+     468
+    ]
+   },
+   "truthBox": [
+    82,
+    450,
+    130,
+    468
+   ],
+   "truthText": "29.7"
+  },
+  {
+   "d": "acceptance-082",
+   "fam": "empty-cells",
+   "deg": "lowres",
+   "f": "participant_id",
+   "o": "recognition-error",
+   "pred": {
+    "text": "PNO006057",
+    "box": [
+     37,
+     387,
+     104,
+     405
+    ]
+   },
+   "truthBox": [
+    36,
+    389,
+    104,
+    400
+   ],
+   "truthText": "PN006057"
+  },
+  {
+   "d": "acceptance-089",
+   "fam": "empty-cells",
+   "deg": "scan",
+   "f": "participant_id",
+   "o": "recognition-error",
+   "pred": {
+    "text": "PNO075126",
+    "box": [
+     62,
+     537,
+     172,
+     567
+    ]
+   },
+   "truthBox": [
+    60,
+    541,
+    173,
+    558
+   ],
+   "truthText": "PN075126"
+  },
+  {
+   "d": "acceptance-091",
+   "fam": "ruled-table",
+   "deg": "scan",
+   "f": "participant_id",
+   "o": "recognition-error",
+   "pred": {
+    "text": "PNO75798",
+    "box": [
+     62,
+     325,
+     172,
+     342
+    ]
+   },
+   "truthBox": [
+    60,
+    325,
+    173,
+    342
+   ],
+   "truthText": "PN075798"
+  },
+  {
+   "d": "acceptance-092",
+   "fam": "ruled-table",
+   "deg": "lowres",
+   "f": "participant_id",
+   "o": "recognition-error",
+   "pred": {
+    "text": "PNB837039",
+    "box": [
+     37,
+     193,
+     104,
+     211
+    ]
+   },
+   "truthBox": [
+    36,
+    195,
+    104,
+    205
+   ],
+   "truthText": "PN837039"
+  },
+  {
+   "d": "acceptance-098",
+   "fam": "ruled-table",
+   "deg": "photocopy",
+   "f": "retirement_date",
+   "o": "recognition-error",
+   "pred": {
+    "text": "7: 11/15/2038",
+    "box": [
+     518,
+     372,
+     659,
+     416
+    ]
+   },
+   "truthBox": [
+    541,
+    378,
+    659,
+    396
+   ],
+   "truthText": "11/15/2038"
+  }
+ ],
+ "documentsDetail": [
+  {
+   "document": "acceptance-000",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 95,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-001",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 95,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-002",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 92,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 95,
+     "medianWordHeight": 24
+    }
+   ]
+  },
+  {
+   "document": "acceptance-003",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 94,
+     "medianWordHeight": 22
+    }
+   ]
+  },
+  {
+   "document": "acceptance-004",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 95,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-005",
+   "turn": 90,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 44,
+     "medianWordHeight": 20
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 46,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 95,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 52,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 30,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-006",
+   "turn": 180,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 23,
+     "medianWordHeight": 20
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 28,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 55,
+     "medianWordHeight": 18
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 93,
+     "medianWordHeight": 20
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 48,
+     "medianWordHeight": 21
+    }
+   ]
+  },
+  {
+   "document": "acceptance-007",
+   "turn": 270,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 40,
+     "medianWordHeight": 28
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 49,
+     "medianWordHeight": 24
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 22,
+     "medianWordHeight": 18
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 43,
+     "medianWordHeight": 20
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 95,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-008",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 6,
+     "confidence": 75,
+     "medianWordHeight": 20
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 5,
+     "confidence": 64,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-009",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 95,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-010",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 95,
+     "medianWordHeight": 18
+    }
+   ]
+  },
+  {
+   "document": "acceptance-011",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 95,
+     "medianWordHeight": 18
+    }
+   ]
+  },
+  {
+   "document": "acceptance-012",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 92,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 95,
+     "medianWordHeight": 22
+    }
+   ]
+  },
+  {
+   "document": "acceptance-013",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 94,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-014",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 94,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-015",
+   "turn": 90,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 55,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 42,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 95,
+     "medianWordHeight": 18
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 48,
+     "medianWordHeight": 22
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 18,
+     "medianWordHeight": 18
+    }
+   ]
+  },
+  {
+   "document": "acceptance-016",
+   "turn": 180,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 22,
+     "medianWordHeight": 18
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 23,
+     "medianWordHeight": 18
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 53,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 95,
+     "medianWordHeight": 18
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 52,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-017",
+   "turn": 270,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 53,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 46,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 22,
+     "medianWordHeight": 18
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 55,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 94,
+     "medianWordHeight": 18
+    }
+   ]
+  },
+  {
+   "document": "acceptance-018",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 87,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 3,
+     "confidence": 80,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-019",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 94,
+     "medianWordHeight": 18
+    }
+   ]
+  },
+  {
+   "document": "acceptance-020",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 8,
+     "confidence": 94,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-021",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 8,
+     "confidence": 95,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-022",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 1,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 8,
+     "confidence": 89,
+     "medianWordHeight": 10
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 8,
+     "confidence": 95,
+     "medianWordHeight": 22
+    }
+   ]
+  },
+  {
+   "document": "acceptance-023",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 8,
+     "confidence": 92,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-024",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 1,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 8,
+     "confidence": 92,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-025",
+   "turn": 90,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 53,
+     "medianWordHeight": 18
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 55,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 8,
+     "confidence": 94,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 59,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 16,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-026",
+   "turn": 180,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 23,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 30,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 54,
+     "medianWordHeight": 22
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 8,
+     "confidence": 92,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 46,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-027",
+   "turn": 270,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 43,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 46,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 20,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 55,
+     "medianWordHeight": 18
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 8,
+     "confidence": 92,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-028",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 7,
+     "confidence": 81,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 7,
+     "confidence": 74,
+     "medianWordHeight": 18
+    }
+   ]
+  },
+  {
+   "document": "acceptance-029",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 8,
+     "confidence": 90,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-030",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 28,
+     "confidence": 94,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-031",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 28,
+     "confidence": 94,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-032",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 32,
+     "confidence": 89,
+     "medianWordHeight": 13
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 32,
+     "confidence": 94,
+     "medianWordHeight": 36
+    }
+   ]
+  },
+  {
+   "document": "acceptance-033",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 28,
+     "confidence": 94,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-034",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 24,
+     "confidence": 94,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-035",
+   "turn": 90,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 52,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 47,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 49,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 28,
+     "confidence": 95,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 37,
+     "medianWordHeight": 22
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 31,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-036",
+   "turn": 180,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 27,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 26,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 49,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 90,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 45,
+     "medianWordHeight": 29
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 36,
+     "confidence": 94,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 49,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 270,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 48,
+     "medianWordHeight": 23
+    }
+   ]
+  },
+  {
+   "document": "acceptance-037",
+   "turn": 270,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 50,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 46,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 48,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 22,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 1,
+     "confidence": 50,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 180,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 44,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 36,
+     "confidence": 94,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-038",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 20,
+     "confidence": 86,
+     "medianWordHeight": 26
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 15,
+     "confidence": 79,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-039",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 24,
+     "confidence": 94,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-040",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 60,
+     "confidence": 93,
+     "medianWordHeight": 14
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 48,
+     "confidence": 94,
+     "medianWordHeight": 28
+    }
+   ]
+  },
+  {
+   "document": "acceptance-041",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 55,
+     "confidence": 93,
+     "medianWordHeight": 14
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 44,
+     "confidence": 92,
+     "medianWordHeight": 30
+    }
+   ]
+  },
+  {
+   "document": "acceptance-042",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 48,
+     "confidence": 82,
+     "medianWordHeight": 9
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 60,
+     "confidence": 90,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": true,
+     "count": 48,
+     "confidence": 84,
+     "medianWordHeight": 18
+    }
+   ]
+  },
+  {
+   "document": "acceptance-043",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 60,
+     "confidence": 94,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-044",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 70,
+     "confidence": 94,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-045",
+   "turn": 90,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 49,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 53,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 50,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 65,
+     "confidence": 93,
+     "medianWordHeight": 14
+    },
+    {
+     "turn": 90,
+     "scale": 2,
+     "enhanced": false,
+     "count": 52,
+     "confidence": 91,
+     "medianWordHeight": 28
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 51,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 180,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 50,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 39,
+     "medianWordHeight": 14
+    },
+    {
+     "turn": 270,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 45,
+     "medianWordHeight": 28
+    }
+   ]
+  },
+  {
+   "document": "acceptance-046",
+   "turn": 180,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 37,
+     "medianWordHeight": 14
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 43,
+     "medianWordHeight": 28
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 39,
+     "medianWordHeight": 28
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 47,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 90,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 50,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 70,
+     "confidence": 92,
+     "medianWordHeight": 14
+    },
+    {
+     "turn": 180,
+     "scale": 2,
+     "enhanced": false,
+     "count": 55,
+     "confidence": 91,
+     "medianWordHeight": 28
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 51,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 270,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 48,
+     "medianWordHeight": 21
+    }
+   ]
+  },
+  {
+   "document": "acceptance-047",
+   "turn": 270,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 52,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 49,
+     "medianWordHeight": 22
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 50,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 37,
+     "medianWordHeight": 14
+    },
+    {
+     "turn": 90,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 42,
+     "medianWordHeight": 28
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 48,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 180,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 54,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 65,
+     "confidence": 94,
+     "medianWordHeight": 14
+    },
+    {
+     "turn": 270,
+     "scale": 2,
+     "enhanced": false,
+     "count": 52,
+     "confidence": 91,
+     "medianWordHeight": 28
+    }
+   ]
+  },
+  {
+   "document": "acceptance-048",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 26,
+     "confidence": 81,
+     "medianWordHeight": 16
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 35,
+     "confidence": 73,
+     "medianWordHeight": 15
+    }
+   ]
+  },
+  {
+   "document": "acceptance-049",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 60,
+     "confidence": 93,
+     "medianWordHeight": 14
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 60,
+     "confidence": 93,
+     "medianWordHeight": 30
+    }
+   ]
+  },
+  {
+   "document": "acceptance-050",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 5,
+     "confidence": 95,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-051",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 5,
+     "confidence": 95,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-052",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 5,
+     "confidence": 91,
+     "medianWordHeight": 13
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 5,
+     "confidence": 93,
+     "medianWordHeight": 25
+    }
+   ]
+  },
+  {
+   "document": "acceptance-053",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 5,
+     "confidence": 94,
+     "medianWordHeight": 21
+    }
+   ]
+  },
+  {
+   "document": "acceptance-054",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 5,
+     "confidence": 94,
+     "medianWordHeight": 22
+    }
+   ]
+  },
+  {
+   "document": "acceptance-055",
+   "turn": 90,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 52,
+     "medianWordHeight": 18
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 52,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 5,
+     "confidence": 95,
+     "medianWordHeight": 20
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 50,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 24,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-056",
+   "turn": 180,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 23,
+     "medianWordHeight": 20
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 37,
+     "medianWordHeight": 20
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 51,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 5,
+     "confidence": 95,
+     "medianWordHeight": 20
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 37,
+     "medianWordHeight": 26
+    }
+   ]
+  },
+  {
+   "document": "acceptance-057",
+   "turn": 270,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 45,
+     "medianWordHeight": 25
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 33,
+     "medianWordHeight": 24
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 24,
+     "medianWordHeight": 20
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 52,
+     "medianWordHeight": 14
+    },
+    {
+     "turn": 180,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 54,
+     "medianWordHeight": 34
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 5,
+     "confidence": 95,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-058",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 2,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 5,
+     "confidence": 86,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 4,
+     "confidence": 84,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-059",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 5,
+     "confidence": 95,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-060",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 11,
+     "confidence": 95,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-061",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 11,
+     "confidence": 95,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-062",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 11,
+     "confidence": 88,
+     "medianWordHeight": 12
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 11,
+     "confidence": 95,
+     "medianWordHeight": 24
+    }
+   ]
+  },
+  {
+   "document": "acceptance-063",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 11,
+     "confidence": 94,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-064",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 11,
+     "confidence": 95,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-065",
+   "turn": 90,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 51,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 54,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 11,
+     "confidence": 95,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 39,
+     "medianWordHeight": 33
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 24,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-066",
+   "turn": 180,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 28,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 31,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 50,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 11,
+     "confidence": 95,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 38,
+     "medianWordHeight": 25
+    }
+   ]
+  },
+  {
+   "document": "acceptance-067",
+   "turn": 270,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 38,
+     "medianWordHeight": 25
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 37,
+     "medianWordHeight": 24
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 25,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 51,
+     "medianWordHeight": 14
+    },
+    {
+     "turn": 180,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 49,
+     "medianWordHeight": 38
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 11,
+     "confidence": 95,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-068",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 11,
+     "confidence": 77,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 10,
+     "confidence": 77,
+     "medianWordHeight": 18
+    }
+   ]
+  },
+  {
+   "document": "acceptance-069",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 11,
+     "confidence": 95,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-070",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 18,
+     "confidence": 96,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-071",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 15,
+     "confidence": 95,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-072",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 15,
+     "confidence": 93,
+     "medianWordHeight": 10
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 15,
+     "confidence": 94,
+     "medianWordHeight": 23
+    }
+   ]
+  },
+  {
+   "document": "acceptance-073",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 21,
+     "confidence": 92,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-074",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 15,
+     "confidence": 95,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-075",
+   "turn": 90,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 48,
+     "medianWordHeight": 19
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 45,
+     "medianWordHeight": 22
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 21,
+     "confidence": 95,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 37,
+     "medianWordHeight": 28
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 39,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-076",
+   "turn": 180,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 31,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 44,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 45,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 18,
+     "confidence": 95,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 47,
+     "medianWordHeight": 21
+    }
+   ]
+  },
+  {
+   "document": "acceptance-077",
+   "turn": 270,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 50,
+     "medianWordHeight": 20
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 45,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 40,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 45,
+     "medianWordHeight": 24
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 15,
+     "confidence": 95,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-078",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 18,
+     "confidence": 76,
+     "medianWordHeight": 18
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 18,
+     "confidence": 76,
+     "medianWordHeight": 18
+    }
+   ]
+  },
+  {
+   "document": "acceptance-079",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 15,
+     "confidence": 95,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-080",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 25,
+     "confidence": 93,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-081",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 24,
+     "confidence": 94,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-082",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 29,
+     "confidence": 89,
+     "medianWordHeight": 13
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 29,
+     "confidence": 93,
+     "medianWordHeight": 29
+    }
+   ]
+  },
+  {
+   "document": "acceptance-083",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 25,
+     "confidence": 93,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-084",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 18,
+     "confidence": 94,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-085",
+   "turn": 90,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 51,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 49,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 46,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 28,
+     "confidence": 94,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 46,
+     "medianWordHeight": 16
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 23,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-086",
+   "turn": 180,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 26,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 27,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 49,
+     "medianWordHeight": 18
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 18,
+     "confidence": 94,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 49,
+     "medianWordHeight": 19
+    }
+   ]
+  },
+  {
+   "document": "acceptance-087",
+   "turn": 270,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 47,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 46,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 48,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 22,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 52,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 180,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 45,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 32,
+     "confidence": 94,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-088",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 29,
+     "confidence": 85,
+     "medianWordHeight": 21
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 23,
+     "confidence": 74,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-089",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 28,
+     "confidence": 92,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-090",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 28,
+     "confidence": 94,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-091",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 28,
+     "confidence": 93,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-092",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 20,
+     "confidence": 84,
+     "medianWordHeight": 13
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 20,
+     "confidence": 92,
+     "medianWordHeight": 29
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": true,
+     "count": 20,
+     "confidence": 87,
+     "medianWordHeight": 23
+    }
+   ]
+  },
+  {
+   "document": "acceptance-093",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 36,
+     "confidence": 94,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-094",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 36,
+     "confidence": 94,
+     "medianWordHeight": 20
+    }
+   ]
+  },
+  {
+   "document": "acceptance-095",
+   "turn": 90,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 48,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 44,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 0,
+     "scale": 2,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 48,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 32,
+     "confidence": 94,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 49,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 180,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 48,
+     "medianWordHeight": 48
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 24,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-096",
+   "turn": 180,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 21,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 25,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 46,
+     "medianWordHeight": 26
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 20,
+     "confidence": 94,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 47,
+     "medianWordHeight": 26
+    }
+   ]
+  },
+  {
+   "document": "acceptance-097",
+   "turn": 270,
+   "reason": "unique-measured-orientation",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 36,
+     "medianWordHeight": 30
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 0,
+     "confidence": 45,
+     "medianWordHeight": 14
+    },
+    {
+     "turn": 90,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 27,
+     "medianWordHeight": 17
+    },
+    {
+     "turn": 180,
+     "scale": 1,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 51,
+     "medianWordHeight": 11
+    },
+    {
+     "turn": 180,
+     "scale": 2,
+     "enhanced": false,
+     "count": 0,
+     "confidence": 47,
+     "medianWordHeight": 23
+    },
+    {
+     "turn": 270,
+     "scale": 1,
+     "enhanced": false,
+     "count": 28,
+     "confidence": 94,
+     "medianWordHeight": 17
+    }
+   ]
+  },
+  {
+   "document": "acceptance-098",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 24,
+     "confidence": 84,
+     "medianWordHeight": 22
+    },
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": true,
+     "count": 24,
+     "confidence": 77,
+     "medianWordHeight": 22
+    }
+   ]
+  },
+  {
+   "document": "acceptance-099",
+   "turn": 0,
+   "reason": "upright-measured",
+   "extra": 0,
+   "passes": [
+    {
+     "turn": 0,
+     "scale": 1,
+     "enhanced": false,
+     "count": 20,
+     "confidence": 93,
+     "medianWordHeight": 17
+    }
+   ]
+  }
+ ]
+}
