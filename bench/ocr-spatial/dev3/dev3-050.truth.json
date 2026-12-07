@@ -1,0 +1,106 @@
+{
+ "document": "dev3-050",
+ "family": "repeated-labels",
+ "degradation": "clean",
+ "rotation": 0,
+ "seed": 12050,
+ "width": 1100,
+ "height": 720,
+ "associations": [
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN015282",
+   "valueRect": [
+    420,
+    136,
+    538,
+    153
+   ],
+   "labelRect": [
+    60,
+    135,
+    231,
+    158
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Accrued Benefit",
+   "ordinal": 0,
+   "value": "$8,264.41",
+   "valueRect": [
+    420,
+    270,
+    531,
+    292
+   ],
+   "labelRect": [
+    80,
+    271,
+    257,
+    289
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Accrued Benefit",
+   "ordinal": 0,
+   "value": "06/20/2021",
+   "valueRect": [
+    420,
+    327,
+    545,
+    345
+   ],
+   "labelRect": [
+    80,
+    328,
+    193,
+    345
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Lump Sum Option",
+   "ordinal": 0,
+   "value": "$4,181.68",
+   "valueRect": [
+    420,
+    478,
+    531,
+    500
+   ],
+   "labelRect": [
+    80,
+    479,
+    280,
+    502
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Lump Sum Option",
+   "ordinal": 0,
+   "value": "12/21/2026",
+   "valueRect": [
+    420,
+    535,
+    545,
+    553
+   ],
+   "labelRect": [
+    80,
+    536,
+    330,
+    553
+   ],
+   "critical": true
+  }
+ ]
+}

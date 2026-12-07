@@ -1,0 +1,144 @@
+{
+ "document": "dev3-003",
+ "family": "kv-inline",
+ "degradation": "skew+",
+ "rotation": 0,
+ "seed": 12003,
+ "width": 1100,
+ "height": 620,
+ "associations": [
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 0,
+   "value": "$6,360.30",
+   "valueRect": [
+    476.0,
+    154.1,
+    584.6,
+    180.9
+   ],
+   "labelRect": [
+    56.1,
+    163.8,
+    250.7,
+    193.9
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "06/18/2012",
+   "valueRect": [
+    477.5,
+    213.6,
+    601.0,
+    234.9
+   ],
+   "labelRect": [
+    57.7,
+    223.5,
+    185.1,
+    245.9
+   ],
+   "critical": false
+  },
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN471540",
+   "valueRect": [
+    479.1,
+    271.8,
+    595.5,
+    292.8
+   ],
+   "labelRect": [
+    59.2,
+    281.3,
+    193.6,
+    303.8
+   ],
+   "critical": true
+  },
+  {
+   "field": "normal_retirement_age",
+   "section": null,
+   "ordinal": 0,
+   "value": "62",
+   "valueRect": [
+    480.6,
+    332.1,
+    508.0,
+    350.8
+   ],
+   "labelRect": [
+    60.7,
+    341.3,
+    156.3,
+    367.8
+   ],
+   "critical": false
+  },
+  {
+   "field": "status",
+   "section": null,
+   "ordinal": 0,
+   "value": "Active",
+   "valueRect": [
+    482.1,
+    387.9,
+    554.5,
+    408.8
+   ],
+   "labelRect": [
+    62.2,
+    399.9,
+    136.7,
+    419.8
+   ],
+   "critical": false
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "11/05/1953",
+   "valueRect": [
+    483.6,
+    445.6,
+    606.0,
+    466.8
+   ],
+   "labelRect": [
+    63.7,
+    455.6,
+    185.2,
+    477.8
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "02/19/2026",
+   "valueRect": [
+    485.1,
+    503.5,
+    608.6,
+    524.8
+   ],
+   "labelRect": [
+    65.3,
+    511.4,
+    307.7,
+    535.8
+   ],
+   "critical": true
+  }
+ ]
+}

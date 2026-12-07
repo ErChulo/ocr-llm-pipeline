@@ -1,0 +1,106 @@
+{
+ "document": "dev3-052",
+ "family": "repeated-labels",
+ "degradation": "lowres",
+ "rotation": 0,
+ "seed": 12052,
+ "width": 660,
+ "height": 432,
+ "associations": [
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN054921",
+   "valueRect": [
+    252.0,
+    81.6,
+    322.8,
+    91.8
+   ],
+   "labelRect": [
+    36.0,
+    81.0,
+    126.0,
+    94.8
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Joint and Survivor Annuity",
+   "ordinal": 0,
+   "value": "$4,588.24",
+   "valueRect": [
+    252.0,
+    162.0,
+    318.6,
+    175.2
+   ],
+   "labelRect": [
+    48.0,
+    162.6,
+    161.4,
+    173.4
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Joint and Survivor Annuity",
+   "ordinal": 0,
+   "value": "01/10/2037",
+   "valueRect": [
+    252.0,
+    196.2,
+    327.0,
+    207.0
+   ],
+   "labelRect": [
+    48.0,
+    196.8,
+    198.0,
+    207.0
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Lump Sum Option",
+   "ordinal": 0,
+   "value": "$3,592.96",
+   "valueRect": [
+    252.0,
+    286.8,
+    318.6,
+    300.0
+   ],
+   "labelRect": [
+    48.0,
+    287.4,
+    163.2,
+    301.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Lump Sum Option",
+   "ordinal": 0,
+   "value": "12/08/2027",
+   "valueRect": [
+    252.0,
+    321.0,
+    327.0,
+    331.8
+   ],
+   "labelRect": [
+    48.0,
+    321.0,
+    161.4,
+    331.8
+   ],
+   "critical": true
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "document": "dev3-071",
+ "family": "adjacent-numerics",
+ "degradation": "scan",
+ "rotation": 0,
+ "seed": 12071,
+ "width": 1100,
+ "height": 520,
+ "associations": [
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 0,
+   "value": "18.2",
+   "valueRect": [
+    80,
+    195,
+    127,
+    212
+   ],
+   "labelRect": [
+    80,
+    135,
+    269,
+    152
+   ],
+   "critical": false
+  },
+  {
+   "field": "normal_retirement_age",
+   "section": null,
+   "ordinal": 0,
+   "value": "67",
+   "valueRect": [
+    340,
+    195,
+    367,
+    212
+   ],
+   "labelRect": [
+    340,
+    135,
+    392,
+    152
+   ],
+   "critical": false
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 0,
+   "value": "$732.50",
+   "valueRect": [
+    520,
+    194,
+    607,
+    214
+   ],
+   "labelRect": [
+    520,
+    135,
+    708,
+    157
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 1,
+   "value": "21.5",
+   "valueRect": [
+    80,
+    245,
+    127,
+    262
+   ],
+   "labelRect": [
+    80,
+    135,
+    269,
+    152
+   ],
+   "critical": false
+  },
+  {
+   "field": "normal_retirement_age",
+   "section": null,
+   "ordinal": 1,
+   "value": "62",
+   "valueRect": [
+    340,
+    245,
+    367,
+    262
+   ],
+   "labelRect": [
+    340,
+    135,
+    392,
+    152
+   ],
+   "critical": false
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 1,
+   "value": "$8,419.16",
+   "valueRect": [
+    520,
+    244,
+    627,
+    265
+   ],
+   "labelRect": [
+    520,
+    135,
+    708,
+    157
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 2,
+   "value": "31.4",
+   "valueRect": [
+    80,
+    295,
+    127,
+    312
+   ],
+   "labelRect": [
+    80,
+    135,
+    269,
+    152
+   ],
+   "critical": false
+  },
+  {
+   "field": "normal_retirement_age",
+   "section": null,
+   "ordinal": 2,
+   "value": "67",
+   "valueRect": [
+    340,
+    295,
+    367,
+    312
+   ],
+   "labelRect": [
+    340,
+    135,
+    392,
+    152
+   ],
+   "critical": false
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 2,
+   "value": "$4,745.28",
+   "valueRect": [
+    520,
+    294,
+    627,
+    315
+   ],
+   "labelRect": [
+    520,
+    135,
+    708,
+    157
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 3,
+   "value": "22.2",
+   "valueRect": [
+    80,
+    345,
+    127,
+    362
+   ],
+   "labelRect": [
+    80,
+    135,
+    269,
+    152
+   ],
+   "critical": false
+  },
+  {
+   "field": "normal_retirement_age",
+   "section": null,
+   "ordinal": 3,
+   "value": "67",
+   "valueRect": [
+    340,
+    345,
+    367,
+    362
+   ],
+   "labelRect": [
+    340,
+    135,
+    392,
+    152
+   ],
+   "critical": false
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 3,
+   "value": "$7,888.39",
+   "valueRect": [
+    520,
+    344,
+    627,
+    365
+   ],
+   "labelRect": [
+    520,
+    135,
+    708,
+    157
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 4,
+   "value": "4.3",
+   "valueRect": [
+    80,
+    395,
+    113,
+    412
+   ],
+   "labelRect": [
+    80,
+    135,
+    269,
+    152
+   ],
+   "critical": false
+  },
+  {
+   "field": "normal_retirement_age",
+   "section": null,
+   "ordinal": 4,
+   "value": "67",
+   "valueRect": [
+    340,
+    395,
+    367,
+    412
+   ],
+   "labelRect": [
+    340,
+    135,
+    392,
+    152
+   ],
+   "critical": false
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 4,
+   "value": "$7,334.25",
+   "valueRect": [
+    520,
+    394,
+    627,
+    415
+   ],
+   "labelRect": [
+    520,
+    135,
+    708,
+    157
+   ],
+   "critical": true
+  }
+ ]
+}

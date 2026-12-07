@@ -29,8 +29,9 @@ export type Association={
   labelText:string;
   labelBox:MeasuredRasterBox;
   relation:'inline'|'right'|'below'|'table-cell';
-  /** True when the value text matches the field syntax. False means a spatial
-   *  association exists but OCR text is not trustworthy; callers must not accept it. */
+  /** True when the value text matches the field syntax and, for numeric fields, OCR
+   *  confidence reaches MIN_DIGIT_CONFIDENCE. False means a spatial association
+   *  exists but OCR text is not trustworthy; callers must not accept it. */
   syntaxValid:boolean;
 };
 export type AssociationResult={
@@ -45,9 +46,14 @@ type W=MeasuredOcrWord;
 type Line={words:W[];yc:number;h:number;idx:number};
 type Seg={words:W[];line:number;x0:number;x1:number;y0:number;y1:number;text:string};
 const MAX_WORDS=10000;
+const ANCHOR_CONFIDENCE=60;
+/** Digits read below this confidence are reported but not accepted. Calibrated on dev and dev2 only. */
+export const MIN_DIGIT_CONFIDENCE=80;
+/** Shortest label for which one misread letter is tolerated. */
+const MIN_FUZZY_LABEL=12;
 /** Fold OCR-confusable glyphs (I, 1, | read for l) so a label survives one such error. */
-const fold=(s:string)=>s.replace(/[i1|]/g,'l');
-const norm=(s:string)=>fold(s.toLowerCase()).replace(/[:;,]+$/,'').replace(/[^a-z0-9.\s/]/g,'').replace(/\s+/g,' ').trim();
+const fold=(s:string)=>s.replace(/[i1|]/g,'l').replace(/0/g,'o');
+const norm=(s:string)=>fold(s.toLowerCase()).replace(/[:;,]+$/,'').replace(/[^a-z0-9\s/]/g,'').replace(/\s+/g,' ').trim();
 const union=(ws:W[]):MeasuredRasterBox=>({
   x0:Math.min(...ws.map(w=>w.bbox.x0)),y0:Math.min(...ws.map(w=>w.bbox.y0)),
   x1:Math.max(...ws.map(w=>w.bbox.x1)),y1:Math.max(...ws.map(w=>w.bbox.y1))
@@ -72,13 +78,18 @@ function clusterLines(words:readonly W[]):Line[]{
   const sorted=[...words].sort((a,b)=>a.bbox.x0-b.bbox.x0);
   const lines:W[][]=[];
   for(const w of sorted){
-    let best=-1,bestGap=Infinity;
+    let best=-1,bestGap=Infinity,bestReadable=false;
     for(let i=0;i<lines.length;i++){
       const last=lines[i][lines[i].length-1];
-      if(!sameRow(last,w))continue;
+      // Low-confidence marks (rule remnants) must not steer the row: compare with the last readable word.
+      let anchor=last,readable=false;
+      for(let k=lines[i].length-1;k>=0;k--)if(lines[i][k].confidence>=ANCHOR_CONFIDENCE){anchor=lines[i][k];readable=true;break;}
+      if(!sameRow(anchor,w))continue;
       const gap=w.bbox.x0-last.bbox.x1;
-      if(gap<-hgt(w)||gap>hgt(w)*60)continue;
-      if(gap<bestGap){bestGap=gap;best=i;}
+      // An over-wide OCR box may swallow the next word; that word still starts in its right half.
+      if((gap<-hgt(w)&&w.bbox.x0<cx(last))||gap>hgt(w)*60)continue;
+      // A row holding readable text wins over a row made only of marks.
+      if(readable===bestReadable?gap<bestGap:readable){bestGap=gap;best=i;bestReadable=readable;}
     }
     if(best>=0)lines[best].push(w);else lines.push([w]);
   }
@@ -114,17 +125,36 @@ function matchLabel(seg:Seg,specs:readonly FieldSpec[]):LabelHit|null{
       }
     }
   }
-  return best;
+  return best??matchMisreadLabel(seg,specs);
+}
+const oneLetterOff=(a:string,b:string)=>{
+  if(a.length!==b.length)return false;
+  let diff=0;
+  for(let i=0;i<a.length;i++)if(a[i]!==b[i]){if(!/[a-z]/.test(a[i])||!/[a-z]/.test(b[i]))return false;diff++;}
+  return diff===1;
+};
+/** Long labels survive one misread letter, only when a single field can be meant. */
+function matchMisreadLabel(seg:Seg,specs:readonly FieldSpec[]):LabelHit|null{
+  for(let n=seg.words.length;n>=1;n--){
+    const labelWords=seg.words.slice(0,n),labelText=labelWords.map(w=>w.text).join(' '),text=norm(labelText);
+    if(text.length<MIN_FUZZY_LABEL)continue;
+    const near=specs.filter(spec=>spec.labels.some(alias=>oneLetterOff(norm(alias),text)));
+    if(near.length===1)return {seg,spec:near[0],labelWords,rest:seg.words.slice(n),labelText};
+    if(near.length)return null;
+  }
+  return null;
 }
 const outBoxOf=(ws:W[]):MeasuredRasterBox=>union(ws.map(w=>(w as any).o??w));
 function valueFrom(ws:W[],spec:FieldSpec){
   if(!ws.length)return null;
   // A numeric field cannot be filled by a purely alphabetic cell (likely an unread label).
-  if(/\\d/.test(spec.valuePattern.source)&&!ws.some(w=>/[0-9$]/.test(w.text)))return null;
+  const numeric=/\\d/.test(spec.valuePattern.source);
+  if(numeric&&!ws.some(w=>/[0-9$]/.test(w.text)))return null;
   // OCR may split a thousands-grouped number after its comma. Rejoin only that case.
   const text=ws.reduce((acc,w,i)=>i===0?w.text:
     acc+(/,$/.test(acc)&&/^\d/.test(w.text)?'':' ')+w.text,'');
-  return {text,box:outBoxOf(ws),conf:Math.min(...ws.map(w=>w.confidence)),valid:spec.valuePattern.test(text)};
+  const conf=Math.min(...ws.map(w=>w.confidence));
+  return {text,box:outBoxOf(ws),conf,valid:spec.valuePattern.test(text)&&(!numeric||conf>=MIN_DIGIT_CONFIDENCE)};
 }
 const overlapX=(a:{x0:number;x1:number},b:{x0:number;x1:number})=>
   Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0);
@@ -211,7 +241,12 @@ export function associateLabelValues(args:{
     .map(([i])=>i).sort((a,b)=>a-b);
   const handled=new Set<LabelHit>();
   for(const li of headerLines){
-    const headers=byLine.get(li)!.sort((a,b)=>a.seg.x0-b.seg.x0);
+    // A readable header with unknown wording still owns its column: its cells must not
+    // spill into a neighbouring known column. It yields no association (spec null).
+    const unknown=segs.filter(s=>s.line===li&&!labelSegs.has(s)&&/[A-Za-z]{3}/.test(s.text)&&
+      s.words.every(w=>w.confidence>=ANCHOR_CONFIDENCE)).map(seg=>({seg,spec:null}));
+    const known=byLine.get(li)!;
+    const headers=[...known,...unknown].sort((a,b)=>a.seg.x0-b.seg.x0);
     const lineH=lines[li].h;
     // Next header line or section heading bounds this block.
     const nextHeader=headerLines.find(x=>x>li)??lines.length;
@@ -227,9 +262,16 @@ export function associateLabelValues(args:{
       const cells=new Map<number,W[]>();
       let ambiguous=false;
       const window=Math.max(lineH*2.5,40);
+      let prev:{w:W;col:number}|null=null;
       for(const w of line.words){
-        // A word far from every header column is not a table cell (stray mark).
-        if(!headers.some(h=>Math.max(h.seg.x0-w.bbox.x1,w.bbox.x0-h.seg.x1,0)<=window))continue;
+        // A word far from every header column is not a table cell (stray mark), unless it
+        // completes a thousands-grouped number split after its comma ("100," "000").
+        if(!headers.some(h=>Math.max(h.seg.x0-w.bbox.x1,w.bbox.x0-h.seg.x1,0)<=window)){
+          if(prev&&/,$/.test(prev.w.text)&&/^\d{3}/.test(w.text)&&w.bbox.x0-prev.w.bbox.x1<=lineH){
+            cells.get(prev.col)!.push(w);prev={w,col:prev.col};
+          }
+          continue;
+        }
         let bi=-1,bo=0;
         headers.forEach((h,i)=>{const o=overlapX(w.bbox,h.seg);if(o>bo){bo=o;bi=i;}});
         if(bi<0){
@@ -239,17 +281,18 @@ export function associateLabelValues(args:{
           if(order.length>1&&order[1][0]<order[0][0]*1.5+lineH*0.5)ambiguous=true;
           bi=order[0][1];
         }
-        const a=cells.get(bi)??[];a.push(w);cells.set(bi,a);
+        const a=cells.get(bi)??[];a.push(w);cells.set(bi,a);prev={w,col:bi};
       }
       if(ambiguous&&cells.size===0)continue;
       // A row exists only if at least one cell holds text of the right syntax.
       const rowReal=headers.some((h,i)=>{
         const t=(cells.get(i)??[]).sort((a,b)=>a.bbox.x0-b.bbox.x0);
-        return t.length>0&&h.spec.valuePattern.test(t.map(w=>w.text).join(' '));
+        return !!h.spec&&t.length>0&&h.spec.valuePattern.test(t.map(w=>w.text).join(' '));
       });
       if(!rowReal)continue;
       lastY=line.yc;
       headers.forEach((h,i)=>{
+        if(!h.spec)return;
         const spec=h.spec;
         const ws=(cells.get(i)??[]).sort((a,b)=>a.bbox.x0-b.bbox.x0);
         const ordinal=ordinalByField.get(spec.field)??0;
@@ -262,7 +305,7 @@ export function associateLabelValues(args:{
           labelBox:outBox(h.labelWords),relation:'table-cell',syntaxValid:v.valid});
       });
     }
-    headers.forEach(h=>handled.add(h));
+    known.forEach(h=>handled.add(h));
   }
   // Key-value mode for labels that are not column headers.
   const ordinalKV=new Map<string,number>();
@@ -306,18 +349,33 @@ export function associateLabelValues(args:{
     associations,unresolved};
 }
 
+/** Every wording of a label built from its slots; an empty option drops the slot. */
+const phrases=(...slots:string[][])=>slots.reduce((acc,opts)=>
+  acc.flatMap(a=>opts.map(o=>a&&o?a+' '+o:a||o)),['']);
+/* Pension wording model. A qualifier that changes the meaning (Spouse, Beneficiary,
+ * Normal/Early Retirement Date, Termination, Annual, Vesting, Rehire) is deliberately
+ * absent, so such labels abstain. */
+const PERSON=['','Participant','Member','Employee'];
+const BIRTH=['Date of Birth','Birth Date','Birthdate','DOB'];
+const HIRED=['Hire Date','Date of Hire','Date Hired','Employment Date','Date of Employment'];
+const PAYABLE=['Benefit','Pension','Annuity'];
+const ACCRUAL=['Credited','Benefit','Pensionable'];
 /** Default pension field dictionary. Patterns check syntax only. */
 export const PENSION_FIELDS:AssociationConfig={
   sections:['Single Life Annuity','Joint and Survivor Annuity','Accrued Benefit','Lump Sum Option','Projection'],
   fields:[
-    {field:'participant_id',labels:['Participant ID','Participant No.','Member ID'],valuePattern:/^PN\d{6}$/,critical:true},
-    {field:'date_of_birth',labels:['Date of Birth','Birth Date','DOB'],valuePattern:/^\d{2}\/\d{2}\/\d{4}$/,critical:true},
-    {field:'retirement_date',labels:['Retirement Date','Benefit Start Date','Commencement Date'],valuePattern:/^\d{2}\/\d{2}\/\d{4}$/,critical:true},
-    {field:'monthly_benefit',labels:['Monthly Benefit','Benefit Amount','Monthly Amount'],valuePattern:/^\$\d{1,3}(,\d{3})*\.\d{2}$/,critical:true},
-    {field:'hire_date',labels:['Hire Date','Date of Hire'],valuePattern:/^\d{2}\/\d{2}\/\d{4}$/},
-    {field:'service_years',labels:['Credited Service','Service Years'],valuePattern:/^\d{1,2}\.\d$/},
-    {field:'normal_retirement_age',labels:['Normal Retirement Age','NRA'],valuePattern:/^\d{2}$/},
-    {field:'status',labels:['Status','Participant Status'],valuePattern:/^(Active|Retired|Vested|Beneficiary)$/},
+    {field:'participant_id',labels:phrases(['Participant','Member','Employee'],['ID','No.','Number']),valuePattern:/^PN\d{6}$/,critical:true},
+    {field:'date_of_birth',labels:phrases(PERSON,BIRTH),valuePattern:/^\d{2}\/\d{2}\/\d{4}$/,critical:true},
+    {field:'retirement_date',labels:['Retirement Date','Ret. Date','Date of Retirement','Commencement Date',
+      ...phrases([...PAYABLE,'Retirement'],['Start','Starting','Commencement'],['Date'])],valuePattern:/^\d{2}\/\d{2}\/\d{4}$/,critical:true},
+    {field:'monthly_benefit',labels:[...phrases(['Monthly'],[...PAYABLE,'Payment','Amount']),
+      ...phrases(['Monthly'],PAYABLE,['Amount','Payment']),'Benefit Amount','Pension Amount'],
+      valuePattern:/^\$\d{1,3}(,\d{3})*\.\d{2}$/,critical:true},
+    {field:'hire_date',labels:phrases(['','Original'],HIRED),valuePattern:/^\d{2}\/\d{2}\/\d{4}$/},
+    {field:'service_years',labels:['Service Years','Years of Service',...phrases(ACCRUAL,['Service']),
+      ...phrases(['Years of'],ACCRUAL,['Service'])],valuePattern:/^\d{1,2}\.\d$/},
+    {field:'normal_retirement_age',labels:['NRA','NR Age',...phrases(['Normal'],['Retirement','Ret.','Pension'],['Age'])],valuePattern:/^\d{2}$/},
+    {field:'status',labels:phrases([...PERSON,'Plan','Employment'],['Status']),valuePattern:/^(Active|Retired|Vested|Beneficiary)$/},
     {field:'age',labels:['Age'],valuePattern:/^\d{2}$/},
     {field:'qx',labels:['qx'],valuePattern:/^\d\.\d{5}$/},
     {field:'lx',labels:['lx'],valuePattern:/^\d{1,3}(,\d{3})*$/},

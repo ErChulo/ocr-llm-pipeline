@@ -5,7 +5,7 @@ Ground truth is written by the DRAWING code from authored layout positions.
 It never calls, imports or reads any extraction code (src/*). Output is
 committed; CI and the acceptance runner need no Python.
 
-Usage: generate.py OUT_DIR --split dev|acceptance
+Usage: generate.py OUT_DIR --split dev|dev2|acceptance|dev3|acceptance-v3
 """
 import argparse, hashlib, json, math, os, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -27,11 +27,31 @@ LABELS = {
 }
 SECTIONS = ['Single Life Annuity', 'Joint and Survivor Annuity', 'Accrued Benefit', 'Lump Sum Option']
 
+# Extra wordings, drawn only by VARIANT_SPLITS (together with LABELS).
+VARIANT_LABELS = {
+    'participant_id': ['Participant Number', 'Member Number', 'Member No.', 'Employee ID'],
+    'date_of_birth': ['Birthdate', 'D.O.B.', 'Member DOB'],
+    'retirement_date': ['Date of Retirement', 'Pension Start Date', 'Annuity Start Date', 'Ret. Date'],
+    'monthly_benefit': ['Monthly Pension', 'Monthly Annuity', 'Monthly Payment', 'Pension Amount'],
+    'hire_date': ['Date Hired', 'Employment Date', 'Original Hire Date'],
+    'service_years': ['Years of Service', 'Benefit Service', 'Pensionable Service'],
+    'normal_retirement_age': ['Normal Ret. Age', 'Normal Pension Age', 'NR Age'],
+    'status': ['Member Status', 'Plan Status', 'Employment Status'],
+}
+VARIANT_SPLITS = {'dev3', 'acceptance-v3'}
+
 def font(kind, size):
     return ImageFont.truetype(FONT_DIR + FONTS[kind], size)
 
 class Rng:
-    def __init__(self, seed): self.r = random.Random(seed)
+    def __init__(self, seed, variants=False): self.r = random.Random(seed); self.variants = variants
+    def label(self, field, page, fnt, room, fixed=None, suffix=''):
+        # Earlier splits: same wording and same random-stream use as before.
+        if not self.variants:
+            return (self.r.choice(LABELS[field]) if fixed is None else LABELS[field][fixed]) + suffix
+        # Variant splits: any wording that fits the layout slot without overlap.
+        pool = [s + suffix for s in LABELS[field] + VARIANT_LABELS[field]]
+        return self.r.choice([s for s in pool if page.d.textlength(s, font=fnt) <= room])
     def pid(self): return 'PN' + ''.join(self.r.choice('0123456789') for _ in range(6))
     def date(self, lo, hi):
         y = self.r.randint(lo, hi); m = self.r.randint(1, 12); d = self.r.randint(1, 28)
@@ -61,8 +81,8 @@ class Page:
 
 def kv_inline(rng, p, n, fnt, x_label=60, x_value=480, y=150, fields=None, section=None, ordinals=None):
     for field in fields:
-        lab = rng.r.choice(LABELS[field]); val = rng.value(field)
-        lr = p.text((x_label, y), lab + ':', fnt)
+        lab = rng.label(field, p, fnt, x_value - x_label - 12, suffix=':'); val = rng.value(field)
+        lr = p.text((x_label, y), lab, fnt)
         vr = p.text((x_value, y), val, fnt)
         p.add(field=field, section=section, ordinal=(ordinals or {}).get(field, 0), value=val,
               valueRect=vr, labelRect=lr, critical=field in CRITICAL)
@@ -84,12 +104,12 @@ def doc_kv_stacked(rng, seed):
     fields = ['participant_id', 'date_of_birth', 'retirement_date', 'monthly_benefit']
     xs = [60, 300, 560, 830]
     for field, x in zip(fields, xs):
-        lab = rng.r.choice(LABELS[field]); val = rng.value(field)
+        lab = rng.label(field, p, fb, 228 if x < 830 else 250); val = rng.value(field)
         lr = p.text((x, 170), lab, fb); vr = p.text((x, 230), val, f)
         p.add(field=field, section=None, ordinal=0, value=val, valueRect=vr, labelRect=lr, critical=True)
     fields2 = ['hire_date', 'service_years', 'status']
     for field, x in zip(fields2, xs):
-        lab = rng.r.choice(LABELS[field]); val = rng.value(field)
+        lab = rng.label(field, p, fb, 228); val = rng.value(field)
         lr = p.text((x, 340), lab, fb); vr = p.text((x, 400), val, f)
         p.add(field=field, section=None, ordinal=0, value=val, valueRect=vr, labelRect=lr, critical=False)
     return p
@@ -102,8 +122,8 @@ def doc_two_column(rng, seed):
     y = 150
     for a, b in zip(left, right):
         for field, xl, xv in ((a, 50, 250), (b, 580, 850)):
-            lab = rng.r.choice(LABELS[field]); val = rng.value(field)
-            lr = p.text((xl, y), lab + ':', f)
+            lab = rng.label(field, p, f, xv - xl - 8 if rng.variants else 0, suffix=':'); val = rng.value(field)
+            lr = p.text((xl, y), lab, f)
             vr = p.text((xv, y), val, f)
             p.add(field=field, section=None, ordinal=0, value=val, valueRect=vr, labelRect=lr, critical=field in CRITICAL)
         y += 70
@@ -118,7 +138,7 @@ def doc_table(rng, seed, blanks=False, rows=None, ruled=False):
     xs = [60, 290, 540, 830]; hy = 150
     labs = {}
     for field, x in zip(TABLE_COLS, xs):
-        labs[field] = p.text((x, hy), rng.r.choice(LABELS[field]), fb)
+        labs[field] = p.text((x, hy), rng.label(field, p, fb, 218 if x < 830 else 250), fb)
     if ruled:
         p.d.line([(50, hy + 40), (1040, hy + 40)], fill=120, width=2)
     y = hy + 62
@@ -158,15 +178,15 @@ def doc_repeated(rng, seed):
     p.text((60, 40), 'FICTIONAL OPTION COMPARISON', font('bold', 34))
     p.add_secs = []
     y = 130
-    pid = rng.pid(); lr = p.text((60, y), 'Participant ID:', f); vr = p.text((420, y), pid, f)
+    pid = rng.pid(); head = rng.label('participant_id', p, f, 348, fixed=0, suffix=':'); lr = p.text((60, y), head, f); vr = p.text((420, y), pid, f)
     p.add(field='participant_id', section=None, ordinal=0, value=pid, valueRect=vr, labelRect=lr, critical=True)
     y = 210
     for sec in rng.r.sample(SECTIONS, 2):
         p.text((60, y), sec, fb); y += 56
         for field in ['monthly_benefit', 'retirement_date']:
-            lab = rng.r.choice(LABELS[field]) if False else LABELS[field][0]
+            lab = rng.label(field, p, f, 328, fixed=0, suffix=':')
             val = rng.value(field)
-            lr = p.text((80, y), lab + ':', f); vr = p.text((420, y), val, f)
+            lr = p.text((80, y), lab, f); vr = p.text((420, y), val, f)
             p.add(field=field, section=sec, ordinal=0, value=val, valueRect=vr, labelRect=lr, critical=True)
             y += 56
         y += 40
@@ -177,22 +197,22 @@ def doc_statement(rng, seed):
     p.text((60, 40), 'FICTIONAL BENEFIT STATEMENT', font('bold', 34))
     y = 120
     for field in ['participant_id', 'date_of_birth', 'normal_retirement_age']:
-        lab = LABELS[field][0]; val = rng.value(field)
-        lr = p.text((60, y), lab + ':', f); vr = p.text((420, y), val, f)
+        lab = rng.label(field, p, f, 348, fixed=0, suffix=':'); val = rng.value(field)
+        lr = p.text((60, y), lab, f); vr = p.text((420, y), val, f)
         p.add(field=field, section=None, ordinal=0, value=val, valueRect=vr, labelRect=lr, critical=field in CRITICAL)
         y += 54
     y += 30
     p.text((60, y), 'Accrued Benefit', fh); y += 56
     for field in ['retirement_date', 'monthly_benefit']:
-        lab = LABELS[field][0]; val = rng.value(field)
-        lr = p.text((80, y), lab + ':', f); vr = p.text((420, y), val, f)
+        lab = rng.label(field, p, f, 328, fixed=0, suffix=':'); val = rng.value(field)
+        lr = p.text((80, y), lab, f); vr = p.text((420, y), val, f)
         p.add(field=field, section='Accrued Benefit', ordinal=0, value=val, valueRect=vr, labelRect=lr, critical=True)
         y += 54
     y += 30
     p.text((60, y), 'Projection', fh); y += 56
     labs = {}
     xs = {'retirement_date': 80, 'monthly_benefit': 420}
-    for field, x in xs.items(): labs[field] = p.text((x, y), LABELS[field][2 if field == 'retirement_date' else 1], fb)
+    for field, x in xs.items(): labs[field] = p.text((x, y), rng.label(field, p, fb, 320, fixed=2 if field == 'retirement_date' else 1), fb)
     y += 56
     for r in range(3):
         for field, x in xs.items():
@@ -207,7 +227,9 @@ def doc_adjacent(rng, seed):
     p.text((60, 40), 'FICTIONAL SERVICE AND PAY RECORD', font('bold', 34))
     xs = [('service_years', 80), ('normal_retirement_age', 340), ('monthly_benefit', 520)]
     labs = {}
-    for field, x in xs: labs[field] = p.text((x, 130), LABELS[field][0] if field != 'normal_retirement_age' else 'NRA', fb)
+    for field, x in xs:
+        room = {80: 245, 340: 165, 520: 400}[x]
+        labs[field] = p.text((x, 130), rng.label(field, p, fb, room, fixed=1 if field == 'normal_retirement_age' else 0), fb)
     y = 190
     for r in range(rng.r.randint(5, 7)):
         for field, x in xs:
@@ -287,13 +309,15 @@ def plan_acceptance():
         for j, lvl in enumerate(levels): plan.append((fam, lvl))
     return plan
 
+SEED_BASE = {'dev': 1000, 'dev2': 5000, 'acceptance': 9000, 'dev3': 12000, 'acceptance-v3': 13000}
+
 def build(out, split):
     plan = PLAN_DEV if split == 'dev' else plan_acceptance()
-    base = {'dev': 1000, 'dev2': 5000, 'acceptance': 9000}[split]
+    base = SEED_BASE[split]
     os.makedirs(out, exist_ok=True)
     manifest = {'split': split, 'generator': 'tools/ocrbench/generate.py', 'documents': [], 'associations': 0}
     for i, (fam, lvl) in enumerate(plan):
-        seed = base + i; rng = Rng(seed)
+        seed = base + i; rng = Rng(seed, split in VARIANT_SPLITS)
         page = FAMILIES[fam](rng, seed)
         img, quality, rot = degrade(page, lvl, rng)
         name = f'{split}-{i:03d}'
@@ -315,5 +339,5 @@ def build(out, split):
     print(split, len(plan), 'documents', manifest['associations'], 'associations')
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--split', required=True, choices=['dev', 'dev2', 'acceptance'])
+    ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--split', required=True, choices=list(SEED_BASE))
     a = ap.parse_args(); build(a.out, a.split)

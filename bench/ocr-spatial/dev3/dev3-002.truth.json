@@ -1,0 +1,144 @@
+{
+ "document": "dev3-002",
+ "family": "kv-inline",
+ "degradation": "lowres",
+ "rotation": 0,
+ "seed": 12002,
+ "width": 660,
+ "height": 372,
+ "associations": [
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 0,
+   "value": "$4,925.47",
+   "valueRect": [
+    288.0,
+    93.0,
+    352.8,
+    107.4
+   ],
+   "labelRect": [
+    36.0,
+    93.6,
+    152.4,
+    108.6
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "07/03/2025",
+   "valueRect": [
+    288.0,
+    129.0,
+    361.8,
+    139.8
+   ],
+   "labelRect": [
+    36.0,
+    128.4,
+    162.6,
+    143.4
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "11/06/1984",
+   "valueRect": [
+    288.0,
+    163.8,
+    361.8,
+    174.6
+   ],
+   "labelRect": [
+    36.0,
+    163.8,
+    87.0,
+    174.6
+   ],
+   "critical": true
+  },
+  {
+   "field": "status",
+   "section": null,
+   "ordinal": 0,
+   "value": "Vested",
+   "valueRect": [
+    288.0,
+    198.0,
+    331.2,
+    209.4
+   ],
+   "labelRect": [
+    36.0,
+    198.0,
+    112.8,
+    209.4
+   ],
+   "critical": false
+  },
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN666461",
+   "valueRect": [
+    288.0,
+    233.4,
+    357.6,
+    244.2
+   ],
+   "labelRect": [
+    36.0,
+    232.8,
+    127.2,
+    247.8
+   ],
+   "critical": true
+  },
+  {
+   "field": "normal_retirement_age",
+   "section": null,
+   "ordinal": 0,
+   "value": "62",
+   "valueRect": [
+    288.0,
+    268.2,
+    304.2,
+    279.0
+   ],
+   "labelRect": [
+    36.0,
+    267.6,
+    150.6,
+    282.6
+   ],
+   "critical": false
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 0,
+   "value": "10.3",
+   "valueRect": [
+    288.0,
+    303.0,
+    316.2,
+    313.8
+   ],
+   "labelRect": [
+    36.0,
+    302.4,
+    148.8,
+    313.8
+   ],
+   "critical": false
+  }
+ ]
+}
