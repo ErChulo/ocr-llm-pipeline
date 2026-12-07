@@ -22,4 +22,5 @@ Claude cannot write or read acceptance* (permission rule). User runs v3 generate
 Decisions needed from me: (1) v3 wording pool: shared with dev3, or held out. (2) Confirm mappings: Pension/Benefit Amount = monthly; Years of/Pensionable Service = credited; Original Hire Date = hire; Plan/Employment Status = status; *Start Date = retirement; Normal Pension Age = NRA; Employee ID = participant ID.
 
 Order of work: G1 acceptance v3 -> G2 -> G3 -> office tiers -> acceptance runner and docs -> verifier -> RC decision.
+Audit 2db076f: scorer (frozen) counts a correct value as exact even if syntaxValid=false (confidence gate). Report accepted rate separately.
 Ask before adding any dependency.
