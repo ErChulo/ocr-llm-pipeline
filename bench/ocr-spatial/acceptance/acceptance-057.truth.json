@@ -3,7 +3,7 @@
  "family": "repeated-labels",
  "degradation": "rot270",
  "rotation": 270,
- "seed": 5057,
+ "seed": 9057,
  "width": 720,
  "height": 1100,
  "associations": [
@@ -11,7 +11,7 @@
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN785096",
+   "value": "PN169969",
    "valueRect": [
     136,
     562,
@@ -30,7 +30,7 @@
    "field": "monthly_benefit",
    "section": "Lump Sum Option",
    "ordinal": 0,
-   "value": "$5,124.48",
+   "value": "$3,724.67",
    "valueRect": [
     270,
     569,
@@ -49,7 +49,7 @@
    "field": "retirement_date",
    "section": "Lump Sum Option",
    "ordinal": 0,
-   "value": "01/08/2023",
+   "value": "09/08/2031",
    "valueRect": [
     327,
     555,
@@ -66,9 +66,9 @@
   },
   {
    "field": "monthly_benefit",
-   "section": "Joint and Survivor Annuity",
+   "section": "Accrued Benefit",
    "ordinal": 0,
-   "value": "$2,247.62",
+   "value": "$8,133.99",
    "valueRect": [
     478,
     569,
@@ -85,9 +85,9 @@
   },
   {
    "field": "retirement_date",
-   "section": "Joint and Survivor Annuity",
+   "section": "Accrued Benefit",
    "ordinal": 0,
-   "value": "01/12/2033",
+   "value": "07/28/2025",
    "valueRect": [
     535,
     555,

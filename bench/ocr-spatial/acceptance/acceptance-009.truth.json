@@ -3,76 +3,76 @@
  "family": "kv-inline",
  "degradation": "scan",
  "rotation": 0,
- "seed": 5009,
+ "seed": 9009,
  "width": 1100,
  "height": 620,
  "associations": [
   {
-   "field": "monthly_benefit",
+   "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "$1,703.13",
+   "value": "PN598700",
    "valueRect": [
     480,
-    155,
-    588,
-    179
+    157,
+    596,
+    175
    ],
    "labelRect": [
     60,
     156,
-    241,
+    194,
     175
    ],
    "critical": true
   },
   {
-   "field": "service_years",
+   "field": "status",
    "section": null,
    "ordinal": 0,
-   "value": "17.3",
+   "value": "Vested",
    "valueRect": [
     480,
-    215,
-    527,
+    214,
+    552,
     233
    ],
    "labelRect": [
     60,
-    214,
-    214,
+    215,
+    134,
     233
    ],
    "critical": false
   },
   {
-   "field": "hire_date",
+   "field": "service_years",
    "section": null,
    "ordinal": 0,
-   "value": "06/19/1994",
+   "value": "34.7",
    "valueRect": [
     480,
     273,
-    604,
+    527,
     291
    ],
    "labelRect": [
     60,
     272,
-    173,
+    214,
     291
    ],
    "critical": false
   },
   {
-   "field": "normal_retirement_age",
+   "field": "date_of_birth",
    "section": null,
    "ordinal": 0,
-   "value": "66",
+   "value": "07/15/1972",
    "valueRect": [
     480,
     331,
-    507,
+    603,
     349
    ],
    "labelRect": [
@@ -81,64 +81,64 @@
     125,
     349
    ],
+   "critical": true
+  },
+  {
+   "field": "normal_retirement_age",
+   "section": null,
+   "ordinal": 0,
+   "value": "60",
+   "valueRect": [
+    480,
+    389,
+    507,
+    407
+   ],
+   "labelRect": [
+    60,
+    388,
+    327,
+    413
+   ],
    "critical": false
   },
   {
    "field": "retirement_date",
    "section": null,
    "ordinal": 0,
-   "value": "02/22/2021",
-   "valueRect": [
-    480,
-    389,
-    603,
-    407
-   ],
-   "labelRect": [
-    60,
-    388,
-    262,
-    407
-   ],
-   "critical": true
-  },
-  {
-   "field": "participant_id",
-   "section": null,
-   "ordinal": 0,
-   "value": "PN775778",
+   "value": "11/21/2036",
    "valueRect": [
     480,
     447,
-    596,
+    602,
     465
    ],
    "labelRect": [
     60,
     446,
-    194,
+    245,
     465
    ],
    "critical": true
   },
   {
-   "field": "date_of_birth",
+   "field": "hire_date",
    "section": null,
    "ordinal": 0,
-   "value": "07/07/1939",
+   "value": "07/20/2011",
    "valueRect": [
     480,
     505,
-    603,
+    602,
     523
    ],
    "labelRect": [
     60,
     504,
-    181,
+    173,
     523
    ],
-   "critical": true
+   "critical": false
   }
  ]
 }

@@ -3,83 +3,83 @@
  "family": "kv-inline",
  "degradation": "rot90",
  "rotation": 90,
- "seed": 5005,
+ "seed": 9005,
  "width": 620,
  "height": 1100,
  "associations": [
   {
-   "field": "monthly_benefit",
+   "field": "status",
    "section": null,
    "ordinal": 0,
-   "value": "$1,597.22",
+   "value": "Active",
    "valueRect": [
-    442,
+    445,
     480,
-    465,
-    600
+    464,
+    552
    ],
    "labelRect": [
     439,
     60,
-    465,
-    254
+    464,
+    257
    ],
-   "critical": true
+   "critical": false
   },
   {
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN192901",
+   "value": "PN456908",
    "valueRect": [
     387,
     480,
-    406,
-    608
+    405,
+    596
    ],
    "labelRect": [
-    381,
+    387,
     60,
-    407,
-    230
+    406,
+    194
    ],
    "critical": true
   },
   {
-   "field": "date_of_birth",
+   "field": "retirement_date",
    "section": null,
    "ordinal": 0,
-   "value": "08/07/1947",
+   "value": "10/20/2026",
    "valueRect": [
     329,
     480,
-    349,
-    615
+    347,
+    603
    ],
    "labelRect": [
     329,
     60,
-    349,
-    218
+    348,
+    262
    ],
    "critical": true
   },
   {
-   "field": "status",
+   "field": "normal_retirement_age",
    "section": null,
    "ordinal": 0,
-   "value": "Retired",
+   "value": "62",
    "valueRect": [
     271,
     480,
-    291,
-    567
+    289,
+    507
    ],
    "labelRect": [
-    265,
+    271,
     60,
-    291,
-    279
+    289,
+    125
    ],
    "critical": false
   },
@@ -87,56 +87,56 @@
    "field": "hire_date",
    "section": null,
    "ordinal": 0,
-   "value": "08/12/2007",
+   "value": "10/03/2014",
    "valueRect": [
     213,
     480,
-    233,
-    615
+    231,
+    604
    ],
    "labelRect": [
     213,
     60,
-    233,
-    182
+    232,
+    202
    ],
    "critical": false
   },
   {
-   "field": "service_years",
+   "field": "monthly_benefit",
    "section": null,
    "ordinal": 0,
-   "value": "20.6",
+   "value": "$3,755.50",
    "valueRect": [
-    155,
+    151,
     480,
-    174,
-    533
-   ],
-   "labelRect": [
-    155,
-    60,
     175,
-    233
+    588
    ],
-   "critical": false
+   "labelRect": [
+    149,
+    60,
+    174,
+    247
+   ],
+   "critical": true
   },
   {
-   "field": "retirement_date",
+   "field": "date_of_birth",
    "section": null,
    "ordinal": 0,
-   "value": "06/25/2030",
+   "value": "09/19/1956",
    "valueRect": [
     97,
     480,
-    117,
-    615
+    115,
+    603
    ],
    "labelRect": [
     97,
     60,
-    116,
-    330
+    115,
+    125
    ],
    "critical": true
   }

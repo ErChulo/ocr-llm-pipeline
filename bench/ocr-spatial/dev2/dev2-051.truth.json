@@ -1,0 +1,106 @@
+{
+ "document": "dev2-051",
+ "family": "repeated-labels",
+ "degradation": "scan",
+ "rotation": 0,
+ "seed": 5051,
+ "width": 1100,
+ "height": 720,
+ "associations": [
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN222111",
+   "valueRect": [
+    420,
+    136,
+    534,
+    153
+   ],
+   "labelRect": [
+    60,
+    135,
+    217,
+    158
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Joint and Survivor Annuity",
+   "ordinal": 0,
+   "value": "$9,231.01",
+   "valueRect": [
+    420,
+    270,
+    531,
+    292
+   ],
+   "labelRect": [
+    80,
+    271,
+    259,
+    294
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Joint and Survivor Annuity",
+   "ordinal": 0,
+   "value": "04/22/2036",
+   "valueRect": [
+    420,
+    327,
+    545,
+    345
+   ],
+   "labelRect": [
+    80,
+    327,
+    269,
+    345
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Accrued Benefit",
+   "ordinal": 0,
+   "value": "$7,154.01",
+   "valueRect": [
+    420,
+    478,
+    531,
+    500
+   ],
+   "labelRect": [
+    80,
+    479,
+    259,
+    502
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Accrued Benefit",
+   "ordinal": 0,
+   "value": "07/01/2022",
+   "valueRect": [
+    420,
+    535,
+    545,
+    553
+   ],
+   "labelRect": [
+    80,
+    535,
+    269,
+    553
+   ],
+   "critical": true
+  }
+ ]
+}

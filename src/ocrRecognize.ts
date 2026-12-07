@@ -33,6 +33,8 @@ export const MIN_ASSOCIATIONS=3;
 export const WEAK_CONFIDENCE=88;
 /** Text below this measured height is re-read at higher resolution. */
 export const MIN_WORD_HEIGHT_PX=16;
+/** Pages whose long edge is below this are also read at 2x (about 120 dpi on letter paper). */
+export const MIN_LONG_EDGE_PX=1000;
 type Pass=PassSummary&{associations:Association[]};
 
 /** Read pixel size from a baseline or progressive JPEG header. Null if absent. */
@@ -93,11 +95,12 @@ export async function recognizeAssociations(args:{
   const summary=()=>passes.map(({associations:_a,...s})=>s);
   const upright=passes[0];
   // Resolution normalization: small measured text is re-read at 2x.
-  if(imageOps&&upright.medianWordHeight>0&&upright.medianWordHeight<MIN_WORD_HEIGHT_PX)
-    passes.push(await run(0,2));
+  const smallText=(p:Pass)=>p.medianWordHeight>0&&p.medianWordHeight<MIN_WORD_HEIGHT_PX;
+  const smallPage=Math.max(ow,oh)<MIN_LONG_EDGE_PX;
+  if(imageOps&&(smallPage||smallText(upright)))passes.push(await run(0,2));
   // Degraded page: weak OCR confidence triggers one enhanced re-read.
   if(imageOps&&upright.confidence<WEAK_CONFIDENCE){
-    passes.push(await run(0,upright.medianWordHeight>0&&upright.medianWordHeight<MIN_WORD_HEIGHT_PX?2:1,true));
+    passes.push(await run(0,(smallPage||smallText(upright))?2:1,true));
   }
   let best=passes.reduce((a,b)=>better(b,a)?b:a);
   if(best.count>=MIN_ASSOCIATIONS)
@@ -106,7 +109,7 @@ export async function recognizeAssociations(args:{
   if(!args.orient||!imageOps)return abstain('weak-without-orientation-pass',summary());
   for(const turn of [90,180,270] as RasterQuarterTurn[]){
     const p=await run(turn,1);passes.push(p);
-    if(imageOps&&p.medianWordHeight>0&&p.medianWordHeight<MIN_WORD_HEIGHT_PX)passes.push(await run(turn,2));
+    if(imageOps&&(smallPage||smallText(p)))passes.push(await run(turn,2));
   }
   const perTurn=([0,90,180,270] as RasterQuarterTurn[]).map(t=>
     passes.filter(p=>p.turn===t).reduce((a,b)=>better(b,a)?b:a)).sort((a,b)=>b.count-a.count);

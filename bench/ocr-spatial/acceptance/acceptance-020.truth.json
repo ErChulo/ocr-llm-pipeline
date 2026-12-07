@@ -3,7 +3,7 @@
  "family": "two-column",
  "degradation": "clean",
  "rotation": 0,
- "seed": 5020,
+ "seed": 9020,
  "width": 1100,
  "height": 560,
  "associations": [
@@ -11,7 +11,7 @@
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN989491",
+   "value": "PN516249",
    "valueRect": [
     250,
     155,
@@ -21,8 +21,8 @@
    "labelRect": [
     50,
     155,
-    214,
-    177
+    175,
+    172
    ],
    "critical": true
   },
@@ -30,7 +30,7 @@
    "field": "retirement_date",
    "section": null,
    "ordinal": 0,
-   "value": "12/27/2039",
+   "value": "10/20/2038",
    "valueRect": [
     850,
     155,
@@ -40,7 +40,7 @@
    "labelRect": [
     580,
     155,
-    761,
+    820,
     172
    ],
    "critical": true
@@ -49,7 +49,7 @@
    "field": "date_of_birth",
    "section": null,
    "ordinal": 0,
-   "value": "09/07/1960",
+   "value": "06/20/1951",
    "valueRect": [
     250,
     225,
@@ -59,7 +59,7 @@
    "labelRect": [
     50,
     225,
-    190,
+    163,
     242
    ],
    "critical": true
@@ -68,7 +68,7 @@
    "field": "monthly_benefit",
    "section": null,
    "ordinal": 0,
-   "value": "$6,416.50",
+   "value": "$9,450.78",
    "valueRect": [
     850,
     224,
@@ -78,7 +78,7 @@
    "labelRect": [
     580,
     225,
-    759,
+    752,
     247
    ],
    "critical": true
@@ -87,7 +87,7 @@
    "field": "hire_date",
    "section": null,
    "ordinal": 0,
-   "value": "09/05/1996",
+   "value": "12/15/1995",
    "valueRect": [
     250,
     295,
@@ -97,7 +97,7 @@
    "labelRect": [
     50,
     295,
-    158,
+    185,
     312
    ],
    "critical": false
@@ -106,7 +106,7 @@
    "field": "service_years",
    "section": null,
    "ordinal": 0,
-   "value": "36.8",
+   "value": "27.6",
    "valueRect": [
     850,
     295,
@@ -125,18 +125,18 @@
    "field": "status",
    "section": null,
    "ordinal": 0,
-   "value": "Beneficiary",
+   "value": "Active",
    "valueRect": [
     250,
     365,
-    369,
-    387
+    315,
+    382
    ],
    "labelRect": [
     50,
     365,
-    245,
-    387
+    125,
+    382
    ],
    "critical": false
   },

@@ -3,62 +3,62 @@
  "family": "kv-inline",
  "degradation": "rot270",
  "rotation": 270,
- "seed": 5007,
+ "seed": 9007,
  "width": 620,
  "height": 1100,
  "associations": [
   {
-   "field": "service_years",
+   "field": "date_of_birth",
    "section": null,
    "ordinal": 0,
-   "value": "20.3",
+   "value": "12/07/1946",
    "valueRect": [
+    157,
+    497,
+    175,
+    620
+   ],
+   "labelRect": [
     156,
-    567,
-    175,
-    620
-   ],
-   "labelRect": [
-    155,
-    833,
+    919,
     175,
     1040
    ],
-   "critical": false
-  },
-  {
-   "field": "hire_date",
-   "section": null,
-   "ordinal": 0,
-   "value": "06/23/1990",
-   "valueRect": [
-    213,
-    485,
-    233,
-    620
-   ],
-   "labelRect": [
-    213,
-    888,
-    233,
-    1040
-   ],
-   "critical": false
+   "critical": true
   },
   {
    "field": "status",
    "section": null,
    "ordinal": 0,
-   "value": "Retired",
+   "value": "Vested",
    "valueRect": [
-    271,
-    533,
+    214,
+    548,
+    233,
+    620
+   ],
+   "labelRect": [
+    215,
+    966,
+    233,
+    1040
+   ],
+   "critical": false
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 0,
+   "value": "13.9",
+   "valueRect": [
+    273,
+    573,
     291,
     620
    ],
    "labelRect": [
     272,
-    956,
+    886,
     291,
     1040
    ],
@@ -70,15 +70,15 @@
    "ordinal": 0,
    "value": "62",
    "valueRect": [
-    330,
-    590,
+    331,
+    593,
     349,
     620
    ],
    "labelRect": [
     330,
-    975,
-    349,
+    773,
+    355,
     1040
    ],
    "critical": false
@@ -87,36 +87,17 @@
    "field": "retirement_date",
    "section": null,
    "ordinal": 0,
-   "value": "10/08/2026",
+   "value": "10/13/2026",
    "valueRect": [
-    387,
-    485,
+    389,
+    497,
     407,
     620
    ],
    "labelRect": [
-    387,
-    819,
+    388,
+    838,
     407,
-    1040
-   ],
-   "critical": true
-  },
-  {
-   "field": "date_of_birth",
-   "section": null,
-   "ordinal": 0,
-   "value": "06/09/1967",
-   "valueRect": [
-    445,
-    485,
-    465,
-    620
-   ],
-   "labelRect": [
-    445,
-    912,
-    465,
     1040
    ],
    "critical": true
@@ -125,20 +106,39 @@
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN297506",
+   "value": "PN721157",
    "valueRect": [
-    504,
-    492,
+    447,
+    505,
+    465,
+    620
+   ],
+   "labelRect": [
+    446,
+    906,
+    465,
+    1040
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "03/06/1990",
+   "valueRect": [
+    505,
+    497,
     523,
     620
    ],
    "labelRect": [
-    503,
-    870,
-    529,
+    504,
+    927,
+    523,
     1040
    ],
-   "critical": true
+   "critical": false
   }
  ]
 }

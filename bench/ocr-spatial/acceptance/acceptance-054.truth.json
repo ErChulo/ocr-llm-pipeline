@@ -3,7 +3,7 @@
  "family": "repeated-labels",
  "degradation": "skew-",
  "rotation": 0,
- "seed": 5054,
+ "seed": 9054,
  "width": 1100,
  "height": 720,
  "associations": [
@@ -11,7 +11,7 @@
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN275291",
+   "value": "PN661348",
    "valueRect": [
     425.5,
     132.7,
@@ -28,9 +28,9 @@
   },
   {
    "field": "monthly_benefit",
-   "section": "Single Life Annuity",
+   "section": "Accrued Benefit",
    "ordinal": 0,
-   "value": "$5,556.33",
+   "value": "$7,499.06",
    "valueRect": [
     421.8,
     266.6,
@@ -47,14 +47,14 @@
   },
   {
    "field": "retirement_date",
-   "section": "Single Life Annuity",
+   "section": "Accrued Benefit",
    "ordinal": 0,
-   "value": "08/11/2021",
+   "value": "05/24/2024",
    "valueRect": [
     420.4,
     323.6,
-    543.9,
-    344.8
+    545.9,
+    344.9
    ],
    "labelRect": [
     80.6,
@@ -66,9 +66,9 @@
   },
   {
    "field": "monthly_benefit",
-   "section": "Accrued Benefit",
+   "section": "Lump Sum Option",
    "ordinal": 0,
-   "value": "$9,558.33",
+   "value": "$3,542.91",
    "valueRect": [
     416.4,
     474.6,
@@ -85,13 +85,13 @@
   },
   {
    "field": "retirement_date",
-   "section": "Accrued Benefit",
+   "section": "Lump Sum Option",
    "ordinal": 0,
-   "value": "11/22/2031",
+   "value": "10/08/2034",
    "valueRect": [
     415.0,
     531.5,
-    538.4,
+    540.4,
     552.8
    ],
    "labelRect": [

@@ -116,6 +116,7 @@ function matchLabel(seg:Seg,specs:readonly FieldSpec[]):LabelHit|null{
   }
   return best;
 }
+const outBoxOf=(ws:W[]):MeasuredRasterBox=>union(ws.map(w=>(w as any).o??w));
 function valueFrom(ws:W[],spec:FieldSpec){
   if(!ws.length)return null;
   // A numeric field cannot be filled by a purely alphabetic cell (likely an unread label).
@@ -123,11 +124,29 @@ function valueFrom(ws:W[],spec:FieldSpec){
   // OCR may split a thousands-grouped number after its comma. Rejoin only that case.
   const text=ws.reduce((acc,w,i)=>i===0?w.text:
     acc+(/,$/.test(acc)&&/^\d/.test(w.text)?'':' ')+w.text,'');
-  return {text,box:union(ws),conf:Math.min(...ws.map(w=>w.confidence)),valid:spec.valuePattern.test(text)};
+  return {text,box:outBoxOf(ws),conf:Math.min(...ws.map(w=>w.confidence)),valid:spec.valuePattern.test(text)};
 }
 const overlapX=(a:{x0:number;x1:number},b:{x0:number;x1:number})=>
   Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0);
 
+/**
+ * Estimate page skew as a slope (dy/dx) from word centers. A shear that makes
+ * text rows horizontal maximizes the sharpness of the row histogram.
+ * Returns 0 unless the improvement is clear. Geometry only.
+ */
+export function estimateSkewSlope(words:readonly W[]):number{
+  if(words.length<12)return 0;
+  const bin=Math.max(3,median(words.map(hgt))*0.5);
+  const score=(m:number)=>{
+    const counts=new Map<number,number>();
+    for(const w of words){const y=cy(w)-m*cx(w);const k=Math.floor(y/bin);counts.set(k,(counts.get(k)??0)+1);}
+    let s=0;for(const v of counts.values())s+=v*v;return s;
+  };
+  const base=score(0);let best=0,bestScore=base;
+  for(let m=-0.06;m<=0.0601;m+=0.002){const sc=score(m);if(sc>bestScore){bestScore=sc;best=m;}}
+  return bestScore>base*1.08&&Math.abs(best)>=0.008?best:0;
+}
+type SW=W&{o:W};
 export function associateLabelValues(args:{
   page:number;imageWidth:number;imageHeight:number;
   words:readonly MeasuredOcrWord[];config:AssociationConfig;
@@ -140,7 +159,14 @@ export function associateLabelValues(args:{
   if(words.some(w=>!validWord(w,iw,ih)))return none('untrusted-word-box');
   // Drop OCR noise: punctuation-only tokens and specks far smaller than body text.
   const bodyH=median(words.map(hgt));
-  const kept=words.filter(w=>/[A-Za-z0-9$]/.test(w.text)&&hgt(w)>=bodyH*0.4);
+  const kept0=words.filter(w=>/[A-Za-z0-9$]/.test(w.text)&&hgt(w)>=bodyH*0.4);
+  // Deskew by shearing word centers; every output box is the ORIGINAL measured box.
+  const slope=estimateSkewSlope(kept0);
+  const kept:SW[]=kept0.map(w=>{
+    const d=-slope*cx(w);
+    return {...w,bbox:{x0:w.bbox.x0,x1:w.bbox.x1,y0:w.bbox.y0+d,y1:w.bbox.y1+d},o:w};
+  });
+  const outBox=(ws:W[]):MeasuredRasterBox=>union(ws.map(w=>(w as SW).o));
   const lines=clusterLines(kept);
   const segs=segments(lines);
   const hits:LabelHit[]=[];
@@ -179,7 +205,9 @@ export function associateLabelValues(args:{
   const byLine=new Map<number,LabelHit[]>();
   for(const h of hits){const a=byLine.get(h.seg.line)??[];a.push(h);byLine.set(h.seg.line,a);}
   const headerLines=[...byLine.entries()].filter(([li,hs])=>hs.length>=2&&hs.every(h=>h.rest.length===0)&&
-    segs.filter(s=>s.line===li).every(s=>labelSegs.has(s)))
+    segs.filter(s=>s.line===li&&!labelSegs.has(s)).every(s=>
+      // Unread header text (OCR garbage) is tolerated; real data values are not.
+      !config.fields.some(f=>f.valuePattern.test(s.text))))
     .map(([i])=>i).sort((a,b)=>a-b);
   const handled=new Set<LabelHit>();
   for(const li of headerLines){
@@ -198,7 +226,10 @@ export function associateLabelValues(args:{
       if(segs.some(s=>s.line===r&&labelSegs.has(s)))break;
       const cells=new Map<number,W[]>();
       let ambiguous=false;
+      const window=Math.max(lineH*2.5,40);
       for(const w of line.words){
+        // A word far from every header column is not a table cell (stray mark).
+        if(!headers.some(h=>Math.max(h.seg.x0-w.bbox.x1,w.bbox.x0-h.seg.x1,0)<=window))continue;
         let bi=-1,bo=0;
         headers.forEach((h,i)=>{const o=overlapX(w.bbox,h.seg);if(o>bo){bo=o;bi=i;}});
         if(bi<0){
@@ -211,6 +242,12 @@ export function associateLabelValues(args:{
         const a=cells.get(bi)??[];a.push(w);cells.set(bi,a);
       }
       if(ambiguous&&cells.size===0)continue;
+      // A row exists only if at least one cell holds text of the right syntax.
+      const rowReal=headers.some((h,i)=>{
+        const t=(cells.get(i)??[]).sort((a,b)=>a.bbox.x0-b.bbox.x0);
+        return t.length>0&&h.spec.valuePattern.test(t.map(w=>w.text).join(' '));
+      });
+      if(!rowReal)continue;
       lastY=line.yc;
       headers.forEach((h,i)=>{
         const spec=h.spec;
@@ -222,7 +259,7 @@ export function associateLabelValues(args:{
         ws.forEach(w=>consumed.add(w));
         associations.push({page,field:spec.field,section:sectionOf(h.seg),ordinal,
           valueText:v.text,valueBox:v.box,confidence:v.conf,labelText:h.labelText,
-          labelBox:union(h.labelWords),relation:'table-cell',syntaxValid:v.valid});
+          labelBox:outBox(h.labelWords),relation:'table-cell',syntaxValid:v.valid});
       });
     }
     headers.forEach(h=>handled.add(h));
@@ -232,7 +269,7 @@ export function associateLabelValues(args:{
   const kvHits=hits.filter(h=>!handled.has(h)).sort((a,b)=>
     a.seg.line-b.seg.line||a.seg.x0-b.seg.x0);
   for(const h of kvHits){
-    const spec=h.spec,labelBox=union(h.labelWords);
+    const spec=h.spec,labelBox=outBox(h.labelWords);
     const key=spec.field+'|'+(sectionOf(h.seg)??'');
     const ordinal=ordinalKV.get(key)??0;ordinalKV.set(key,ordinal+1);
     let relation:Association['relation']|null=null,cand:W[]=[];

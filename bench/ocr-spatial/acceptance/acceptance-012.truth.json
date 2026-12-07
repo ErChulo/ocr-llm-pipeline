@@ -3,7 +3,7 @@
  "family": "kv-stacked",
  "degradation": "lowres",
  "rotation": 0,
- "seed": 5012,
+ "seed": 9012,
  "width": 660,
  "height": 312,
  "associations": [
@@ -11,7 +11,7 @@
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN158999",
+   "value": "PN999575",
    "valueRect": [
     36.0,
     141.6,
@@ -21,7 +21,7 @@
    "labelRect": [
     36.0,
     105.0,
-    132.6,
+    141.6,
     118.8
    ],
    "critical": true
@@ -30,7 +30,7 @@
    "field": "date_of_birth",
    "section": null,
    "ordinal": 0,
-   "value": "09/08/1945",
+   "value": "04/27/1967",
    "valueRect": [
     180.0,
     141.0,
@@ -49,7 +49,7 @@
    "field": "retirement_date",
    "section": null,
    "ordinal": 0,
-   "value": "03/26/2025",
+   "value": "09/12/2032",
    "valueRect": [
     336.0,
     141.0,
@@ -68,7 +68,7 @@
    "field": "monthly_benefit",
    "section": null,
    "ordinal": 0,
-   "value": "$2,175.22",
+   "value": "$5,190.14",
    "valueRect": [
     498.0,
     140.4,
@@ -78,8 +78,8 @@
    "labelRect": [
     498.0,
     105.0,
-    610.8,
-    118.8
+    609.6,
+    115.8
    ],
    "critical": true
   },
@@ -87,17 +87,17 @@
    "field": "hire_date",
    "section": null,
    "ordinal": 0,
-   "value": "11/22/1980",
+   "value": "04/17/1995",
    "valueRect": [
     36.0,
     243.0,
-    109.8,
+    111.0,
     253.8
    ],
    "labelRect": [
     36.0,
     207.0,
-    120.0,
+    102.0,
     217.8
    ],
    "critical": false
@@ -106,17 +106,17 @@
    "field": "service_years",
    "section": null,
    "ordinal": 0,
-   "value": "28.4",
+   "value": "5.0",
    "valueRect": [
     180.0,
     243.6,
-    209.4,
+    201.0,
     253.8
    ],
    "labelRect": [
     180.0,
     207.0,
-    277.2,
+    298.2,
     217.8
    ],
    "critical": false
@@ -125,11 +125,11 @@
    "field": "status",
    "section": null,
    "ordinal": 0,
-   "value": "Vested",
+   "value": "Retired",
    "valueRect": [
     336.0,
     243.0,
-    381.6,
+    384.6,
     253.8
    ],
    "labelRect": [

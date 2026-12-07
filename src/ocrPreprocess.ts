@@ -27,7 +27,33 @@ export function scaleBilinear({width:w,height:h,gray}:Gray,k:number):Gray{
   return {width:W,height:H,gray:o};
 }
 /** 3x3 median removes isolated speckle; local-mean threshold removes background tone. */
-export function enhance({width:w,height:h,gray}:Gray,window=41,bias=14):Gray{
+/** Paint over long thin dark horizontal or vertical runs (table rules). Text strokes are short. */
+export function removeRules({width:w,height:h,gray}:Gray,minRun=120,maxThickness=5,darkBelow=170):Gray{
+  const out=new Uint8ClampedArray(gray);
+  const dark=(x:number,y:number)=>gray[y*w+x]<darkBelow;
+  for(let y=0;y<h;y++){let x=0;while(x<w){
+    if(!dark(x,y)){x++;continue;}
+    let e=x;while(e<w&&dark(e,y))e++;
+    if(e-x>=minRun){
+      // Confirm thin: pixels maxThickness+1 above and below are mostly light.
+      const t=maxThickness+1;let light=0,n=0;
+      for(let xx=x;xx<e;xx+=4){n++;if((y-t<0||!dark(xx,y-t))&&(y+t>=h||!dark(xx,y+t)))light++;}
+      if(light/n>0.8)for(let xx=x;xx<e;xx++)out[y*w+xx]=255;
+    }
+    x=e;}}
+  for(let x=0;x<w;x++){let y=0;while(y<h){
+    if(!dark(x,y)){y++;continue;}
+    let e=y;while(e<h&&dark(x,e))e++;
+    if(e-y>=minRun){
+      const t=maxThickness+1;let light=0,n=0;
+      for(let yy=y;yy<e;yy+=4){n++;if((x-t<0||!dark(x-t,yy))&&(x+t>=w||!dark(x+t,yy)))light++;}
+      if(light/n>0.8)for(let yy=y;yy<e;yy++)out[yy*w+x]=255;
+    }
+    y=e;}}
+  return {width:w,height:h,gray:out};
+}
+export function enhance(input:Gray,window=41,bias=14):Gray{
+  const {width:w,height:h,gray}=removeRules(input);
   const med=new Uint8ClampedArray(w*h),buf=new Array<number>(9);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     let n=0;

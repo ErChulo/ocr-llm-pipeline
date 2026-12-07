@@ -3,7 +3,7 @@
  "family": "kv-stacked",
  "degradation": "rot90",
  "rotation": 90,
- "seed": 5015,
+ "seed": 9015,
  "width": 520,
  "height": 1100,
  "associations": [
@@ -11,7 +11,7 @@
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN706101",
+   "value": "PN041481",
    "valueRect": [
     267,
     60,
@@ -19,10 +19,10 @@
     178
    ],
    "labelRect": [
-    322,
+    327,
     60,
     345,
-    236
+    188
    ],
    "critical": true
   },
@@ -30,7 +30,7 @@
    "field": "date_of_birth",
    "section": null,
    "ordinal": 0,
-   "value": "09/02/1959",
+   "value": "05/28/1981",
    "valueRect": [
     267,
     300,
@@ -40,8 +40,8 @@
    "labelRect": [
     327,
     300,
-    345,
-    420
+    344,
+    356
    ],
    "critical": true
   },
@@ -49,7 +49,7 @@
    "field": "retirement_date",
    "section": null,
    "ordinal": 0,
-   "value": "03/15/2021",
+   "value": "05/01/2022",
    "valueRect": [
     267,
     560,
@@ -68,7 +68,7 @@
    "field": "monthly_benefit",
    "section": null,
    "ordinal": 0,
-   "value": "$3,495.54",
+   "value": "$7,644.79",
    "valueRect": [
     264,
     830,
@@ -76,10 +76,10 @@
     941
    ],
    "labelRect": [
-    322,
+    327,
     830,
     345,
-    1027
+    1016
    ],
    "critical": true
   },
@@ -87,7 +87,7 @@
    "field": "hire_date",
    "section": null,
    "ordinal": 0,
-   "value": "04/19/1988",
+   "value": "12/22/1976",
    "valueRect": [
     97,
     60,
@@ -106,7 +106,7 @@
    "field": "service_years",
    "section": null,
    "ordinal": 0,
-   "value": "12.7",
+   "value": "35.7",
    "valueRect": [
     97,
     300,
@@ -117,7 +117,7 @@
     157,
     300,
     175,
-    462
+    497
    ],
    "critical": false
   },
@@ -125,18 +125,18 @@
    "field": "status",
    "section": null,
    "ordinal": 0,
-   "value": "Retired",
+   "value": "Vested",
    "valueRect": [
     97,
     560,
     115,
-    641
+    636
    ],
    "labelRect": [
-    157,
+    152,
     560,
-    174,
-    636
+    175,
+    773
    ],
    "critical": false
   }

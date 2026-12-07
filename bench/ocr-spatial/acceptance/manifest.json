@@ -7,8 +7,8 @@
    "family": "kv-inline",
    "degradation": "clean",
    "image": "acceptance-000.jpg",
-   "sha256": "6e97bd52fd41108cb378956b31a5a7f5d365990dcf32ca6b84ef45cc02af8692",
-   "truthSha256": "0c0b790038d899ce4e3e28a8fde9cf36cc259bb2723a57de90b050bec0c4007d",
+   "sha256": "b75cff8e0479fb9b84c4f73c0873b975aa7a4db37b58fab3b4a207e33e9d41c2",
+   "truthSha256": "afddb8c8f19f473621ea10c1590846d9b0afb20cf6fa9afe7e4f27cc78f3aede",
    "associations": 7
   },
   {
@@ -16,8 +16,8 @@
    "family": "kv-inline",
    "degradation": "scan",
    "image": "acceptance-001.jpg",
-   "sha256": "af7f3cd6ff0884285107a4144b1d044f6d31a2d1e6f25bdcd47a03adcf052807",
-   "truthSha256": "5fda9a25294a2b0bc7848ace3b1ba4511737a0597a143c7788aab3740eaf8954",
+   "sha256": "4eb01fa8a9c8acb88258b570c9121f37a513976b284aa55d5479462db8fcf827",
+   "truthSha256": "4ac97582225410329525263875dad5a7eb87eaadfd4d4a2ba5b57797b5539061",
    "associations": 7
   },
   {
@@ -25,8 +25,8 @@
    "family": "kv-inline",
    "degradation": "lowres",
    "image": "acceptance-002.jpg",
-   "sha256": "60f1d1ea744be159dede54162f2c8e78034a83160490a7a05d5253b29012fad8",
-   "truthSha256": "a6e39b0a88701702ae139dc03e617f6afd64af8a7584ecf77434de4ac0a38fae",
+   "sha256": "e39dbb7b4bc2cb3dcda27dfecc845e7db375a44913b47686a78b3c91ae080b77",
+   "truthSha256": "49cd4244b800d87b717fcf2a48c4d35830f96bfc54736e95055089ceddc10e95",
    "associations": 7
   },
   {
@@ -34,8 +34,8 @@
    "family": "kv-inline",
    "degradation": "skew+",
    "image": "acceptance-003.jpg",
-   "sha256": "a7cf5f09fb4317513e25c499b63440183b37521ce6777714d8a700a8b898dbf0",
-   "truthSha256": "44acd4fc442e9827ee9cfce83a2ad5d70ea86144e8741da8e830235c047c9ce2",
+   "sha256": "4c9f18086a772b3b84cad675eb0874dfc4938c5054eb2e8334ccba5c4e3f9adb",
+   "truthSha256": "08abe203ec589a6108afd40105f8e494ab3b8574d7dc887cdf779ff0d3715293",
    "associations": 7
   },
   {
@@ -43,8 +43,8 @@
    "family": "kv-inline",
    "degradation": "skew-",
    "image": "acceptance-004.jpg",
-   "sha256": "6447b67afb4cc1b1e2e5dbcee4f83e8a76f900e0f09f174202e5a297e5c2016a",
-   "truthSha256": "2d0575c6d9a789e8ffb8df631f0db106416ab19ab846e85e0fb53c036f1b57bd",
+   "sha256": "4948e50415cb47a3926aa75f690ca1a6cdbb8f0605162770fad34d5efe708bfa",
+   "truthSha256": "91f23f7374ed686a0d4ab12578667ad951a9766b64e699b48249bc715f8655ea",
    "associations": 7
   },
   {
@@ -52,8 +52,8 @@
    "family": "kv-inline",
    "degradation": "rot90",
    "image": "acceptance-005.jpg",
-   "sha256": "24858b07da45f89c8a836ea7e5f2393626a0fe33e2e813b29c3306812afbef16",
-   "truthSha256": "bd082aa51d6afc7919ef68dd1a873b94c515703548072ef42a957cb6b58d6990",
+   "sha256": "a68071109dab23add5e11180a67b23608f3cf1ca0fc1d1b48cf189223ae5461c",
+   "truthSha256": "3d2d218ffd78a31ae9e390570db64f9d0065974dd81df94865f5ac09847f0299",
    "associations": 7
   },
   {
@@ -61,8 +61,8 @@
    "family": "kv-inline",
    "degradation": "rot180",
    "image": "acceptance-006.jpg",
-   "sha256": "817537e4f7a2686dce585a34c232366beef8687d0856a46e15e00490920fbc86",
-   "truthSha256": "487a26af24a39bb340d04eb6053bdcdf0b4df418126810287876bba37ff38520",
+   "sha256": "774b7fb21f60f56c5aa137bec7bb3509ab4469e68e627fc75ab98a08f3d26b9e",
+   "truthSha256": "50d427ca11688128bbbec0364ccab3476506095b41bec5df0dbc80317f741523",
    "associations": 7
   },
   {
@@ -70,8 +70,8 @@
    "family": "kv-inline",
    "degradation": "rot270",
    "image": "acceptance-007.jpg",
-   "sha256": "fbfc0bf4cfef7c2bda8d8cb54f04b1863c79bbe493689c1807b85510d3032d7b",
-   "truthSha256": "ce5f308da8435175778dc232ce8ed5c4131c4798121bb40cdc9083eecf36c5f7",
+   "sha256": "f7f36919578082eadaa1790c69012a6e2f3e43f1f682c7dc1bb91d806ea8c6b5",
+   "truthSha256": "ba2677636a8c4f0e646117859d79d01e8c0d39db77815d3b3af7a4d5c467a0c6",
    "associations": 7
   },
   {
@@ -79,8 +79,8 @@
    "family": "kv-inline",
    "degradation": "photocopy",
    "image": "acceptance-008.jpg",
-   "sha256": "eb0a723aa632b3b7805faf9c33e54d6aa59e5485aba8b6a11715db7cc2fd7ca7",
-   "truthSha256": "56ff9e6cc7f132e0b52a1261e48acb80de7060dd29f199bfa7fc7627583bd830",
+   "sha256": "2ee23709a836c402935c1acdc57337e01bc92b491270748fdaf4e0950f356df6",
+   "truthSha256": "58dfbe563a829cb61c05ad78681b106b985944e6283de5e563d611352c7d4029",
    "associations": 7
   },
   {
@@ -88,8 +88,8 @@
    "family": "kv-inline",
    "degradation": "scan",
    "image": "acceptance-009.jpg",
-   "sha256": "2e1ea6c31586dd933fc26f03fbfc6252e0eb8fb777abd5b38e03af2497242a36",
-   "truthSha256": "9032dd09f95779bd2aed2961253fde9963bf0695f99c28287ffa7ef986e39e6e",
+   "sha256": "424f52fa703a9a12e7d0057277afad8380a71253067c099ca94b363f0427cbe0",
+   "truthSha256": "b16ed4daf1c906a79915cfbd0f05d68aebe050dc915067920db76eae8ef5e838",
    "associations": 7
   },
   {
@@ -97,8 +97,8 @@
    "family": "kv-stacked",
    "degradation": "clean",
    "image": "acceptance-010.jpg",
-   "sha256": "8bce2346b08b0d64d0264f7de52b0e64bc0ea9671e6405f3beb9eafd58dc5d90",
-   "truthSha256": "0cbbd7e7b8f941afee0908f2382bfede2ea63c6f54b28eda462076d552a12148",
+   "sha256": "77cc2407f83eb52a64b7a90bcdbf3278a49576be3b5c010fc5f1697c66cbd238",
+   "truthSha256": "e808c186c2ddda1512062f17407f6a709d1ecd20fd6a98a5d37d56630dbb53b3",
    "associations": 7
   },
   {
@@ -106,8 +106,8 @@
    "family": "kv-stacked",
    "degradation": "scan",
    "image": "acceptance-011.jpg",
-   "sha256": "36c7f66731461fe4a459c4648602e292e83eb07ed6b6a609184a05371e9c53c8",
-   "truthSha256": "ce3a49d1c988e719ef1309fc3482c1de269e7ad8b47758be33b861de4679f873",
+   "sha256": "3d7de0ea97c228a4e775bfe3d40063965927a4a1d39a313a17ccf4b4ab9bdc26",
+   "truthSha256": "51c43248b7be6db4a75f9efff0159f1bc98d69bab53eebf2cd83189747f6850e",
    "associations": 7
   },
   {
@@ -115,8 +115,8 @@
    "family": "kv-stacked",
    "degradation": "lowres",
    "image": "acceptance-012.jpg",
-   "sha256": "0db72bc25e091cbb89bb1cc271aea5821685a1b6f690b56fc133efdbf50d16c0",
-   "truthSha256": "3c638af519eb1b74936ec3cea9c037ac5c842e5d321aab39f714eb6017c7d547",
+   "sha256": "6ccffe1e1e9c6625fd7af46022bbcc5eb8f61ff43f7fbada98a3de2e616e14cf",
+   "truthSha256": "8db497fb2bcceb5b21671a497f80bd24b77ead94716c78c30aa6cea8b13722b7",
    "associations": 7
   },
   {
@@ -124,8 +124,8 @@
    "family": "kv-stacked",
    "degradation": "skew+",
    "image": "acceptance-013.jpg",
-   "sha256": "ba2dfdaecf80a074398c4adc291377a7d8d7555248f3f0c8bb81eabbfaff7b92",
-   "truthSha256": "f393cac065d69701e5c82ec7d60f0089050c6095b64c632748b8c2d09fcc1687",
+   "sha256": "b9abb69c7ef551c816e83dc6509a0df00055bb00c64e25ecca5b4639c7990cf9",
+   "truthSha256": "c3f1fd2c2cf06dfa2e11c9b22912266e6fd7d3a107f81b936c4c64b75a9b3440",
    "associations": 7
   },
   {
@@ -133,8 +133,8 @@
    "family": "kv-stacked",
    "degradation": "skew-",
    "image": "acceptance-014.jpg",
-   "sha256": "c455e839dca64236dcc714adf4977da3045fc2e61f627d9da853f1d0705633d5",
-   "truthSha256": "73bb0f68107bf5f16becddc46147cfcfc269b645e3ccf03ff0f56c2a71db5f01",
+   "sha256": "eba817d87b2867b85b0be41d2762734b7c5d04c7dcba18315f38f353aac6f939",
+   "truthSha256": "80f945f1ffec2253c78e4298962bcaf997bc8437d4de35bbe0bd344301130d2b",
    "associations": 7
   },
   {
@@ -142,8 +142,8 @@
    "family": "kv-stacked",
    "degradation": "rot90",
    "image": "acceptance-015.jpg",
-   "sha256": "5c9437b4012ea392275ab9f88af433fc3edc1c7dc94daa2e52036c7befd7a355",
-   "truthSha256": "f0e02c5c3e6f0eda4a454deb3de24cb20ec7af05bde16a5f6e3fe108a7ff5be2",
+   "sha256": "f8ad247295e5658eafc34a3ec17e4ca205c27f99a5acf7d1139961f164cfcbdc",
+   "truthSha256": "95e4eea5d86de6a4cea6d7c49e840b97c21c39508fa3ffc9805630efebedf94c",
    "associations": 7
   },
   {
@@ -151,8 +151,8 @@
    "family": "kv-stacked",
    "degradation": "rot180",
    "image": "acceptance-016.jpg",
-   "sha256": "db6949967d04c0d4ddce6b2ee43ced608d690e991be22eb928862e05741bb67b",
-   "truthSha256": "32e4b33fc0822ba014903e8a59cf5602b52c74e88d6ee1a79b6b028f9daf69ad",
+   "sha256": "60f3d01b2f6793d6254e916336790afffe51403d55ce1776022d8320d780c00d",
+   "truthSha256": "4d60343a62387d33feede8f8594ea67d105b00a537d84eb539f5f0ae9753642a",
    "associations": 7
   },
   {
@@ -160,8 +160,8 @@
    "family": "kv-stacked",
    "degradation": "rot270",
    "image": "acceptance-017.jpg",
-   "sha256": "82c5d1157d36c7d6ddab449e3651b85ae38132c59a8e228522e4ad8ef69dd3cd",
-   "truthSha256": "070e3b4f53fcc51d4835c40ee21e46ce1951341232bc85ecef402a85bd0ef4c1",
+   "sha256": "820263901528ca539f8e4672af61d2f7834672219a8334b804da98e9bc855b6e",
+   "truthSha256": "8515f533a1122c6bb5d1908602cbd95571141afb8934d9aaa0cbbdaa5dfa6a2c",
    "associations": 7
   },
   {
@@ -169,8 +169,8 @@
    "family": "kv-stacked",
    "degradation": "photocopy",
    "image": "acceptance-018.jpg",
-   "sha256": "9d87bf1be1199a66b6c85e83bcbb9e84b66a1e2c3de276d1050fd678032f36e7",
-   "truthSha256": "9d9bda074806cbd4611f3a4d831df4f7a10106ece6e69dc24a851d19e0d81b51",
+   "sha256": "470f995b3a26ebc9351986e805c79c327c2117d595781b1a802684572092e98c",
+   "truthSha256": "3272979f3e41eabcf2c64335f32bce09c9340110e99c9b110d833d665ed4a7ec",
    "associations": 7
   },
   {
@@ -178,8 +178,8 @@
    "family": "kv-stacked",
    "degradation": "scan",
    "image": "acceptance-019.jpg",
-   "sha256": "49fd3b8ea951d52dbe984fc7c4b858f92ec981ac76998a668e44db5c89a29875",
-   "truthSha256": "52d5bf2879ef57afd67d54faa3bbf581b407208d1af045cfdd10cd2b7c57db29",
+   "sha256": "2d41bed998cc1d473c9e8d9cef4e9e3c90722f0da99d5dcc7de0c4f0b17d7434",
+   "truthSha256": "cf3f28c6fe17ca9eaffeb02360acbf1fd7ac2f955c44c7adc288eb48991cdc8e",
    "associations": 7
   },
   {
@@ -187,8 +187,8 @@
    "family": "two-column",
    "degradation": "clean",
    "image": "acceptance-020.jpg",
-   "sha256": "b83a675c67b6d29a71c4ce7dc9d505954fdb1df4cfeca4d4fe251601a285ce87",
-   "truthSha256": "b16b2651ed18b80c68e0085f287e80540c4d8f8f96d7816d362dca77bd20a53d",
+   "sha256": "ecf2d96009d7f3ce7713245b4f9d4f28f40747d05cf596a1e5f028ab7f55cd70",
+   "truthSha256": "d7b3364a51c246d9fa972736a0450cfb1cb276c5ba77ba1f4314e481646b9ee5",
    "associations": 8
   },
   {
@@ -196,8 +196,8 @@
    "family": "two-column",
    "degradation": "scan",
    "image": "acceptance-021.jpg",
-   "sha256": "cd4a395987cd720348083c544b17554cbf923563ff22a97bb8815ce475944b07",
-   "truthSha256": "158d3f6f900f2b4baddace5abdd6cae2bc1c309be5e37ba089d56e71d364b332",
+   "sha256": "6f60cbd64d6ece8e96e47b89604f8d1e24f3d1a0a936eacbb6a9dc8f73b1136d",
+   "truthSha256": "abf5b8060114ce65f0de2ce3e7821ab065a669cb1d88b6619108eb3bd5813db3",
    "associations": 8
   },
   {
@@ -205,8 +205,8 @@
    "family": "two-column",
    "degradation": "lowres",
    "image": "acceptance-022.jpg",
-   "sha256": "e614b16591bf318bbb94ec4a26448522e7bd8a5c193d7db4984c2d951776c41d",
-   "truthSha256": "36caaa6e1ad20b436e39ff8409fe40cd3f71863482b609be040bd414a8c2be21",
+   "sha256": "24b62b1689ace87182be4921b319132ec2588b632ca9332fdf0d796ca6da2157",
+   "truthSha256": "3fe18db63c5877e429442d0d803fc7108b15b12fa97f9a67f269fc882fb23ac3",
    "associations": 8
   },
   {
@@ -214,8 +214,8 @@
    "family": "two-column",
    "degradation": "skew+",
    "image": "acceptance-023.jpg",
-   "sha256": "c97cf4e4e797bdb4931734fe714f59d5320963a3e089e307ffc592380e4d78b7",
-   "truthSha256": "75163ffc90b55ec5e9ec00610e3dfc26bc79e8c938e8bad2c2310f25b710acd3",
+   "sha256": "edcb9e343281ef711d74dbc32ca21f874006348d1a74b2aa51161a217d3bb61e",
+   "truthSha256": "c972914330637b81db7f0d1959b6e695eddb2e90ea888179441e5bfefb3f314a",
    "associations": 8
   },
   {
@@ -223,8 +223,8 @@
    "family": "two-column",
    "degradation": "skew-",
    "image": "acceptance-024.jpg",
-   "sha256": "12cca318450b4232dc18d80f8e22619b33db67609480470839bf470c82a3481d",
-   "truthSha256": "b11003ca860f8e8793b07b3ab0e7f139f1ee23050b67fb45d6a504b7b3cbd71c",
+   "sha256": "6006558be24aa119ce1b6a90dc0844645106fe07b2c0f059f2c1b36167f3cd21",
+   "truthSha256": "5fca15948b009229cd3ac3e1b2d8beda971d9fc799c076d42fb8bedb5d5a36b8",
    "associations": 8
   },
   {
@@ -232,8 +232,8 @@
    "family": "two-column",
    "degradation": "rot90",
    "image": "acceptance-025.jpg",
-   "sha256": "f5778c5dd83ec710e70dd25c7be79c3112a8389d55396d98863838340dc71f25",
-   "truthSha256": "95af24b1c5bd8fab8fdfeee3fa7545003012a4bfb26ee6a18cbac63d2dc06770",
+   "sha256": "13fd109351fcab8f1898aea8a44fadb4bcd0e8c7643fb854360c4712d0f1e948",
+   "truthSha256": "4db191cf3a8095a22332120a1fa92202183f8afd0071c2e330ae8e4178c1a15e",
    "associations": 8
   },
   {
@@ -241,8 +241,8 @@
    "family": "two-column",
    "degradation": "rot180",
    "image": "acceptance-026.jpg",
-   "sha256": "c6212addc5cbec2f0e4b018dd4d1f3601f6470f20c28c13e8b24ea49ec9f92fe",
-   "truthSha256": "fff3c0211dd481760a874673287c81b57d95e02281e72c69703170bad189bd1d",
+   "sha256": "14d9b175794b38254511dbc0b1bac8205b668f38be28c57ab79bb9585e9a661b",
+   "truthSha256": "e69b3612b0cd5752f770884497d2c98baf6e3a378a49fe6f32813c68c66c864f",
    "associations": 8
   },
   {
@@ -250,8 +250,8 @@
    "family": "two-column",
    "degradation": "rot270",
    "image": "acceptance-027.jpg",
-   "sha256": "ac1092049c1fcb05eac64a54869b100a5479d57ddf624ce60e66b031eb79116c",
-   "truthSha256": "055e63903da3fd94fbbba952317cafeacaa337e8e5a1b74152e4d281da9cb83a",
+   "sha256": "a7311225ac6b0663042e39857990f3418f7fd42e78c72bcaf4a69d660468d70b",
+   "truthSha256": "515597b8ab43fe547485554e8476e74d611a11dfc2ccdd96628fac1d7b4e421e",
    "associations": 8
   },
   {
@@ -259,8 +259,8 @@
    "family": "two-column",
    "degradation": "photocopy",
    "image": "acceptance-028.jpg",
-   "sha256": "945c4ab92805112317968c540c62935ff4adbdca25c2040efbee27857904a411",
-   "truthSha256": "5cf327d15cb2294c277e9f6c076df0d0f397c274b3f7e8d010e59f1316b6574f",
+   "sha256": "c014347e6facea35db683e0267e647da5dad21f3913ce587a395f83d1350e4cc",
+   "truthSha256": "bfba5a5c36eeee490c58270058af44b349690fb2910b4943ca4cfabd23899eee",
    "associations": 8
   },
   {
@@ -268,8 +268,8 @@
    "family": "two-column",
    "degradation": "scan",
    "image": "acceptance-029.jpg",
-   "sha256": "28757501a796f29b9d72f0a0570052f1f1956a8eebee4a69e3f30da1f5cf6d45",
-   "truthSha256": "014c0862eaccc4807800b528429da1bcf2147aae9537541a86e5bfc95df5de96",
+   "sha256": "2d9acfcc418479b37dd1709019bee4c11b8476ee56d8c11c20009f2c11716437",
+   "truthSha256": "fb8c55a9ac5dba0a7aa5dc6d472319886bef8dd3979b0baeacff69d71fc3fb44",
    "associations": 8
   },
   {
@@ -277,8 +277,8 @@
    "family": "borderless-table",
    "degradation": "clean",
    "image": "acceptance-030.jpg",
-   "sha256": "667a5ae726e3df1ee50e1af7a287dadf241f14da44e1e5eca1d2f71c26055243",
-   "truthSha256": "f05362a239f68f6f4bb47c2983426a00fc32c734fccd8fb3e430e64ee6cee00f",
+   "sha256": "ad8d0fc5f5aaf103a61c895f5ac0e534a690bc739566773341ad277e42c46342",
+   "truthSha256": "9d6e52ffb375ab9a63b23154172862c65d69b94828a3ee575f1aa323fc176669",
    "associations": 28
   },
   {
@@ -286,116 +286,116 @@
    "family": "borderless-table",
    "degradation": "scan",
    "image": "acceptance-031.jpg",
-   "sha256": "cde2be5152a4243966da3b3e763c5b544810b1ca2fedd61ea5e28642f586fb87",
-   "truthSha256": "6dca65feffd775902ed5d3ad65f09564da62397d4e7fcddad5ea50706e99cb60",
-   "associations": 32
+   "sha256": "4eb1b95fd31347411144fd69258a6e3732e5c59ceb83005556d5721342f7df7b",
+   "truthSha256": "2d81d55d398a9caf78d6cae529f0b562ee122ecbe99068c3d9d826880091cb29",
+   "associations": 28
   },
   {
    "document": "acceptance-032",
    "family": "borderless-table",
    "degradation": "lowres",
    "image": "acceptance-032.jpg",
-   "sha256": "014ee8bbab4a0ebb54253d4d64a32719bd66807250186a829930b12db0080dff",
-   "truthSha256": "fcff861ea29ebc48a50a8ee5352782a2d8b3ece6946925e604089a2074ffeb73",
-   "associations": 24
+   "sha256": "38947782fedf16f15c312632a730ace72f1cf78c3e8454a8c07a748e8b553c7f",
+   "truthSha256": "6921fe04fd81371e72f32b8c58e77ee7acfaef43dab7b239b4a9a795cc6b9b67",
+   "associations": 32
   },
   {
    "document": "acceptance-033",
    "family": "borderless-table",
    "degradation": "skew+",
    "image": "acceptance-033.jpg",
-   "sha256": "5275cdc2a493985a9232938286fd33d9221bf52f0fe907304591a26b44043996",
-   "truthSha256": "83d4bd407a85162d61f1b3e018313fdd8fc3534f6ccd164251d8ce664c0d9770",
-   "associations": 36
+   "sha256": "6efdadefe0f1e906f3d46a591e99880883b8b9b33206dbe84ec06214e6580489",
+   "truthSha256": "8fa57637d3229d87677848764f257aa509ad8903e8d8004680bf352e7110213b",
+   "associations": 28
   },
   {
    "document": "acceptance-034",
    "family": "borderless-table",
    "degradation": "skew-",
    "image": "acceptance-034.jpg",
-   "sha256": "e1c1cfd3c357a21d6d933fa91c62cdb86312be4c2411ee7337c0b0e6953e1040",
-   "truthSha256": "d8a8c41ce7fb0af97e3556de8cd0c01c395fc634be0bc1afc688e26bba114f0d",
-   "associations": 32
+   "sha256": "d28c7cd7c7d58485a99dc15443390c10451fd76c157f3beea6103e7fc939c37b",
+   "truthSha256": "73e5b85c087e8b6ebda6d8165597fe2fbff99b6ef83a0b2a87ab51258af06a67",
+   "associations": 24
   },
   {
    "document": "acceptance-035",
    "family": "borderless-table",
    "degradation": "rot90",
    "image": "acceptance-035.jpg",
-   "sha256": "d58fbc1503c49a37ebd6d372ade68b0906917219e7cb2d7e33d3b5119a5e08d4",
-   "truthSha256": "7796404127b59afa53aaaf7ef359675d762c47bf2e6af758fb92cda582a6bee6",
-   "associations": 20
+   "sha256": "f415fa9eac8d995487c53988dd73b7f5d95a10bc8be52fa19ce4af0a33253538",
+   "truthSha256": "a7d045061ff0b5990e0eac8e1b4d721e7cc76bab2baab152e8fe1a47eda38a0f",
+   "associations": 28
   },
   {
    "document": "acceptance-036",
    "family": "borderless-table",
    "degradation": "rot180",
    "image": "acceptance-036.jpg",
-   "sha256": "3bdc3e3cdfe0b6e02348a9bb6bb3c64870295683ce5eb5924dcf1bab0b42e7b1",
-   "truthSha256": "91c433c4991d0c42ef98a617191e15c1fb43e8694bdcebab2f6826f3a6a14afd",
-   "associations": 20
+   "sha256": "f32e5b56ed660c58258d210ece448c565bfbab82fabeb2faca9a8a160493e06d",
+   "truthSha256": "924ab1d192caf4e7aff09f96f3d02e62109f1e85eff26951ad80a1990402f4ea",
+   "associations": 36
   },
   {
    "document": "acceptance-037",
    "family": "borderless-table",
    "degradation": "rot270",
    "image": "acceptance-037.jpg",
-   "sha256": "18901df61357ce3ebf3f1ec884856863014bced3d25171964f3428b96996940a",
-   "truthSha256": "217980b69ba3a8dfba09bc2b2a283336277f17480ab19edcb8b86162a908d6b2",
-   "associations": 24
+   "sha256": "ac0e603fe25cea121ef0c038274b297e4f1ba11a07dcc2ea9291f283495d4e22",
+   "truthSha256": "15648fae5ab08aac08e96d3845d55a076a1b3f54765104e26bbacce42e17ea46",
+   "associations": 36
   },
   {
    "document": "acceptance-038",
    "family": "borderless-table",
    "degradation": "photocopy",
    "image": "acceptance-038.jpg",
-   "sha256": "912add0febf0066ac882b97ac07ec46ee9807a28e1af5e27634509164872e9ee",
-   "truthSha256": "fec94412b41a2e5b34df4eccfd9f9fb06a8e9d359ca94bdeb52c5a61687e28f7",
-   "associations": 36
+   "sha256": "667cdfa355fe309203f970ac43ab9ddc0ba3d22260fa2c6ad46430b4fbaa534f",
+   "truthSha256": "53f7e1577b052b9890c40694a24806a39eeacd4991bb50d64c369a2e3ebbb807",
+   "associations": 20
   },
   {
    "document": "acceptance-039",
    "family": "borderless-table",
    "degradation": "scan",
    "image": "acceptance-039.jpg",
-   "sha256": "3d34e6c7b521065b2f0503d48cd4b5cfda1f7ca93cb357cb36d62a220ac7f902",
-   "truthSha256": "46b7db39fba27614c0f656213c9c89df8826cab8d191ee21dd072a71fe80475c",
-   "associations": 20
+   "sha256": "a8c9dd38c835193a48e5b3080c93780d1c889c6d033bfa4056ac247b4d1985eb",
+   "truthSha256": "4a2e0dedce107bf46e5afb7a2d7c44a739f73b1068a74a392e55b5bd474e075f",
+   "associations": 24
   },
   {
    "document": "acceptance-040",
    "family": "dense-actuarial",
    "degradation": "clean",
    "image": "acceptance-040.jpg",
-   "sha256": "27b4643bfce3aaf97a2b35783311ea0ff80849f28d60c65023ec3840127b1615",
-   "truthSha256": "9809fb58026eda1e01d50d35273bd514cf1e6d7423f20c021d3d513e2ed6d6a0",
-   "associations": 50
+   "sha256": "ea85daed4ffd90515d83ed1172df7d40cdc94ca287e512e06340f97822df0d85",
+   "truthSha256": "308a9514dbf989fc68e1512d07f6678daf581fe9bda0616ac39666b3775d4ded",
+   "associations": 60
   },
   {
    "document": "acceptance-041",
    "family": "dense-actuarial",
    "degradation": "scan",
    "image": "acceptance-041.jpg",
-   "sha256": "e0821d9bfaf3eefbb5bceb548bc2487c0383fcbabe62cc561aac34f89c20386c",
-   "truthSha256": "8e6245e5f05f676c2be4bcd224798d6b6405533adc4290306a398f55af7f4f11",
-   "associations": 70
+   "sha256": "84d834861e980d5c207a7f5b5c932b47bb185ea27146ee60b02a98224d1a5beb",
+   "truthSha256": "c5deb1e4ee9780107b570f1a0bea0a59e8b24a85004bfe3f7f74c421bbb6f88b",
+   "associations": 55
   },
   {
    "document": "acceptance-042",
    "family": "dense-actuarial",
    "degradation": "lowres",
    "image": "acceptance-042.jpg",
-   "sha256": "db646fe1eb6d15ce58cfb9c252f012cae380a456287f82f6684e849642390efd",
-   "truthSha256": "fd1900a313a82d4ef9468393f6c3d1f74976444ba6ab4b023d1389e1dbed8db4",
-   "associations": 55
+   "sha256": "c1435b6c74ab1ba022cd0d29dac3e4268fc6c791d50ece1f14dc27105338fdcb",
+   "truthSha256": "b5d915d0ab2defacf09a413546c4386b6fcdf0f140a1874ba79099624d8c632d",
+   "associations": 60
   },
   {
    "document": "acceptance-043",
    "family": "dense-actuarial",
    "degradation": "skew+",
    "image": "acceptance-043.jpg",
-   "sha256": "1af5e65348dd26d74c599b271f25593341f511d9a0687d5dbf8ead6e9f90bf87",
-   "truthSha256": "beca9f9d0439876d50d821dbdce6f1f50e288213f067aa7053bc41cbe80d1d26",
+   "sha256": "3c65ea6a1dc82f2d19b39f6fd08c1a9d4cb986b697198fe1c07f434b964e762e",
+   "truthSha256": "8a457b7ebffbaf7d04bde502ddffd3ab22b475789170956d912a3c8f0b935017",
    "associations": 60
   },
   {
@@ -403,44 +403,44 @@
    "family": "dense-actuarial",
    "degradation": "skew-",
    "image": "acceptance-044.jpg",
-   "sha256": "7cc270cabc7f81c80076b4e303e0607f1c790606d6db5d375a6803a2aad53f0d",
-   "truthSha256": "a8cf985480e1ab5e0b0b5d7d76ceba81be1a4d0358391cc162c921a61c57cc21",
-   "associations": 55
+   "sha256": "0cfb59d6e693af024ed1abdcb24c6f974830c54720c00bc1cc2211a14ea521ae",
+   "truthSha256": "dcbabf0156948b4d8644ea26ec76d06c87a8ecb1f36fbef92cd0e6c44df258d0",
+   "associations": 70
   },
   {
    "document": "acceptance-045",
    "family": "dense-actuarial",
    "degradation": "rot90",
    "image": "acceptance-045.jpg",
-   "sha256": "d7d6787cbf42c7e984e0cf16bc20d6970908643c7f8eebeccd69fddbe2f3cb11",
-   "truthSha256": "2dab9b1b60a86e841826441cc7d98a87fb071c417110b92d293b697f747c081b",
-   "associations": 55
+   "sha256": "eb0930ea1565ebed974bbb118340ae100b4e6721a678452bd531ea42408eb08f",
+   "truthSha256": "4749210ccbc2d99e818fab8bfe2c07f4db3e17a773be808c3c9595d07199c8f8",
+   "associations": 65
   },
   {
    "document": "acceptance-046",
    "family": "dense-actuarial",
    "degradation": "rot180",
    "image": "acceptance-046.jpg",
-   "sha256": "7621fba8f02a730ac25a3676ae203ca6405290aef5e03e59f7096fab0ff80939",
-   "truthSha256": "6a553691309c3403a2ccfcb8a7d97ea4026b95348bd1bf7d3aee5e954027d709",
-   "associations": 50
+   "sha256": "b2a9ca9bd878f6ee3abd15cfc08bdf783e50d5994edc61946809a7e8a5343062",
+   "truthSha256": "d591a6044ee5b16357faa2258f0c7a5b8e430dd8016b21fd93ea3d9bdcb733d1",
+   "associations": 70
   },
   {
    "document": "acceptance-047",
    "family": "dense-actuarial",
    "degradation": "rot270",
    "image": "acceptance-047.jpg",
-   "sha256": "ad79deb49ac087524ca52208775c9f28a9cdd6442be710d428cca3d9401c5933",
-   "truthSha256": "55e65ab16bd8af95265c88b38be407fb25ae163c2bc683a62dbdd5ccb8984123",
-   "associations": 70
+   "sha256": "66cb942acd92ef1a5686e682acc4a7ded7cbb7d1ba6f8bcb6b608b179193779c",
+   "truthSha256": "9a481fe0646c27491c8fd6f2b84b2c8de8d5254daadb8d654446ee3d32581d82",
+   "associations": 65
   },
   {
    "document": "acceptance-048",
    "family": "dense-actuarial",
    "degradation": "photocopy",
    "image": "acceptance-048.jpg",
-   "sha256": "2e2f3192918daca0fdfc6973da15f6bab58c5b655ce0b28f5493b9b169f55aa9",
-   "truthSha256": "6fadda0223c5073444fc10ca18304eeebf9f476cc169b979f9fbebbd241ed20c",
+   "sha256": "5149c5c057bfe1ee93eae0c6cec00a05e2b88a0befd795595cb21598df64c68f",
+   "truthSha256": "84c1b53c2e2b9a9e654a698a6a4cd16d8813f95360d66833c9adcf7e7c8cd49a",
    "associations": 60
   },
   {
@@ -448,17 +448,17 @@
    "family": "dense-actuarial",
    "degradation": "scan",
    "image": "acceptance-049.jpg",
-   "sha256": "d3b960030d78241d2f0ab9646e45c99bbeed602a81ab003f225f3326e8ab0e65",
-   "truthSha256": "d90d3237facefad968b4f174e27c212a3c1c18544a56f835e5dd2856226175f5",
-   "associations": 50
+   "sha256": "0ffb69620b9add7bfdebbb67501846604fac7c44d2ca915a22a91a4a933e2e43",
+   "truthSha256": "5a50fbbdca912bb0af7d6daa23fbc32abd82e1fe2a4e0b5feccc4fe20fe93da0",
+   "associations": 60
   },
   {
    "document": "acceptance-050",
    "family": "repeated-labels",
    "degradation": "clean",
    "image": "acceptance-050.jpg",
-   "sha256": "39d4f2a3a8ba5e107970a7ddb8b16c49a9b0ff7534c6c8d103f981a3f3c552a5",
-   "truthSha256": "748aed4160c5bb4f9bc9837ace02de6b4c155edcb2258ef7cf29129d7bb60f6e",
+   "sha256": "d34767dcece1395896f65d0c462cc76e311e3e93f5cb3725bb0f53fb6a8f3577",
+   "truthSha256": "1563ffbbdcf6676e5456ddf1d15d5b4d335963a76a33b640e19fb7ad541719a0",
    "associations": 5
   },
   {
@@ -466,8 +466,8 @@
    "family": "repeated-labels",
    "degradation": "scan",
    "image": "acceptance-051.jpg",
-   "sha256": "54f9b3b543d962ac2e69bfd6314f2b8fa89d776811047c9939ea78f248e6fd69",
-   "truthSha256": "f84fdafaf8f72aaf2bd1e83f6651862069c0f21d17c51adb9df6205656284d69",
+   "sha256": "9afdad537f77a10c81794ee04c2b5856023836a3db764d3dad705c94d3ec0bb9",
+   "truthSha256": "887dbfc17ae5ab10e4be50f286e20ec785ba0194d9e466bfb1bf6ca4cc9c5f17",
    "associations": 5
   },
   {
@@ -475,8 +475,8 @@
    "family": "repeated-labels",
    "degradation": "lowres",
    "image": "acceptance-052.jpg",
-   "sha256": "5f23d090c03474a6637cacfc9c776be038d1541c5a6df9da4484e0071c2a14d1",
-   "truthSha256": "302e17bfe7b2945f5cc43e500ab8d79437d906dd69e50a6b89132c3f0571aa8a",
+   "sha256": "0d1e423ec2c171a757ea6845a295ade372c625b567037e71f5728a128767f5b1",
+   "truthSha256": "03c972b466e900d8508aa46a3462ab5453d9fb757d447eb3293b848cbba5fdba",
    "associations": 5
   },
   {
@@ -484,8 +484,8 @@
    "family": "repeated-labels",
    "degradation": "skew+",
    "image": "acceptance-053.jpg",
-   "sha256": "dbaf15982d2004912bb8c4a6e4dcae004ac73c826e90b4de4b4b9a0379d9946e",
-   "truthSha256": "be3ea57d914064f54e772d83e606e6afdd0202aee7e6c5e7c6c78d1191b0a73b",
+   "sha256": "368bd9185870cf6cda8dbaa8e2ee7f7cf9cf0ca85407c5a44a2d6d7c69405f22",
+   "truthSha256": "1b6b3558458a525ea7cf92d001801e8082d466c7dbba55beb78901b621a76174",
    "associations": 5
   },
   {
@@ -493,8 +493,8 @@
    "family": "repeated-labels",
    "degradation": "skew-",
    "image": "acceptance-054.jpg",
-   "sha256": "dd81379d5c0a394ca93b564b36399985855eb0f621f72f000d2b7282a813d468",
-   "truthSha256": "ae04cf1d21f636b539d260d9596abc0b7518dbedfe9540c7c324b41ba112af0c",
+   "sha256": "66e11933baa6086c8edb84fde91d20c899de9150eec20cc3826ba714e9250a3a",
+   "truthSha256": "7e7b3ad9ef9171891bd678d5dad77aa53b8bf5c04cc5081ddd039a71cc7d4a0f",
    "associations": 5
   },
   {
@@ -502,8 +502,8 @@
    "family": "repeated-labels",
    "degradation": "rot90",
    "image": "acceptance-055.jpg",
-   "sha256": "5b4da4d58558ac65f99b8e4bde2eacd76b54237ef0c80531653b3f64c3c1060b",
-   "truthSha256": "ce2a416536159a6335667078da0d323b7e73f8bb0400eed7e3d28449967067a8",
+   "sha256": "46a9f6f240470c04f25e1dae918b2422cf1fc2882599b67160cb372bf0d0098d",
+   "truthSha256": "6eadc3af7dfcf8a5f7f004b061cce39d94784569a4d55c9a68281650f1d8b7e2",
    "associations": 5
   },
   {
@@ -511,8 +511,8 @@
    "family": "repeated-labels",
    "degradation": "rot180",
    "image": "acceptance-056.jpg",
-   "sha256": "a232782d27e92d2aea4253aac04d0bd2f88da6a54795022be6f869baeb4f1268",
-   "truthSha256": "2457093b0a1ecc4b12eff98e85824afa901bcf3bf563fae76708d31956e6d9df",
+   "sha256": "be8f8f5b243658712d558bd591d09556c46bff35d2906e39b398cfa23043c24b",
+   "truthSha256": "0b9aaec59d39870c2606f2fc1fc3737e63753618ddc977241737de7da1d6c6e4",
    "associations": 5
   },
   {
@@ -520,8 +520,8 @@
    "family": "repeated-labels",
    "degradation": "rot270",
    "image": "acceptance-057.jpg",
-   "sha256": "897f7d3a5e2390b18dbaeb2e41d7d184d12c46ece25b7741eb8e4005a679bbc0",
-   "truthSha256": "a5aa418e51d63d0871d21660946047e1d5d85272324f7aca09e62c045f8a4b27",
+   "sha256": "aeaca0d2265a9d689e64f5410ed89ff81eed9c8d0e5c23b22b7dcf805fea9e5c",
+   "truthSha256": "6db0235cbb55360c64dbac169fc436bcbd125d8250c6364a9f4d5c040badf92a",
    "associations": 5
   },
   {
@@ -529,8 +529,8 @@
    "family": "repeated-labels",
    "degradation": "photocopy",
    "image": "acceptance-058.jpg",
-   "sha256": "23bc22d18998e80cfc49b16609c5c186fdb4e4ada62cc55ec7cb7a88cf6ade28",
-   "truthSha256": "102c3eccec0cc1110645e7ec5e277e7ed3468bcbfe702955adf707e71d975e44",
+   "sha256": "f3ee1be1ac3b22c19a264c9ddacf798c80706547682023c975378a5da895ab18",
+   "truthSha256": "d23c148a2b6ed692c99b9210264206d993360758dc45628c8a67e76bd1b930b3",
    "associations": 5
   },
   {
@@ -538,8 +538,8 @@
    "family": "repeated-labels",
    "degradation": "scan",
    "image": "acceptance-059.jpg",
-   "sha256": "3806a25dd5e0c34ee462bca559f98ffbbbccedddbe6940b8c767ef217781c935",
-   "truthSha256": "566675fdd73072c67675952c436626d33a6ee09b14f9757a349fd36b4dc258a5",
+   "sha256": "56aeb25b3372f46ecdd76a68bd51d35312a345cda4d4cdc84500089ebd8a1770",
+   "truthSha256": "c0edcce8de7b34ff2c76b78df9a6a18d18eae99ceda92368d19e3b9392b15da4",
    "associations": 5
   },
   {
@@ -547,8 +547,8 @@
    "family": "pension-statement",
    "degradation": "clean",
    "image": "acceptance-060.jpg",
-   "sha256": "05ed5e59ff15e4ccdb35bbe26fc2ced7932e55c6bc20ea864b214a8f9fe3dd15",
-   "truthSha256": "d9a89e80fa7fc59975f4092eb3f4aa619c3e99b9f02b1892fcaec53a51d42e7f",
+   "sha256": "b7f917a32a7348cbe8ea2344cee422a585a3f4509c8fc5e7c2077654ede46d7f",
+   "truthSha256": "809732dfb0ba9864eae2632a131c6ff9dc571b8385ff266041b0d23099e222d3",
    "associations": 11
   },
   {
@@ -556,8 +556,8 @@
    "family": "pension-statement",
    "degradation": "scan",
    "image": "acceptance-061.jpg",
-   "sha256": "17e925bf9addc5b53ba24ef2446b74fa5c3583d0d01aab6d787e2d7e882f9d81",
-   "truthSha256": "27e4d37d3275562b42d9cccefb531782c5296c294900486a384e079dd23d8d09",
+   "sha256": "ca62880cdb2928a8a0240af20ebe48983772df143a7a878e602a2a6736750575",
+   "truthSha256": "40a6e4bbc68e5b8fe486f5757c16b6620344f8bb8789d9da3ad6feb1465d9701",
    "associations": 11
   },
   {
@@ -565,8 +565,8 @@
    "family": "pension-statement",
    "degradation": "lowres",
    "image": "acceptance-062.jpg",
-   "sha256": "6d26fe5ad4b09ab4aebc0145002fcacf717b1da946b7c5e82e3e2ede11f9f832",
-   "truthSha256": "efdb6376d584d22870a427a37e48c1e6e2be4dce1a1cd2ec443571ff4cfae3b6",
+   "sha256": "03e06ae789764ade2866d63046d7b8b49c76282d9738d048b613d808d400cd95",
+   "truthSha256": "d936d53be976d75207aff1c589d2f20cf4e37378f68d88e1f851c5cb367e96e4",
    "associations": 11
   },
   {
@@ -574,8 +574,8 @@
    "family": "pension-statement",
    "degradation": "skew+",
    "image": "acceptance-063.jpg",
-   "sha256": "729ac5d877003152db241a954e422a30af4f954f62d1767511e89350e3aef48e",
-   "truthSha256": "d5fc17234f461123b918323414ea99dfe321768d915a082037474d46e8e79327",
+   "sha256": "7f6938a7804e293849c563381c381a5306bbde09263c74cdbcc08b033249574b",
+   "truthSha256": "2d5fe80dd6a7062f5fd621d83c78ccd32a543c3c8bb49f96ffc255b19e82bd4e",
    "associations": 11
   },
   {
@@ -583,8 +583,8 @@
    "family": "pension-statement",
    "degradation": "skew-",
    "image": "acceptance-064.jpg",
-   "sha256": "2708061a8f5d079724f76bd6287fe2480b5d2983921891c1ad33ecf936123e99",
-   "truthSha256": "e3ae391d9eec32b3fc387af0d7742aceda54da0fd59e4fbea4a78228416a49c9",
+   "sha256": "74ad3ab0808c6f6c700991352dee21b18d133ae758500bd71283dbf9cc458c7c",
+   "truthSha256": "9f7977021cd25ec28b5f556b130e16c3c2d71ed77e075e789a544fd264057c01",
    "associations": 11
   },
   {
@@ -592,8 +592,8 @@
    "family": "pension-statement",
    "degradation": "rot90",
    "image": "acceptance-065.jpg",
-   "sha256": "111c4d6bb2a93621a7ba239d73ea3bc4bdece1c298196b3d018b679efd28cbaa",
-   "truthSha256": "93897e162c6ffd586b0df708bab34b821e1fce9a53a87d5d6386db62e9b092bd",
+   "sha256": "ca61f6c4bd109b8ac1c809870c11f8886a68ac8ef606a15bf53bdab7300c44a8",
+   "truthSha256": "0b8572a926d82647e768da70a199cbb6490f024c81b1aa0b0370452859486fbc",
    "associations": 11
   },
   {
@@ -601,8 +601,8 @@
    "family": "pension-statement",
    "degradation": "rot180",
    "image": "acceptance-066.jpg",
-   "sha256": "1a1ceeebf08f3f47d18575f76739c2c1c403fd1cba02868239ab6d5c71d6a7d4",
-   "truthSha256": "fd5f46ddfcd7e133780c6ef142fed77026ec96a9eb73d0ca181c605a67ac0020",
+   "sha256": "51a7715ded37d0872b5bc3d0e28cf615fe3c0439dd7e8f0c05cc703a81065e18",
+   "truthSha256": "a0501ae07354f92edbbd422c3d8aaa1e210765f67faf111630905e17e99925a7",
    "associations": 11
   },
   {
@@ -610,8 +610,8 @@
    "family": "pension-statement",
    "degradation": "rot270",
    "image": "acceptance-067.jpg",
-   "sha256": "0f9f846e1671753d4683e5a3b9d1c808dccf59f217b83bb282fcb10871bcb536",
-   "truthSha256": "a004b470346ef923ac37277cace70993bda778dd3c44d5070fe650da19c32918",
+   "sha256": "ff8cc37d2637677e815d390bab803c4f55afd1ccfbba2fa78e9aa0087cfcb8e8",
+   "truthSha256": "2580f54adf889a8c421fe66dd0dfe514c902d1ea0e0c2fed5f4614bd755daedf",
    "associations": 11
   },
   {
@@ -619,8 +619,8 @@
    "family": "pension-statement",
    "degradation": "photocopy",
    "image": "acceptance-068.jpg",
-   "sha256": "e1a181825dddc4b812fbc546b7070b444708013881ef42f24f3aaf7eff8ba137",
-   "truthSha256": "b22300c84b450ada081ac386be31a68f4d727a35811cdaf81941d0c568370616",
+   "sha256": "d04f9bd65839bcb31f949f8b845f5d84c1f834bf1b2ceab3bfa630b94ac4857a",
+   "truthSha256": "2b247506329e32420e5883c54ee86d10f53218dc4a5daa748c511fc88f7fbbe6",
    "associations": 11
   },
   {
@@ -628,8 +628,8 @@
    "family": "pension-statement",
    "degradation": "scan",
    "image": "acceptance-069.jpg",
-   "sha256": "c49adb71db52e50a1db7e6616bfef790129fbd7445a859caa475f19aa91a79c0",
-   "truthSha256": "eac4d08649095b1cd7f95aee91880b26f84011d8a6fb31eb3106fe0a36234e32",
+   "sha256": "40d118fbad3ac2bd4c19fcbdd99a21ccd14f503fafb5aa3c947ea110e71cf0ba",
+   "truthSha256": "fff9ea8879fd63e617bbd7b7a78a4952d13468d57515eccc29e7d0d3f097f71a",
    "associations": 11
   },
   {
@@ -637,8 +637,8 @@
    "family": "adjacent-numerics",
    "degradation": "clean",
    "image": "acceptance-070.jpg",
-   "sha256": "83f4bfb861bfebb4a9c1aa1a689ebec02bc7b2b8f416508f9bc2d85da81ffd4a",
-   "truthSha256": "22b00633c60815fb3531f687118cbaf3dc3ae7bda52309d2c52ab591d82608fa",
+   "sha256": "822045ff820dc94c11bc8ce4da5953541eebd2b96fd79fafb2d1f55bf5190ca1",
+   "truthSha256": "efb681d5899ce9349ad6d29b22c73c27e74f13bc57d63e4c40f5db52fbf002d4",
    "associations": 18
   },
   {
@@ -646,44 +646,44 @@
    "family": "adjacent-numerics",
    "degradation": "scan",
    "image": "acceptance-071.jpg",
-   "sha256": "23d2d4e68db0433816834bf9b9b3d7d2f5750645ed6c3ed673ccce0248158b48",
-   "truthSha256": "df2623a813f4f0a0be3a490ff2f9fbdd925c6d247106be277e69d2e51d616e4d",
-   "associations": 18
+   "sha256": "9d909533732f5d9596dab77bd4c88835deeec681b58e924ab20cba166dd09d10",
+   "truthSha256": "f063f00bebb1d3c34808583be5117e68c35751f704be2c3f429875a78f6bd43d",
+   "associations": 15
   },
   {
    "document": "acceptance-072",
    "family": "adjacent-numerics",
    "degradation": "lowres",
    "image": "acceptance-072.jpg",
-   "sha256": "e0faad6721481870dbb45817e677b3445aec1385aaa455110508b1cc0889da5e",
-   "truthSha256": "497cbeb202a6f5845023146bbf10b68b3e2bb85cc5f6346b72b0aba59ef0b750",
-   "associations": 21
+   "sha256": "b2f46228e229cf33a4870070cf151ebae406d4a00590d05e3f81cc0299724444",
+   "truthSha256": "7da15d69014a5388920070761e7cdb1bbb826e914b8700f29aef95f1d4e285b7",
+   "associations": 15
   },
   {
    "document": "acceptance-073",
    "family": "adjacent-numerics",
    "degradation": "skew+",
    "image": "acceptance-073.jpg",
-   "sha256": "dbf10adea34676d84f27e3f8d5019ead1742f693fea79bad9df886efce7e9745",
-   "truthSha256": "fd554d2f3e8dff45dd9a3648b8558b70032832e7a32501347dc40453187c3dce",
-   "associations": 15
+   "sha256": "57ff502103c442f13c374d1b0725c5b9c277cab2e70a4ebfeb26357ca4d9e41d",
+   "truthSha256": "3ff413b97f38b3886bc2dfe840b4224b4341ba02363122371078775152c68393",
+   "associations": 21
   },
   {
    "document": "acceptance-074",
    "family": "adjacent-numerics",
    "degradation": "skew-",
    "image": "acceptance-074.jpg",
-   "sha256": "d17d3bfc1e91dcd1717abd444f60831bc640e62df2b47ddafa67ca84b6d77a63",
-   "truthSha256": "f3d5343e5a17c2ef0119a991fc23a65aa20bcb8bb557411f7df7946ff01a556b",
-   "associations": 18
+   "sha256": "0b7fb52863d2a27ffc0f65498933c676a6127e0200e0e59a3927d5219da538c0",
+   "truthSha256": "17ee06cc1047884be00b5ffacbd1497b72c6848aa0aede0727cee9ac06a98aeb",
+   "associations": 15
   },
   {
    "document": "acceptance-075",
    "family": "adjacent-numerics",
    "degradation": "rot90",
    "image": "acceptance-075.jpg",
-   "sha256": "3c92805562f33c5da9e36bcb11d3c3988bbb8c410a16ad8c564207204638d58c",
-   "truthSha256": "41b1ba6cf06109f966d545100fd2e2a5e8c666e1478b764fb78a90fae93b4366",
+   "sha256": "b428b248763468eee85c1ed40269402d194e510181e9b59976afc81bdce6cafb",
+   "truthSha256": "c9e3888026c54b8ea9fb289c5e6e5ee1a69eaffa9d732997be1ea756abb33f23",
    "associations": 21
   },
   {
@@ -691,8 +691,8 @@
    "family": "adjacent-numerics",
    "degradation": "rot180",
    "image": "acceptance-076.jpg",
-   "sha256": "4b2a2a213980e73f244d7f567feea90944166d0dbb4d807a8b33ec4d43cacb5a",
-   "truthSha256": "85aaf3d3d5227502ce6e739b3e8ec6716fd5b873b549df9d127637bdb60e085c",
+   "sha256": "1008cb97d26208b6cbaeec729a9263d8d352eb8ba7fc88f31d27b82eef3eadf8",
+   "truthSha256": "7c74b076c31d416e2ba96ee60c1382b4f1b07f9421c4a850fbead7d3bd1c8d80",
    "associations": 18
   },
   {
@@ -700,17 +700,17 @@
    "family": "adjacent-numerics",
    "degradation": "rot270",
    "image": "acceptance-077.jpg",
-   "sha256": "3011dededf8cd6fb29a43b222456e78d523cc68cc61497ca28f56fd9b879ac33",
-   "truthSha256": "38f870a55e992b22f19c9573f6ba73ae144f12d3b1b4fe75b414e99b728b9bfc",
-   "associations": 21
+   "sha256": "9e79976253b0a4ade9519ed75dc3b70c76caf099aafa1f22e9a1ba93d074c378",
+   "truthSha256": "5c65be0a513767ca3b174fdaa6ed5617215fd5c406c5cf741646541132a29e59",
+   "associations": 15
   },
   {
    "document": "acceptance-078",
    "family": "adjacent-numerics",
    "degradation": "photocopy",
    "image": "acceptance-078.jpg",
-   "sha256": "a12e31b043de20a2fa70e7c1c1a861f6dbdecf7e775dfb73e99a32ed6fcd8af4",
-   "truthSha256": "08f645de2f2117663810ca5124ddb5355e47e04c8a2c79c0e3ef5ce6cc3290c2",
+   "sha256": "312a2b6686c944c7353493864de5ff01c86607da54b67c1e54aca81304c8ec7f",
+   "truthSha256": "a8c0b61657a7ca5f7ca1102255dc1d9436f5d99d08d874be17707479d6ab92a1",
    "associations": 18
   },
   {
@@ -718,8 +718,8 @@
    "family": "adjacent-numerics",
    "degradation": "scan",
    "image": "acceptance-079.jpg",
-   "sha256": "29a7044f7aa7f021bb19e72f0251431465068f1a7e0f63e7c9a6581a70b5a68a",
-   "truthSha256": "7db41d44531db8e75b2a5b5df32aa8539fd9a12723de7d8ad0b0e990d490d480",
+   "sha256": "2aff2a7df593d47183ca4ccc3139fe938b4dea20bef5f747aba2b2f5bf383505",
+   "truthSha256": "2aa19f98387809148546e09aefdcbc0a3b267f5b9ee1960518911dc567ca14f3",
    "associations": 15
   },
   {
@@ -727,53 +727,53 @@
    "family": "empty-cells",
    "degradation": "clean",
    "image": "acceptance-080.jpg",
-   "sha256": "ea19a428ac030bf9a9ec544cbdabba7bf97a75e1d8fd598778a03f49bffd5d99",
-   "truthSha256": "e7404665b6d4d559c29d0851a0d8801b448b7470a399ae5e6558bcdacf594be3",
-   "associations": 20
+   "sha256": "47c733b3fca7488bab3ad5a9b2687316737b57a52380de14a28120a84dbc2f5a",
+   "truthSha256": "71569abc5043275989ef812ad7a73f8a8c4131b56b49544a4976b73cc507487c",
+   "associations": 32
   },
   {
    "document": "acceptance-081",
    "family": "empty-cells",
    "degradation": "scan",
    "image": "acceptance-081.jpg",
-   "sha256": "b278cf2b3774499c7e68b78354b43e08645ba8c56e45eb90b03a1f64db021e79",
-   "truthSha256": "1a8bd69f0dc360ce09e9d3ec681304fc44754787c5ab94219ab3d1a89970f81e",
-   "associations": 36
+   "sha256": "4e145348535f49baf4471ad9eaa6a6f324d172b60ee41029ea5308c5de370f6b",
+   "truthSha256": "2bfa8b23d38ae5319c4f5318a5b92e9dafbc9ae0d7dfb5e0db190b15c393b374",
+   "associations": 32
   },
   {
    "document": "acceptance-082",
    "family": "empty-cells",
    "degradation": "lowres",
    "image": "acceptance-082.jpg",
-   "sha256": "c8edb0e3dd9d62a8839e7776d99fbd81765ab4f50989812d22152fa23ef81c90",
-   "truthSha256": "8b9124cd1c4d59b87fc3544b4ed6da730bf3295db02a8276a5b5bd1806225706",
-   "associations": 32
+   "sha256": "22a4db38c89305f3cfa13da8824946418d79a7eadf250aa6dbb5459e23404965",
+   "truthSha256": "681cf74f2ebe2f5633450679e0f590972bcb63e5db00ce639529aecc2d51305b",
+   "associations": 36
   },
   {
    "document": "acceptance-083",
    "family": "empty-cells",
    "degradation": "skew+",
    "image": "acceptance-083.jpg",
-   "sha256": "1d68c9387658aff760a225515d41931a5c1b2aa6aed2c3917d1cebdfb3820e3d",
-   "truthSha256": "b583e1ff36da6ea0b3a2da6760f32d2518b4a7060d1baeb52b89a81ee7d4bb2a",
-   "associations": 32
+   "sha256": "945e4bcce093a8393d241288997879170eb8526d8384450985496c2d0f64ae43",
+   "truthSha256": "e9e152fd79b14018ab2ff9c87b869e2233118578b6a21bc2752669be0c756119",
+   "associations": 28
   },
   {
    "document": "acceptance-084",
    "family": "empty-cells",
    "degradation": "skew-",
    "image": "acceptance-084.jpg",
-   "sha256": "c4946b2f8e43583963d4a8d003e0eab0f9fb48ea5cce0d0fef80b1f6137f5df5",
-   "truthSha256": "165b481788a38b5bf97545ca28261c20ce108b94e369dd80b62f7f87d643ed46",
-   "associations": 36
+   "sha256": "f1f549029bad22bacd26a8b6b507fe947b7e927cbbf1bf307c04b79bb779ca7f",
+   "truthSha256": "1b040b1e9aea6d212a735a6e99b8b344cfd81cdf73a81a933013366e2df9f080",
+   "associations": 24
   },
   {
    "document": "acceptance-085",
    "family": "empty-cells",
    "degradation": "rot90",
    "image": "acceptance-085.jpg",
-   "sha256": "3407a843f1eb49ad6e7db7bebf89997b9c23017f4d38b8fa35de2f60edafc6e6",
-   "truthSha256": "4fe27dbd653419c72aa190eb217ed643fc294fa725b11de2ee88b3f6b6041305",
+   "sha256": "149523372b6109ce0474b0e3b9f238b22e53ba16c83812c115fe76e7f57a96c2",
+   "truthSha256": "7ba46a97a847e06dc505e599bd9e32457b797a1ce260f9fbfc34b43f1a7aadb3",
    "associations": 32
   },
   {
@@ -781,26 +781,26 @@
    "family": "empty-cells",
    "degradation": "rot180",
    "image": "acceptance-086.jpg",
-   "sha256": "b945462ba92f7e170e256d621795fbc1db87ff48858aa44691dfe489a0ac8c46",
-   "truthSha256": "8a71a45988eb9c46511eed99f8f42f2a0e6f8ca35e0af7a8951c546beb790504",
-   "associations": 28
+   "sha256": "b9474a919a6a820007a4aa62fb24ecfe4353e19262d48ad84e43f1028cbb8d2f",
+   "truthSha256": "a35366d9dfd05082dc23bcd692bebceeb68288a913d72e0c07ae53bcacbc1c11",
+   "associations": 24
   },
   {
    "document": "acceptance-087",
    "family": "empty-cells",
    "degradation": "rot270",
    "image": "acceptance-087.jpg",
-   "sha256": "0dc09c970b861f2d0908e9a6575524c0915b2882fefbcab267685c59c71e2f90",
-   "truthSha256": "8fd87388a37ad1af802fc85192899f2cf16a6f9d6d63abf1343c65eb37fe0342",
-   "associations": 32
+   "sha256": "541e2702d40371a107fc56d80e08af1ad10d42b0db56464511244274ace9ea5b",
+   "truthSha256": "32c1a74cf18fd09c5508666591c6ec29b73e03b305964ae636310de7e25ee327",
+   "associations": 36
   },
   {
    "document": "acceptance-088",
    "family": "empty-cells",
    "degradation": "photocopy",
    "image": "acceptance-088.jpg",
-   "sha256": "ba9e3d2341f0daf17f75c72afc0a88224b18d834beb07400389bccb41ed3960c",
-   "truthSha256": "289e19cf983251f5e9604f5a9e31be8fcf64dc2ae664b094d82c1ff0e771e158",
+   "sha256": "14978a80d1f44da40a6f7872cff14e479190685d80512a78c5e33cfe6076c89f",
+   "truthSha256": "e3b64427a62b88a6c70b9fd45a39433be78b88460ab680986e3c1b125282ee44",
    "associations": 36
   },
   {
@@ -808,26 +808,26 @@
    "family": "empty-cells",
    "degradation": "scan",
    "image": "acceptance-089.jpg",
-   "sha256": "46041f79984768fbab723ebbae4f55628182465f07759ecd9a043a3e1798aaee",
-   "truthSha256": "1c32d5a0cc85027bae849607179b8b078411bb2f7a468e7430187f111f596fda",
-   "associations": 24
+   "sha256": "b356808ea169d8b250822e58a0a2a763237ee1e879a6c5d018a906d68d29cc97",
+   "truthSha256": "d0781d611d0eb1050c2eed37a3c9983c05cb5c08cec333d5f312505de664ba25",
+   "associations": 32
   },
   {
    "document": "acceptance-090",
    "family": "ruled-table",
    "degradation": "clean",
    "image": "acceptance-090.jpg",
-   "sha256": "15ebf2ac8c420d1509403e904240e4809be4542bda288dd113c9188e8f438461",
-   "truthSha256": "73b75942d350985682f4e51cfd8b356e5da92752ee37252cae953cac34d44cb1",
-   "associations": 36
+   "sha256": "f1d240d4b0596ff05ce76ea060d1ca1a1ba09da27a5adb206b719bc1afa541c5",
+   "truthSha256": "c0ee264247b8953d6642e06afb00ca5b07e874edff6510f141ea4dc360e1150a",
+   "associations": 28
   },
   {
    "document": "acceptance-091",
    "family": "ruled-table",
    "degradation": "scan",
    "image": "acceptance-091.jpg",
-   "sha256": "bea64ae3c95b33a29e0d180b740860a7eae23067233d38c37af2fc160449e603",
-   "truthSha256": "a23a182d70cbc230c50c918bb26954a7bb1720e740bb0d50cc202dacfc464b60",
+   "sha256": "bcadca8f7c9064f93ca10840f2fc11dd7e00b83c88af18c99200e3f45bc23b96",
+   "truthSha256": "84b5567415027cdfdbe4cdbe83c27177fceab0eb4c7758023d501327c158d593",
    "associations": 28
   },
   {
@@ -835,73 +835,73 @@
    "family": "ruled-table",
    "degradation": "lowres",
    "image": "acceptance-092.jpg",
-   "sha256": "fe4c2a6ba1bbcbda2434290a9768f81a44f75d08d777897d1368f4c7941d2a78",
-   "truthSha256": "eb4bd1ddfac0c28ceb7cb3d0e71a33ff1e9c967ff0e310d2431f30d3d566c741",
-   "associations": 24
+   "sha256": "10a2dee746e16b1feee3e9c6077a40a424934bb61af77aff871f835dd7305031",
+   "truthSha256": "4054be6422f67ff0de4ca117def29e6f06fe84bd93047cc6d1bcd047a80cad51",
+   "associations": 20
   },
   {
    "document": "acceptance-093",
    "family": "ruled-table",
    "degradation": "skew+",
    "image": "acceptance-093.jpg",
-   "sha256": "82ef2af6706ecb94a99ad82b48eef6bf0d6545c04d69c29705a34c3dd6045101",
-   "truthSha256": "12ec1f5124138b0c94e46e61c646b4e9758bbdfa56a5492236a080a3648b3dbc",
-   "associations": 32
+   "sha256": "84652c68770fae13c6c2eb0c8c42569a1748d4872813f5710c8f4b7514aee67c",
+   "truthSha256": "d5363559f52673dc1acf577a357496547ca548025156508bdfa23dcd24c6808f",
+   "associations": 36
   },
   {
    "document": "acceptance-094",
    "family": "ruled-table",
    "degradation": "skew-",
    "image": "acceptance-094.jpg",
-   "sha256": "e8c944614ed9682847ee2ce7aaea0073948b52301baa80d530ab0e0c46de1aee",
-   "truthSha256": "4f33a684c790fcccbd6cc5d27c7c33111b4dcd40f12d4a61050f236a7a603ad5",
-   "associations": 24
+   "sha256": "7886c4918d2fae743a3d8a1078379a5d2ccd72a3cabba4ffe39d79130af63816",
+   "truthSha256": "6e2bc31b5a8a61c22f4e6cf90f46401d2cbf1a0c501d8f0723f5164424a126cd",
+   "associations": 36
   },
   {
    "document": "acceptance-095",
    "family": "ruled-table",
    "degradation": "rot90",
    "image": "acceptance-095.jpg",
-   "sha256": "f4dc697e7998eb21d15a2a8688564f9a54fb245192b53570e7269cb6ceb3cdea",
-   "truthSha256": "5faa377050ee1930d831e78ef456a4bcfe3f2b42a30da8b3a7455feef1c0a61f",
-   "associations": 20
+   "sha256": "adc50542a6466981a3e1909116d80b4192c9fc40fbb896296f4991a327f3c945",
+   "truthSha256": "87fa0a2006acbe23090540d6d2cda483c3124930ae6c632cd21c6db4f1ab7327",
+   "associations": 32
   },
   {
    "document": "acceptance-096",
    "family": "ruled-table",
    "degradation": "rot180",
    "image": "acceptance-096.jpg",
-   "sha256": "a29b3df4df426d44cf1ebb97da2e70896179651a953fa739e5a55a5b00922716",
-   "truthSha256": "2f20450d1c538bc50393776365463b46491cc487b1e40a57bdbdb4f49561c5b0",
-   "associations": 36
+   "sha256": "7a720e2595e45391064b5f6ffcfc4e45e52f65e29675dcf2159d0e7e455f404c",
+   "truthSha256": "959ed09360cbf54094f2a36e014333bbd7606bcf6c3602dcf1bef938dd542e86",
+   "associations": 20
   },
   {
    "document": "acceptance-097",
    "family": "ruled-table",
    "degradation": "rot270",
    "image": "acceptance-097.jpg",
-   "sha256": "a76d7a9dab5acd0ba4df4500b50fb502c55b2407f111a58e46375d4d89a9cbff",
-   "truthSha256": "88f9e5a38adf53149eb29c0fd1eb57229086511ab4a2d5e8a691425b63c0f795",
-   "associations": 32
+   "sha256": "9e74c965140d052c39b8307232c35173a9d59c968456a0ce78173307e3dc03a2",
+   "truthSha256": "2d47b4589029577bd08f729e65fbe71371c449ccd3076107cb9e609a147396b0",
+   "associations": 28
   },
   {
    "document": "acceptance-098",
    "family": "ruled-table",
    "degradation": "photocopy",
    "image": "acceptance-098.jpg",
-   "sha256": "3aaedac5fcc066afe997bcdf82bf9a6fd85f545773faac4dd730dcd9847dd0be",
-   "truthSha256": "157f74f27dbd478e7d1fb0dfeeafa56e9255bcc0f48ec70a61cdeb6b8b5ba7a4",
-   "associations": 20
+   "sha256": "f9e1d2da70a0ea7c782687ae45ba975552f3d8db3b3ba567611ae1253bf9aec5",
+   "truthSha256": "8f8a5d85496d19d3e3f25f106296a2e314a5ad85c08240ba4f55bba363f5d3bc",
+   "associations": 24
   },
   {
    "document": "acceptance-099",
    "family": "ruled-table",
    "degradation": "scan",
    "image": "acceptance-099.jpg",
-   "sha256": "c52990180db351db74877d7e5c346f55bb1288b51d07ab5fbbc04722459d6c5e",
-   "truthSha256": "93fc454a8c06d7212df36e58e89152a73b8c6cd5ec7128dcb0e53b8d7cc7479e",
-   "associations": 32
+   "sha256": "99bd5d74eae41535ced763dfc2f63693c6f94a8ecfb43b494f2626ebc5ef224f",
+   "truthSha256": "8b608b58807ac3f0f6d108b429f1febde8c30c8a4c403e2ad0bfef87f545670d",
+   "associations": 20
   }
  ],
- "associations": 2002
+ "associations": 2044
 }

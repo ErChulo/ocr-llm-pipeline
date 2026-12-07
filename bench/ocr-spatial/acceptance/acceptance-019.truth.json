@@ -3,7 +3,7 @@
  "family": "kv-stacked",
  "degradation": "scan",
  "rotation": 0,
- "seed": 5019,
+ "seed": 9019,
  "width": 1100,
  "height": 520,
  "associations": [
@@ -11,7 +11,7 @@
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN807698",
+   "value": "PN027934",
    "valueRect": [
     60,
     236,
@@ -21,7 +21,7 @@
    "labelRect": [
     60,
     175,
-    221,
+    236,
     198
    ],
    "critical": true
@@ -30,7 +30,7 @@
    "field": "date_of_birth",
    "section": null,
    "ordinal": 0,
-   "value": "01/28/1941",
+   "value": "01/04/1980",
    "valueRect": [
     300,
     235,
@@ -39,8 +39,8 @@
    ],
    "labelRect": [
     300,
-    176,
-    356,
+    175,
+    420,
     193
    ],
    "critical": true
@@ -49,17 +49,17 @@
    "field": "retirement_date",
    "section": null,
    "ordinal": 0,
-   "value": "01/03/2021",
+   "value": "05/11/2037",
    "valueRect": [
     560,
     235,
-    685,
+    683,
     253
    ],
    "labelRect": [
     560,
     175,
-    752,
+    770,
     193
    ],
    "critical": true
@@ -68,12 +68,12 @@
    "field": "monthly_benefit",
    "section": null,
    "ordinal": 0,
-   "value": "$2,197.80",
+   "value": "$975.94",
    "valueRect": [
     830,
     234,
-    941,
-    256
+    920,
+    255
    ],
    "labelRect": [
     830,
@@ -87,7 +87,7 @@
    "field": "hire_date",
    "section": null,
    "ordinal": 0,
-   "value": "10/01/2009",
+   "value": "03/22/1987",
    "valueRect": [
     60,
     405,
@@ -97,7 +97,7 @@
    "labelRect": [
     60,
     345,
-    200,
+    170,
     363
    ],
    "critical": false
@@ -106,11 +106,11 @@
    "field": "service_years",
    "section": null,
    "ordinal": 0,
-   "value": "8.1",
+   "value": "16.6",
    "valueRect": [
     300,
     406,
-    335,
+    349,
     423
    ],
    "labelRect": [
@@ -125,18 +125,18 @@
    "field": "status",
    "section": null,
    "ordinal": 0,
-   "value": "Beneficiary",
+   "value": "Vested",
    "valueRect": [
     560,
     405,
-    684,
-    428
+    636,
+    423
    ],
    "labelRect": [
     560,
-    346,
-    636,
-    363
+    345,
+    773,
+    368
    ],
    "critical": false
   }

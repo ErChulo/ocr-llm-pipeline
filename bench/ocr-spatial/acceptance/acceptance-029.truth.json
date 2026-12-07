@@ -3,7 +3,7 @@
  "family": "two-column",
  "degradation": "scan",
  "rotation": 0,
- "seed": 5029,
+ "seed": 9029,
  "width": 1100,
  "height": 560,
  "associations": [
@@ -11,7 +11,7 @@
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN774732",
+   "value": "PN745995",
    "valueRect": [
     250,
     155,
@@ -21,7 +21,7 @@
    "labelRect": [
     50,
     155,
-    201,
+    214,
     177
    ],
    "critical": true
@@ -30,7 +30,7 @@
    "field": "retirement_date",
    "section": null,
    "ordinal": 0,
-   "value": "09/26/2029",
+   "value": "06/06/2033",
    "valueRect": [
     850,
     155,
@@ -49,7 +49,7 @@
    "field": "date_of_birth",
    "section": null,
    "ordinal": 0,
-   "value": "01/19/1969",
+   "value": "09/20/1951",
    "valueRect": [
     250,
     225,
@@ -59,7 +59,7 @@
    "labelRect": [
     50,
     225,
-    163,
+    190,
     242
    ],
    "critical": true
@@ -68,7 +68,7 @@
    "field": "monthly_benefit",
    "section": null,
    "ordinal": 0,
-   "value": "$5,118.12",
+   "value": "$1,113.49",
    "valueRect": [
     850,
     224,
@@ -87,7 +87,7 @@
    "field": "hire_date",
    "section": null,
    "ordinal": 0,
-   "value": "07/16/1994",
+   "value": "02/09/1986",
    "valueRect": [
     250,
     295,
@@ -106,17 +106,17 @@
    "field": "service_years",
    "section": null,
    "ordinal": 0,
-   "value": "25.0",
+   "value": "8.5",
    "valueRect": [
     850,
     295,
-    897,
+    883,
     312
    ],
    "labelRect": [
     580,
     295,
-    733,
+    764,
     312
    ],
    "critical": false
@@ -125,11 +125,11 @@
    "field": "status",
    "section": null,
    "ordinal": 0,
-   "value": "Vested",
+   "value": "Active",
    "valueRect": [
     250,
     365,
-    323,
+    315,
     382
    ],
    "labelRect": [
@@ -144,7 +144,7 @@
    "field": "normal_retirement_age",
    "section": null,
    "ordinal": 0,
-   "value": "65",
+   "value": "62",
    "valueRect": [
     850,
     365,
@@ -154,8 +154,8 @@
    "labelRect": [
     580,
     365,
-    836,
-    387
+    637,
+    382
    ],
    "critical": false
   }

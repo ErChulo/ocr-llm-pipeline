@@ -3,7 +3,7 @@
  "family": "repeated-labels",
  "degradation": "lowres",
  "rotation": 0,
- "seed": 5052,
+ "seed": 9052,
  "width": 660,
  "height": 432,
  "associations": [
@@ -11,7 +11,7 @@
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN672794",
+   "value": "PN004907",
    "valueRect": [
     252.0,
     81.6,
@@ -28,9 +28,9 @@
   },
   {
    "field": "monthly_benefit",
-   "section": "Accrued Benefit",
+   "section": "Single Life Annuity",
    "ordinal": 0,
-   "value": "$1,035.22",
+   "value": "$8,390.20",
    "valueRect": [
     252.0,
     162.0,
@@ -47,9 +47,9 @@
   },
   {
    "field": "retirement_date",
-   "section": "Accrued Benefit",
+   "section": "Single Life Annuity",
    "ordinal": 0,
-   "value": "06/28/2024",
+   "value": "06/02/2038",
    "valueRect": [
     252.0,
     196.2,
@@ -66,9 +66,9 @@
   },
   {
    "field": "monthly_benefit",
-   "section": "Single Life Annuity",
+   "section": "Accrued Benefit",
    "ordinal": 0,
-   "value": "$5,610.13",
+   "value": "$5,387.81",
    "valueRect": [
     252.0,
     286.8,
@@ -85,9 +85,9 @@
   },
   {
    "field": "retirement_date",
-   "section": "Single Life Annuity",
+   "section": "Accrued Benefit",
    "ordinal": 0,
-   "value": "12/09/2036",
+   "value": "12/09/2026",
    "valueRect": [
     252.0,
     321.0,

@@ -3,7 +3,7 @@
  "family": "repeated-labels",
  "degradation": "photocopy",
  "rotation": 0,
- "seed": 5058,
+ "seed": 9058,
  "width": 1100,
  "height": 720,
  "associations": [
@@ -11,7 +11,7 @@
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN894338",
+   "value": "PN887622",
    "valueRect": [
     417.3,
     136.2,
@@ -28,9 +28,9 @@
   },
   {
    "field": "monthly_benefit",
-   "section": "Accrued Benefit",
+   "section": "Joint and Survivor Annuity",
    "ordinal": 0,
-   "value": "$6,273.87",
+   "value": "$7,881.14",
    "valueRect": [
     418.9,
     270.2,
@@ -47,9 +47,9 @@
   },
   {
    "field": "retirement_date",
-   "section": "Accrued Benefit",
+   "section": "Joint and Survivor Annuity",
    "ordinal": 0,
-   "value": "08/07/2032",
+   "value": "06/15/2026",
    "valueRect": [
     419.6,
     327.1,
@@ -68,12 +68,12 @@
    "field": "monthly_benefit",
    "section": "Single Life Annuity",
    "ordinal": 0,
-   "value": "$677.48",
+   "value": "$1,400.75",
    "valueRect": [
     421.5,
-    478.5,
-    511.7,
-    500.6
+    478.2,
+    532.7,
+    501.6
    ],
    "labelRect": [
     81.5,
@@ -87,7 +87,7 @@
    "field": "retirement_date",
    "section": "Single Life Annuity",
    "ordinal": 0,
-   "value": "05/13/2035",
+   "value": "04/23/2026",
    "valueRect": [
     422.1,
     535.0,

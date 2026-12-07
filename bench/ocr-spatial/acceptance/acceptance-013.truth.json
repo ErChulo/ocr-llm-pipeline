@@ -3,7 +3,7 @@
  "family": "kv-stacked",
  "degradation": "skew+",
  "rotation": 0,
- "seed": 5013,
+ "seed": 9013,
  "width": 1100,
  "height": 520,
  "associations": [
@@ -11,7 +11,7 @@
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN879678",
+   "value": "PN497160",
    "valueRect": [
     59.5,
     245.7,
@@ -30,11 +30,11 @@
    "field": "date_of_birth",
    "section": null,
    "ordinal": 0,
-   "value": "09/13/1966",
+   "value": "04/11/1980",
    "valueRect": [
     299.4,
     238.3,
-    424.9,
+    422.9,
     259.5
    ],
    "labelRect": [
@@ -49,7 +49,7 @@
    "field": "retirement_date",
    "section": null,
    "ordinal": 0,
-   "value": "04/18/2022",
+   "value": "10/27/2038",
    "valueRect": [
     559.3,
     231.5,
@@ -68,7 +68,7 @@
    "field": "monthly_benefit",
    "section": null,
    "ordinal": 0,
-   "value": "$1,191.65",
+   "value": "$7,861.02",
    "valueRect": [
     829.2,
     223.8,
@@ -77,9 +77,9 @@
    ],
    "labelRect": [
     827.7,
-    162.8,
-    1014.1,
-    185.7
+    162.5,
+    1025.2,
+    190.7
    ],
    "critical": true
   },
@@ -87,7 +87,7 @@
    "field": "hire_date",
    "section": null,
    "ordinal": 0,
-   "value": "02/09/1984",
+   "value": "08/25/1998",
    "valueRect": [
     64.0,
     414.5,
@@ -106,7 +106,7 @@
    "field": "service_years",
    "section": null,
    "ordinal": 0,
-   "value": "30.7",
+   "value": "33.2",
    "valueRect": [
     303.9,
     411.2,
@@ -125,18 +125,18 @@
    "field": "status",
    "section": null,
    "ordinal": 0,
-   "value": "Active",
+   "value": "Beneficiary",
    "valueRect": [
     563.8,
-    402.9,
-    632.2,
-    422.7
+    401.4,
+    688.4,
+    427.7
    ],
    "labelRect": [
     562.2,
-    339.1,
-    775.8,
-    367.7
+    343.7,
+    638.7,
+    362.7
    ],
    "critical": false
   }

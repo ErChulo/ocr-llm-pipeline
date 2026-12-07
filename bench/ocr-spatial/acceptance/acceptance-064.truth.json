@@ -3,7 +3,7 @@
  "family": "pension-statement",
  "degradation": "skew-",
  "rotation": 0,
- "seed": 5064,
+ "seed": 9064,
  "width": 1100,
  "height": 900,
  "associations": [
@@ -11,7 +11,7 @@
    "field": "participant_id",
    "section": null,
    "ordinal": 0,
-   "value": "PN615219",
+   "value": "PN732971",
    "valueRect": [
     428.1,
     121.7,
@@ -30,7 +30,7 @@
    "field": "date_of_birth",
    "section": null,
    "ordinal": 0,
-   "value": "03/09/1953",
+   "value": "12/01/1940",
    "valueRect": [
     426.7,
     175.7,
@@ -49,7 +49,7 @@
    "field": "normal_retirement_age",
    "section": null,
    "ordinal": 0,
-   "value": "67",
+   "value": "66",
    "valueRect": [
     425.3,
     229.7,
@@ -68,7 +68,7 @@
    "field": "retirement_date",
    "section": "Accrued Benefit",
    "ordinal": 0,
-   "value": "06/19/2020",
+   "value": "06/03/2033",
    "valueRect": [
     421.6,
     369.6,
@@ -87,12 +87,12 @@
    "field": "monthly_benefit",
    "section": "Accrued Benefit",
    "ordinal": 0,
-   "value": "$225.34",
+   "value": "$5,946.51",
    "valueRect": [
     420.1,
     422.6,
-    507.6,
-    444.9
+    527.6,
+    446.4
    ],
    "labelRect": [
     80.2,
@@ -106,7 +106,7 @@
    "field": "retirement_date",
    "section": "Projection",
    "ordinal": 0,
-   "value": "08/18/2030",
+   "value": "01/13/2020",
    "valueRect": [
     75.2,
     610.6,
@@ -125,7 +125,7 @@
    "field": "monthly_benefit",
    "section": "Projection",
    "ordinal": 0,
-   "value": "$6,088.18",
+   "value": "$4,497.30",
    "valueRect": [
     415.0,
     618.5,
@@ -144,7 +144,7 @@
    "field": "retirement_date",
    "section": "Projection",
    "ordinal": 1,
-   "value": "06/27/2025",
+   "value": "06/05/2021",
    "valueRect": [
     73.9,
     660.6,
@@ -163,7 +163,7 @@
    "field": "monthly_benefit",
    "section": "Projection",
    "ordinal": 1,
-   "value": "$6,012.85",
+   "value": "$4,210.01",
    "valueRect": [
     413.7,
     668.5,
@@ -182,7 +182,7 @@
    "field": "retirement_date",
    "section": "Projection",
    "ordinal": 2,
-   "value": "02/02/2032",
+   "value": "04/23/2035",
    "valueRect": [
     72.6,
     710.6,
@@ -201,7 +201,7 @@
    "field": "monthly_benefit",
    "section": "Projection",
    "ordinal": 2,
-   "value": "$8,877.12",
+   "value": "$3,779.97",
    "valueRect": [
     412.4,
     718.5,

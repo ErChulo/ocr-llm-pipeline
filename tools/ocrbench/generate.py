@@ -289,7 +289,7 @@ def plan_acceptance():
 
 def build(out, split):
     plan = PLAN_DEV if split == 'dev' else plan_acceptance()
-    base = 1000 if split == 'dev' else 5000
+    base = {'dev': 1000, 'dev2': 5000, 'acceptance': 9000}[split]
     os.makedirs(out, exist_ok=True)
     manifest = {'split': split, 'generator': 'tools/ocrbench/generate.py', 'documents': [], 'associations': 0}
     for i, (fam, lvl) in enumerate(plan):
@@ -315,5 +315,5 @@ def build(out, split):
     print(split, len(plan), 'documents', manifest['associations'], 'associations')
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--split', required=True, choices=['dev', 'acceptance'])
+    ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--split', required=True, choices=['dev', 'dev2', 'acceptance'])
     a = ap.parse_args(); build(a.out, a.split)
