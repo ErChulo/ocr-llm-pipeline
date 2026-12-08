@@ -418,6 +418,9 @@ const BIRTH=['Date of Birth','Birth Date','Birthdate','DOB'];
 const HIRED=['Hire Date','Date of Hire','Date Hired','Employment Date','Date of Employment'];
 const PAYABLE=['Benefit','Pension','Annuity'];
 const ACCRUAL=['Credited','Benefit','Pensionable'];
+/** Wordings that name one requested field. Deliberately narrower than the dictionary
+ *  below: another wording is added only by decision, never because it shares a field. */
+export const REQUEST_ALIASES:readonly (readonly string[])[]=[['Date of Birth','DOB']];
 /** Default pension field dictionary. Patterns check syntax only. */
 export const PENSION_FIELDS:AssociationConfig={
   sections:['Single Life Annuity','Joint and Survivor Annuity','Accrued Benefit','Lump Sum Option','Projection'],

@@ -4,7 +4,7 @@
  */
 import { createWorker, OEM } from 'tesseract.js';
 import { measuredTesseractWords } from './ocrWords.ts';
-import { associateRaster, grayFromRgba, failedAssociations, controlledWorker, throwIfCancelled,
+import { associateRaster, grayFromRgba, failedAssociations, controlledWorker, throwIfCancelled, unrequestedPage,
   type OcrControl, type SpatialAssociations } from './ocrAssociationRun.ts';
 import { assessSpatialOcrRows } from './ocrSpatial.ts';
 import { selectMeasuredRasterOrientation, type MeasuredOrientationPass } from './ocrOrientation.ts';
@@ -148,6 +148,8 @@ export async function recognizeCanvas(canvas:HTMLCanvasElement,control:OcrContro
 /** Label-value associations in the pixel frame of this canvas. */
 export async function associateCanvas(canvas:HTMLCanvasElement,page:number,
   control:OcrControl={}):Promise<SpatialAssociations>{
+  const unrequested=unrequestedPage(page,canvas.width,canvas.height,control.requestedLabels);
+  if(unrequested)return unrequested;
   try{
     sizeOk(canvas.width,canvas.height);
     const ctx=canvas.getContext('2d',{willReadFrequently:true});

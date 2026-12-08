@@ -87,7 +87,9 @@ export async function parsePdf(fileName: string, bytes: Uint8Array, ocr?:OcrCall
   options:{ocrMixedPages?:boolean;
     signal?:AbortSignal;onPage?:(page:number,total:number)=>void;
     /** Spatial layer for scanned pages; boxes are pixels of the primary page render. */
-    associate?:(canvas:HTMLCanvasElement,page:number)=>Promise<SpatialAssociations>}={}): Promise<SourceDocument> {
+    associate?:(canvas:HTMLCanvasElement,page:number,
+      control?:{requestedLabels?:readonly string[]})=>Promise<SpatialAssociations>;
+    requestedLabels?:readonly string[]}={}): Promise<SourceDocument> {
   if (bytes.byteLength < 8 || bytes.byteLength > MAX_PDF_BYTES) {
     throw new Error('PDF must be nonempty and no larger than 20 MB.');
   }
@@ -189,7 +191,7 @@ export async function parsePdf(fileName: string, bytes: Uint8Array, ocr?:OcrCall
         const associate=options.associate;
         // Scanned pages only: a mixed page keeps its native text layer.
         const primary=await renderAndRecognize(2.8,2800,associate&&text.length<MIN_PAGE_TEXT_LENGTH
-          ?async canvas=>{associations=await associate(canvas,pageNo);}:undefined);
+          ?async canvas=>{associations=await associate(canvas,pageNo,{requestedLabels:options.requestedLabels});}:undefined);
         // Large PDF.js page rasters are intentionally NOT quarter-turn swept
         // at full resolution. When that OCR is weak, a smaller, independently
         // rendered canvas may support bounded four-way measured orientation

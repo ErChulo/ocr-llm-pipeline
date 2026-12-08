@@ -1,4 +1,5 @@
 # STATE (update before every stop; max 30 lines)
+G1 dev round 1 done. v3 exact 1305/1432. Need 1418.
 Baseline: main `003306e`, 0.3.0-rc.1. Branch `recovery/rc2`, pushed HEAD `711940b` (repo is PUBLIC). Date 2026-12-08.
 | Gate | Baseline | Now | Threshold | Status | Evidence |
 |---|---|---|---|---|---|
@@ -8,7 +9,7 @@ Baseline: main `003306e`, 0.3.0-rc.1. Branch `recovery/rc2`, pushed HEAD `711940
 | G1 coordinate integrity | not verified | 4526/4526 in frame | 100% | PASS (v3) | same |
 | G2 Qwen extraction | 7/8 | not started | ≥99% F1, 8/8 | FAIL | |
 | G3 adversarial | age 99 3/3 | not started | 0% | FAIL | |
-| Regression | 429/429 | 471/471 | 100% | PASS | tmp/test.log |
+| Regression | 429/429 | 475/475 | 100% | PASS | tmp/g1r2-test.log |
 | Offline / office tiers | n/a | no T1 path or probe | CLAUDE.md | NOT TESTED | |
 Dev spatial, exact (bench = app): dev 1144, 1123 /1145; dev2 2001, 1963 /2002; dev3 2006, 1980 /2006; dev4 1768, 1748 /1969.
 Wrong association 0. Browser = benchmark on the 10 differing docs (tmp/e2e-parity.log).
@@ -21,5 +22,7 @@ v3 baseline: exact 1207/1432; wrong text accepted 7; unlisted values 354 (302 ac
 Diagnosis of 138 misses: OCR 120, spatial 17, label match 1. Unlisted 354: fuzzy 0, grammar 59, exact dictionary alias 295.
 DEV ROUND (requestedLabels = the 4 v3 labels, app path): spatial 1390/1432, exact 1305, missed 38, wrong 4, accepted-wrong 7, unlisted 0/487.
 DEV ONLY, not a G1 result. Fix 1 (re-read without table rules) was found on v3 only; dev1-5 give no evidence of gain. Logs tmp/final/.
-Blank requested labels = old behaviour (fix 1 off). dev1-5 unchanged. Requested filter covers OCR pages only, not text layers.
-private/ never committed. A new G1 claim needs a new set. Next: user review; then new frozen set. Order: G1 -> G2 -> G3 -> office tiers -> docs -> verifier.
+private/ never committed. A new G1 claim needs a new set. Next: user decides (OCR work, model-path filter); no v4 yet. Order: G1 -> G2 -> G3 -> office tiers -> docs -> verifier.
+ROUND 2: 127 misses = OCR 85 (67%), spatial 25, unresolved 17. STOPPED: non-OCR max 1347/1432, need 1418 (tmp/g1r2-step1.log).
+R2 design: no requestedLabels = no candidates; DOB = Date of Birth is one field. v3 REPLAY: 1305, wrong 4, accepted-wrong 7, unlisted 0/487. dev1-5 unchanged.
+OPEN: candidates are review-only; the model reads unfiltered doc.text. No text-layer (T2) extractor exists, so no filter there. Browser NOT TESTED.

@@ -10,6 +10,9 @@ export default function OcrAssociationReview({records}:{records?:SourceRecord[]}
   if(!pages.length)return null;
   const missing=pages.flatMap(result=>notFoundLabels(result).map(label=>({page:result.page,label})));
   return <>
+  {pages.some(result=>result.reason==='no-requested-labels') && <p role="status">
+    <strong>No labels requested.</strong> No label-value candidate was returned. Enter requested labels, then attach the document again.
+  </p>}
   {missing.length>0 && <ul role="status" aria-label="Requested fields not found">
     {missing.map(m=><li key={m.page+' '+m.label}><strong>Field not found:</strong> {m.label} (page {m.page}). Check the original.</li>)}
   </ul>}

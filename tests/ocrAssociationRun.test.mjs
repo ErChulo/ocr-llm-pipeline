@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createWorker,OEM} from 'tesseract.js';
-import {associateRaster,encodeGrayPng,grayFromRgba,failedAssociations,notFoundLabels,parseRequestedLabels} from '../src/ocrAssociationRun.ts';
+import {associateRaster,encodeGrayPng,grayFromRgba,failedAssociations,notFoundLabels,parseRequestedLabels,unrequestedPage} from '../src/ocrAssociationRun.ts';
 import {recognizeAssociations} from '../src/ocrRecognize.ts';
 import {PENSION_FIELDS} from '../src/ocrAssociate.ts';
 import {rotateQuarter,scaleBilinear,enhance} from '../src/ocrPreprocess.ts';
@@ -116,4 +116,49 @@ test('a ruled page where every orientation fails is read again without rules, in
   const none=await go(plain);
   assert.equal(none.reason,'no-orientation-reached-minimum-associations');
   assert.equal(none.passes.filter(p=>p.unruled).length,0);
+});
+
+test('not found is reported once per field, and either wording of a field satisfies it',()=>{
+  const page=(labels,...seen)=>({...failedAssociations(1,10,10,labels),associations:seen.map(labelText=>({labelText}))});
+  for(const seen of ['DOB:','Date of Birth']){
+    assert.deepEqual(notFoundLabels(page(['DOB','Date of Birth'],seen)),[]);
+    assert.deepEqual(notFoundLabels(page(['Date of Birth'],seen)),[]);
+  }
+  assert.deepEqual(notFoundLabels(page(['Date of Birth','DOB'])),['Date of Birth']);
+  assert.deepEqual(notFoundLabels(page(['Hire Date','Date of Hire'])),['Hire Date','Date of Hire']);
+  for(const [seen,asked] of [['Date of Death','Date of Birth'],['Date of Rehire','Date of Hire'],
+    ['Date Hired','Date of Hire'],['Hire Date','Date of Hire'],['Birth Date','Date of Birth'],['Benefit Service','Credited Service'],
+    ['Years of Service','Credited Service'],['Spouse DOB','DOB'],['Date of Hire','Date of Birth']])
+    assert.deepEqual(notFoundLabels(page([asked],seen)),[asked],seen+' / '+asked);
+});
+test('the app path reads a requested field under its other wording',async()=>{
+  const make=(text,x,y)=>({text,confidence:95,bbox:{x0:x,y0:y,x1:x+text.length*10,y1:y+20}});
+  const words=[make('DOB:',100,100),make('01/02/1960',400,100),make('Status:',100,300),make('Active',400,300),
+    make('Age:',100,500),make('61',400,500)];
+  const raster={width:1200,height:1200,gray:new Uint8ClampedArray(1200*1200).fill(255)};
+  const blocks=[{paragraphs:[{lines:words.map(w=>({words:[w]}))}]}];
+  const worker={recognize:async()=>({data:{confidence:95,blocks}})};
+  const result=await associateRaster(worker,raster,1,['Date of Birth']);
+  assert.deepEqual(result.associations.map(a=>[a.labelText,a.valueText]),[['DOB:','01/02/1960']]);
+  assert.deepEqual(result.requestedLabels,['Date of Birth']);
+  assert.deepEqual(notFoundLabels(result),[]);
+});
+test('no requested label means no value at the app boundary, with a message to the user',()=>{
+  for(const labels of [undefined,[],['  ',':']]){
+    const result=unrequestedPage(2,10,20,labels);
+    assert.deepEqual([result.status,result.reason,result.associations,result.page],['abstain','no-requested-labels',[],2]);
+    assert.deepEqual(notFoundLabels(result),[]);
+  }
+  assert.equal(unrequestedPage(1,10,10,['DOB']),null);
+  const read=path=>readFileSync(new URL(path,import.meta.url),'utf8');
+  assert.match(read('../src/ocr.ts'),/if\(unrequested\)return unrequested;/);
+  assert.match(read('../src/OcrAssociationReview.tsx'),/No labels requested\./);
+});
+test('text-layer imports emit no label-value candidate, with or without requested labels',async()=>{
+  const {importFile}=await import('../src/pipeline.ts');
+  for(const requestedLabels of [undefined,['DOB']]){
+    const {documents}=await importFile(new File(['DOB,01/02/1960\n'],'a.csv'),{requestedLabels});
+    assert.ok(documents[0].records.length);
+    assert.ok(documents[0].records.every(r=>!r.ocrAssociations));
+  }
 });

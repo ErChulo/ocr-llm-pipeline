@@ -280,7 +280,8 @@ export default function App() {
         import('./pdfText'),import('./ocr')
       ]);
       const revised=withSourceInstructionReview(await parsePdf(original.name,Uint8Array.from(original.pdfBytes),
-        recognizeCanvas,{ocrMixedPages:true,associate:associateCanvas}));
+        recognizeCanvas,{ocrMixedPages:true,associate:associateCanvas,
+        requestedLabels:parseRequestedLabels(requestedLabelText)}));
       revised.pdfBytes=original.pdfBytes;
       revised.sourceSha256=original.sourceSha256;
       revised.processedTextSha256=await sha256Bytes(new TextEncoder().encode(revised.text));
@@ -484,11 +485,11 @@ export default function App() {
         </div>}
       </section>
       <section><h2>02 — Local documents</h2>
-        <label>Requested labels for OCR images and scans (optional)
+        <label>Requested labels for OCR images and scans
           <input type="text" aria-label="Requested labels" value={requestedLabelText} disabled={busy}
             placeholder="Date of Birth, Date of Hire" onChange={e => setRequestedLabelText(e.target.value)}/>
         </label>
-        <p className="help">Set before you attach. Separate labels with commas. Only these exact wordings return OCR label-value candidates. Blank returns every known label. Text layers are not filtered.</p>
+        <p className="help">Set before you attach. Separate labels with commas. Only these labels, and known rewordings such as DOB for Date of Birth, return OCR label-value candidates. Blank returns none. Document text, including what the model reads, is not filtered.</p>
         <label className="picker">Attach OCR export / text
           <input type="file" multiple accept=".jsonc,.json,.txt,.md,.csv,.docx,.xlsx,.pdf,.png,.jpg,.jpeg,.webp" disabled={busy} onChange={e => void onAttach(e)}/>
         </label>
