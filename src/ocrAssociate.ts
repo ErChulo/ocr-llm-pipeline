@@ -174,6 +174,11 @@ function matchMisreadLabel(seg:Seg,specs:readonly FieldSpec[]):LabelHit|null{
   }
   return null;
 }
+/** True when the text is exactly one listed label alias of 3 or more characters. */
+export function aliasField(text:string,config:AssociationConfig):string|null{
+  const t=norm(text);
+  return t.length<3?null:config.fields.find(f=>f.labels.some(a=>norm(a)===t))?.field??null;
+}
 const outBoxOf=(ws:W[]):MeasuredRasterBox=>union(ws.map(w=>(w as any).o??w));
 function valueFrom(ws:W[],spec:FieldSpec){
   if(!ws.length)return null;
@@ -312,7 +317,17 @@ export function associateLabelValues(args:{
         const t=(cells.get(i)??[]).sort((a,b)=>a.bbox.x0-b.bbox.x0);
         return !!h.spec&&t.length>0&&h.spec.valuePattern.test(t.map(w=>w.text).join(' '));
       });
-      if(!rowReal)continue;
+      if(!rowReal){
+        // A row whose known cells are all blank still shows a value under an unread or
+        // unknown header. It keeps its ordinal, so later rows do not move up. No value.
+        const filled=headers.some((h,i)=>!h.spec&&(cells.get(i)??[]).some(w=>
+          w.confidence>=ANCHOR_CONFIDENCE&&config.fields.some(f=>f.valuePattern.test(w.text))));
+        if(filled){
+          lastY=line.yc;
+          for(const h of known)ordinalByField.set(h.spec.field,(ordinalByField.get(h.spec.field)??0)+1);
+        }
+        continue;
+      }
       lastY=line.yc;
       headers.forEach((h,i)=>{
         if(!h.spec)return;
@@ -345,8 +360,11 @@ export function associateLabelValues(args:{
         .sort((a,b)=>a.x0-b.x0);
       const nextLabelRight=segs.filter(s=>s.line===h.seg.line&&s.x0>=h.seg.x1&&labelSegs.has(s))
         .sort((a,b)=>a.x0-b.x0)[0];
-      const r0=right[0];
-      if(r0&&(!nextLabelRight||r0.x0<nextLabelRight.x0)){relation='right';cand=r0.words;}
+      // A short unreadable mark in the gap must not hide a much longer run behind it.
+      const near=right.filter(s=>!nextLabelRight||s.x0<nextLabelRight.x0);
+      const r0=near.find((s,i)=>s.words.some(w=>w.confidence>=ANCHOR_CONFIDENCE)||spec.valuePattern.test(s.text)||
+        !near.slice(i+1).some(t=>t.text.length>=s.text.length*2));
+      if(r0){relation='right';cand=r0.words;}
     }
     if(!relation){
       const lineH=lines[h.seg.line].h;

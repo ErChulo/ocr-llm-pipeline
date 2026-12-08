@@ -5,7 +5,7 @@
  * Decode, encode, rotate and scale are injected, so the same logic runs in
  * the browser (canvas) and in the Node test harness.
  */
-import {associateLabelValues,type Association,type AssociationConfig} from './ocrAssociate.ts';
+import {associateLabelValues,aliasField,type Association,type AssociationConfig} from './ocrAssociate.ts';
 import {reorientedBoxToOriginalPixels,type RasterQuarterTurn} from './ocrGeometryRotation.ts';
 import type {MeasuredOcrWord,MeasuredRasterBox} from './ocrSpatial.ts';
 
@@ -36,6 +36,57 @@ export const MIN_WORD_HEIGHT_PX=16;
 /** Pages whose long edge is below this are also read at 2x (about 120 dpi on letter paper). */
 export const MIN_LONG_EDGE_PX=1000;
 type Pass=PassSummary&{associations:Association[]};
+/** Words below this confidence are candidates for a close-up label re-read. */
+const UNREAD_CONFIDENCE=30;
+/** Both close-up reads must reach this confidence. */
+const REREAD_CONFIDENCE=70;
+const MAX_REREADS=8;
+const crop=(r:GrayRaster,b:MeasuredRasterBox,pad:number):GrayRaster=>{
+  const x0=Math.max(0,Math.floor(b.x0-pad)),y0=Math.max(0,Math.floor(b.y0-pad));
+  const width=Math.min(r.width,Math.ceil(b.x1+pad))-x0,height=Math.min(r.height,Math.ceil(b.y1+pad))-y0;
+  const gray=new Uint8ClampedArray(width*height);
+  for(let y=0;y<height;y++)gray.set(r.gray.subarray((y+y0)*r.width+x0,(y+y0)*r.width+x0+width),y*width);
+  return {width,height,gray};
+};
+/**
+ * Page layout analysis can fail on one label that reads well in isolation. Re-read
+ * unreadable letter runs alone, at 1x and 2x. A run is replaced only when both reads
+ * are confident and name the same listed label alias. Values are never replaced.
+ */
+async function rereadLabels(words:MeasuredOcrWord[],raster:GrayRaster,ops:ImageOps,worker:OcrWorker,
+  config:AssociationConfig,measure:(blocks:any,w:number,h:number)=>MeasuredOcrWord[]):Promise<MeasuredOcrWord[]>{
+  const bodyH=median(words.map(w=>w.bbox.y1-w.bbox.y0));
+  const runs:MeasuredOcrWord[][]=[];
+  for(const w of words.filter(x=>x.confidence<UNREAD_CONFIDENCE).sort((a,b)=>a.bbox.x0-b.bbox.x0)){
+    const run=runs.find(r=>{const p=r[r.length-1].bbox,gap=w.bbox.x0-p.x1;
+      return gap>=-bodyH&&gap<=bodyH*0.5&&Math.min(p.y1,w.bbox.y1)-Math.max(p.y0,w.bbox.y0)>bodyH*0.5;});
+    if(run)run.push(w);else runs.push([w]);
+  }
+  const candidates=runs.map(run=>({run,box:{
+    x0:Math.min(...run.map(w=>w.bbox.x0)),y0:Math.min(...run.map(w=>w.bbox.y0)),
+    x1:Math.max(...run.map(w=>w.bbox.x1)),y1:Math.max(...run.map(w=>w.bbox.y1))}}))
+    .filter(({run,box})=>{const h=box.y1-box.y0,width=box.x1-box.x0;
+      return run.some(w=>/[A-Za-z]{2}/.test(w.text))&&h>=bodyH*0.6&&h<=bodyH*2.5&&width>=h&&width<=h*10;})
+    .sort((a,b)=>a.box.y0-b.box.y0).slice(0,MAX_REREADS);
+  let out=words;
+  for(const {run,box} of candidates){
+    const region=crop(raster,box,Math.round((box.y1-box.y0)*0.15));
+    const reads:{text:string;field:string;confidence:number}[]=[];
+    for(const factor of [1,2]){
+      const r=factor===1?region:ops.scale(region,factor);
+      const {data}=await worker.recognize(ops.encode(r),{},{text:true,blocks:true});
+      const found=measure(data.blocks,r.width,r.height);
+      const text=found.map(w=>w.text).join(' ');
+      const field=aliasField(text,config),confidence=Math.min(...found.map(w=>w.confidence));
+      if(!field||!(confidence>=REREAD_CONFIDENCE))break;
+      reads.push({text,field,confidence});
+    }
+    if(reads.length!==2||reads[0].field!==reads[1].field)continue;
+    out=out.filter(w=>!run.includes(w));
+    out.push({...run[0],text:reads[0].text,confidence:Math.min(reads[0].confidence,reads[1].confidence),bbox:box});
+  }
+  return out;
+}
 
 /** Read pixel size from a baseline or progressive JPEG header. Null if absent. */
 export function jpegSize(b:Uint8Array):{width:number;height:number}|null{
@@ -73,16 +124,19 @@ export async function recognizeAssociations(args:{
     ({status:'abstain',reason,turn:null,scale:null,associations:[],passes});
   if(!Number.isSafeInteger(ow)||!Number.isSafeInteger(oh))return abstain('unknown-source-geometry');
   const run=async(turn:RasterQuarterTurn,scale:number,enh=false):Promise<Pass>=>{
-    let bytes=jpeg,w=ow,h=oh;
+    let bytes=jpeg,w=ow,h=oh,plain=raster;
     if(turn!==0||scale!==1||enh){
       if(!imageOps||!raster)throw new Error('imageOps required');
       let r=turn===0?raster:imageOps.rotate(raster,turn);
       if(scale!==1)r=imageOps.scale(r,scale);
+      plain=r;
       if(enh)r=imageOps.enhance(r);
       bytes=imageOps.encode(r);w=r.width;h=r.height;
     }
     const {data}=await worker.recognize(bytes,{},{text:true,blocks:true});
-    const words=measuredTesseractWords(data.blocks,w,h);
+    let words=measuredTesseractWords(data.blocks,w,h);
+    // The close-up reads use the un-enhanced pixels of this pass; boxes stay in its frame.
+    if(imageOps&&plain)words=await rereadLabels(words,plain,imageOps,worker,config,measuredTesseractWords);
     const res=associateLabelValues({page,imageWidth:w,imageHeight:h,words,config});
     const associations=res.associations.map(a=>({...a,
       valueBox:backToOriginal(a.valueBox,scale,ow,oh,turn),
