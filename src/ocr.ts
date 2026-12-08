@@ -4,6 +4,7 @@
  */
 import { createWorker, OEM } from 'tesseract.js';
 import { measuredTesseractWords } from './ocrWords.ts';
+import { associateRaster, grayFromRgba, failedAssociations, type SpatialAssociations } from './ocrAssociationRun.ts';
 import { assessSpatialOcrRows } from './ocrSpatial.ts';
 import { selectMeasuredRasterOrientation, type MeasuredOrientationPass } from './ocrOrientation.ts';
 import type { RasterQuarterTurn } from './ocrGeometryRotation.ts';
@@ -15,6 +16,8 @@ import englishDataUri from 'virtual:ocr-eng';
 export type OcrResult = { text:string; confidence:number; width:number; height:number;
   /** Actual Tesseract pixel-space word envelopes; never inferred text offsets. */
   words?:MeasuredOcrWord[];
+  /** Spatial-layer intermediate for image imports. Unverified; never edits `text`. */
+  associations?:SpatialAssociations;
   /** Exact correction applied to a real source canvas; still unverified OCR. */
   orientationCorrection?:{sourceClockwiseTurn:RasterQuarterTurn;originalWidth:number;originalHeight:number} };
 
@@ -139,6 +142,19 @@ export async function recognizeCanvas(canvas:HTMLCanvasElement):Promise<OcrResul
     return primary;
   }
 }
+/** Label-value associations in the pixel frame of this canvas. */
+export async function associateCanvas(canvas:HTMLCanvasElement,page:number):Promise<SpatialAssociations>{
+  try{
+    sizeOk(canvas.width,canvas.height);
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    if(!ctx)throw new Error('Canvas rendering is unavailable.');
+    const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    return await associateRaster(await getWorker(),grayFromRgba(pixels,canvas.width,canvas.height),page);
+  }catch(error){
+    console.error('Offline OCR association:',error);
+    return failedAssociations(page,canvas.width,canvas.height);
+  }
+}
 export async function recognizeImage(file:File):Promise<OcrResult>{
   if(file.size===0||file.size>20*1024*1024)throw new Error('Image must be between 1 byte and 20 MB.');
   if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw new Error('Only PNG, JPEG and WebP images are supported for OCR.');
@@ -151,7 +167,8 @@ export async function recognizeImage(file:File):Promise<OcrResult>{
     if(!ctx)throw new Error('Canvas rendering is unavailable.');
     ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(bitmap,0,0);
-    return await recognizeCanvas(canvas);
+    const result=await recognizeCanvas(canvas);
+    return {...result,associations:await associateCanvas(canvas,1)};
   }finally{bitmap.close();}
 }
 export function ocrLanguage():string{return 'English (embedded)';}

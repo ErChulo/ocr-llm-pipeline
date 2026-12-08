@@ -4,6 +4,7 @@ import { parseCsv } from './csv.ts';
 import { sha256Bytes } from './fingerprint.ts';
 import { ocrReviewIssue } from './ocrReview.ts';
 import type { SpatialAssessment } from './ocrSpatial.ts';
+import type { SpatialAssociations } from './ocrAssociationRun.ts';
 import { countAmbiguousOcrNumericTokens } from './ocrNumericReview.ts';
 export type SourceTextSpan = {
   start: number;
@@ -17,6 +18,8 @@ export type SourceRecord = {
   textSpans?: SourceTextSpan[];
   /** Measured raster-word geometry ONLY; experimental diagnostic, not export evidence. */
   ocrSpatial?: SpatialAssessment;
+  /** Spatial-layer label-value candidates for review only; not export evidence. */
+  ocrAssociations?: SpatialAssociations;
 };
 export type SourceReviewIssue = {
   id:string;
@@ -143,7 +146,8 @@ export async function importFile(file: File): Promise<ImportResult> {
   const ext=file.name.split('.').at(-1)?.toLowerCase();
   let result:ImportResult;
   if (ext === 'pdf') {
-    const parsed=await parsePdf(file.name,bytes,async canvas => (await import('./ocr.ts')).recognizeCanvas(canvas));
+    const parsed=await parsePdf(file.name,bytes,async canvas => (await import('./ocr.ts')).recognizeCanvas(canvas),
+      {associate:async (canvas,page) => (await import('./ocr.ts')).associateCanvas(canvas,page)});
     parsed.pdfBytes=Uint8Array.from(bytes);
     result={documents:[parsed],notes:parsed.warnings??[]};
   } else if (['png','jpg','jpeg','webp'].includes(ext||'')) {
@@ -153,7 +157,8 @@ export async function importFile(file: File): Promise<ImportResult> {
     result={documents:[{
       id:file.name,name:file.name,text,mimeType:file.type,sizeBytes:file.size,
       provenance:{source:'image-ocr',precision:'document',fileName:file.name},
-      records:[{start:0,end:text.length,label:'Image OCR',location:{kind:'image',confidence:Math.round(data.confidence)}}],
+      records:[{start:0,end:text.length,label:'Image OCR',location:{kind:'image',confidence:Math.round(data.confidence)},
+        ocrAssociations:data.associations}],
       reviewIssues:[ocrReviewIssue('image',data.confidence,undefined,countAmbiguousOcrNumericTokens(data.text))],
       imageBytes:Uint8Array.from(bytes),
       warnings:['OCR is probabilistic and can misread names, numbers, dates and plan formulas.',

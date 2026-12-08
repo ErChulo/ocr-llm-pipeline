@@ -26,6 +26,7 @@ import { candidatePreviews } from './conflictContext';
 import PdfPageViewer from './PdfPageViewer';
 import {sha256Bytes} from './fingerprint';
 import ThemeIcon from './ThemeIcon';
+import OcrAssociationReview from './OcrAssociationReview';
 import { downloadJsonFile } from './download';
 import { buildExportBundle } from './exportBundle';
 import './pdfViewer.css';
@@ -272,11 +273,11 @@ export default function App() {
     setError('');setBusy(true);
     setStatus('Running local supplemental OCR on mixed PDF pages. All results remain unverified...');
     try{
-      const [{parsePdf},{recognizeCanvas}]=await Promise.all([
+      const [{parsePdf},{recognizeCanvas,associateCanvas}]=await Promise.all([
         import('./pdfText'),import('./ocr')
       ]);
       const revised=withSourceInstructionReview(await parsePdf(original.name,Uint8Array.from(original.pdfBytes),
-        recognizeCanvas,{ocrMixedPages:true}));
+        recognizeCanvas,{ocrMixedPages:true,associate:associateCanvas}));
       revised.pdfBytes=original.pdfBytes;
       revised.sourceSha256=original.sourceSha256;
       revised.processedTextSha256=await sha256Bytes(new TextEncoder().encode(revised.text));
@@ -567,6 +568,7 @@ export default function App() {
                 </p>
               </section>}
               <pre className="preview">{active.text.slice(0, 25000)}</pre>
+              <OcrAssociationReview records={active.records}/>
               {(active.records??[]).some(record=>record.ocrSpatial) && <details className="ocr-spatial-diagnostics">
                 <summary>Experimental measured OCR table geometry — not verified</summary>
                 <p className="help">These are only proposed row associations from Tesseract word rectangles on the parser-derived PDF page. They are not verified cells, source citations, or approved extracted facts. Inspect the original PDF before relying on any value.</p>

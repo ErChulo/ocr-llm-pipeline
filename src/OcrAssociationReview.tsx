@@ -1,0 +1,32 @@
+import type { SourceRecord } from './pipeline';
+
+const box=(b:{x0:number;y0:number;x1:number;y1:number})=>
+  [b.x0,b.y0,b.x1,b.y1].map(v=>Math.round(v)).join(', ');
+
+/** Read-only view of the spatial layer. It approves nothing and edits nothing. */
+export default function OcrAssociationReview({records}:{records?:SourceRecord[]}){
+  const pages=(records??[]).flatMap(record=>record.ocrAssociations?[record.ocrAssociations]:[]);
+  if(!pages.length)return null;
+  return <details className="ocr-spatial-diagnostics">
+    <summary>OCR label-value associations — not verified</summary>
+    <p className="help">Candidates from measured word positions. They are not source citations or approved facts. Compare each value with the original. Boxes are x0, y0, x1, y1 in original image or rendered-page pixels.</p>
+    {pages.map(result=><section key={result.page}>
+      <p>Page {result.page} ({result.imageWidth} x {result.imageHeight} px): {result.status==='abstain'
+        ? 'abstained ('+result.reason+'). No value was associated.'
+        : result.associations.length+' candidate(s).'}</p>
+      {result.associations.length>0 && <div style={{overflowX:'auto'}}>
+        <table aria-label={'OCR associations page '+result.page}>
+          <thead><tr><th>Field</th><th>Value</th><th>Confidence</th><th>Validity</th><th>Value box</th><th>Label box</th></tr></thead>
+          <tbody>{result.associations.map((a,i)=><tr key={i}>
+            <td>{(a.section?a.section+': ':'')+a.field+' #'+a.ordinal}</td>
+            <td>{a.valueText}</td>
+            <td>{Math.round(a.confidence)}%</td>
+            <td>{a.syntaxValid?'syntax valid, unverified':'not accepted'}</td>
+            <td>{box(a.valueBox)}</td>
+            <td>{box(a.labelBox)}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>}
+    </section>)}
+  </details>;
+}
