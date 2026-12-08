@@ -13,7 +13,7 @@ const MAX_SESSION_SOURCE_BYTES=80*1024*1024;
 const MAX_FILE_BYTES=20*1024*1024;
 
 type LocalFile = Pick<File,'name'|'size'>;
-type ImportOne=(file:File)=>Promise<ImportResult>;
+type ImportOne=(file:File,control?:{signal?:AbortSignal;onStage?:(stage:string)=>void})=>Promise<ImportResult>;
 type Progress=(processed:number,total:number)=>void;
 export type BatchResult={documents:SourceDocument[];notes:string[]};
 
@@ -55,7 +55,8 @@ function validateDoc(doc:SourceDocument):void {
 }
 export async function importDocumentBatch(
   files:readonly File[], existing:readonly SourceDocument[],
-  importOne:ImportOne, onProgress?:Progress, signal?:AbortSignal
+  importOne:ImportOne, onProgress?:Progress, signal?:AbortSignal,
+  onStage?:(stage:string)=>void
 ):Promise<BatchResult>{
   const checkCancelled=()=>{
     if(signal?.aborted)throw new Error('Document import cancelled. No files were imported.');
@@ -74,8 +75,10 @@ export async function importDocumentBatch(
     checkCancelled();
     // Sequential execution bounds peak OCR/WASM and PDF parsing workloads.
     // No caller-visible document list is mutated before all files succeed.
-    const imported=await importOne(files[i]);
-    // A running OCR operation may not support interruption. Discard its
+    const imported=await importOne(files[i],{signal,onStage:stage=>{
+      if(!signal?.aborted)onStage?.('File '+(i+1)+' of '+files.length+', '+stage);
+    }});
+    // A running OCR read is not interrupted. Discard the file
     // result if cancellation arrived while it was executing; never commit
     // any partial batch or start the next file.
     checkCancelled();

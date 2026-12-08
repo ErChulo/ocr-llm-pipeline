@@ -60,7 +60,7 @@ test('OCR correction discards associations only for the edited record',()=>{
   assert.deepEqual(fixed.records[1].ocrAssociations,{page:2});
 });
 test('image and scanned-PDF imports, supplement re-parse and review view are wired',()=>{
-  assert.match(read('../src/ocr.ts'),/associations:await associateCanvas\(canvas,1\)/);
+  assert.match(read('../src/ocr.ts'),/associations:await associateCanvas\(canvas,1,control\)/);
   assert.match(read('../src/pipeline.ts'),/ocrAssociations:data\.associations/);
   assert.match(read('../src/pipeline.ts'),/associate:async \(canvas,page\)/);
   assert.match(read('../src/pdfText.ts'),/ocrSpatial:spatial,ocrAssociations:associations/);

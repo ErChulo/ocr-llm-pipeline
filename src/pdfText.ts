@@ -22,7 +22,7 @@ const MIN_PAGE_TEXT_LENGTH = 1;
 const MAX_OCR_CANVAS_PIXELS = 4_900_000;
 
 import type { OcrResult } from './ocr.ts';
-import type { SpatialAssociations } from './ocrAssociationRun.ts';
+import { throwIfCancelled, type SpatialAssociations } from './ocrAssociationRun.ts';
 type OcrCallback = (canvas:HTMLCanvasElement)=>Promise<OcrResult>;
 
 type TextItem = {
@@ -85,6 +85,7 @@ function pdfPageTextWithSpans(items: TextItem[]): { text:string; spans:TextSpan[
  */
 export async function parsePdf(fileName: string, bytes: Uint8Array, ocr?:OcrCallback,
   options:{ocrMixedPages?:boolean;
+    signal?:AbortSignal;onPage?:(page:number,total:number)=>void;
     /** Spatial layer for scanned pages; boxes are pixels of the primary page render. */
     associate?:(canvas:HTMLCanvasElement,page:number)=>Promise<SpatialAssociations>}={}): Promise<SourceDocument> {
   if (bytes.byteLength < 8 || bytes.byteLength > MAX_PDF_BYTES) {
@@ -116,6 +117,8 @@ export async function parsePdf(fileName: string, bytes: Uint8Array, ocr?:OcrCall
     const warnings:string[]=[];
     const reviewIssues:SourceReviewIssue[]=[];
     for (let pageNo = 1; pageNo <= document.numPages; pageNo++) {
+      throwIfCancelled(options.signal);
+      options.onPage?.(pageNo,document.numPages);
       const page = await document.getPage(pageNo);
       const textContent = await page.getTextContent();
       // PDF annotations and interactive form values may contain provisions
@@ -203,6 +206,7 @@ export async function parsePdf(fileName: string, bytes: Uint8Array, ocr?:OcrCall
               return bounded;
             }
           }catch{
+            throwIfCancelled(options.signal);
             warnings.push('PDF page '+pageNo+
               ' bounded orientation OCR pass failed; the initial unverified OCR was retained.');
           }
@@ -223,6 +227,7 @@ export async function parsePdf(fileName: string, bytes: Uint8Array, ocr?:OcrCall
               return lower;
             }
           }catch{
+            throwIfCancelled(options.signal);
             warnings.push('PDF page '+pageNo+
               ' lower-resolution OCR reread failed; the original unverified transcription was retained.');
           }
@@ -247,6 +252,7 @@ export async function parsePdf(fileName: string, bytes: Uint8Array, ocr?:OcrCall
             return lower;
           }
         }catch{
+          throwIfCancelled(options.signal);
           warnings.push('PDF page '+pageNo+
             ' alternate OCR pass failed. The original unverified transcription was retained.');
         }

@@ -47,6 +47,22 @@ export function encodeGrayPng({width,height,gray}:GrayRaster):Uint8Array{
   return out;
 }
 type Worker=Parameters<typeof recognizeAssociations>[0]['worker'];
+/** Cancellation and progress for an import. A running OCR read is never interrupted. */
+export type OcrControl={signal?:AbortSignal;onStage?:(stage:string)=>void};
+export function throwIfCancelled(signal?:AbortSignal):void{
+  if(signal?.aborted)throw new Error('Document import cancelled. No files were imported.');
+}
+/** Stops between OCR reads and reports each one. The shared worker stays alive. */
+export function controlledWorker(worker:Worker,control:OcrControl,stage:string):Worker{
+  let read=0;
+  return {recognize:async(image,opts,out)=>{
+    throwIfCancelled(control.signal);
+    control.onStage?.(stage+' '+(++read));
+    const result=await worker.recognize(image,opts,out);
+    throwIfCancelled(control.signal);
+    return result;
+  }};
+}
 export async function associateRaster(worker:Worker,raster:GrayRaster,page:number):Promise<SpatialAssociations>{
   const source=encodeGrayPng(raster);
   const imageOps:ImageOps={

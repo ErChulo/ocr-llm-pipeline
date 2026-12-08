@@ -4,7 +4,7 @@ import { parseCsv } from './csv.ts';
 import { sha256Bytes } from './fingerprint.ts';
 import { ocrReviewIssue } from './ocrReview.ts';
 import type { SpatialAssessment } from './ocrSpatial.ts';
-import type { SpatialAssociations } from './ocrAssociationRun.ts';
+import type { OcrControl, SpatialAssociations } from './ocrAssociationRun.ts';
 import { countAmbiguousOcrNumericTokens } from './ocrNumericReview.ts';
 export type SourceTextSpan = {
   start: number;
@@ -139,19 +139,24 @@ export function importText(filename: string, text: string): ImportResult {
       provenance: { source: 'local-text', precision: 'document', fileName: filename }
     }], notes: ['Local text imported with document-level source locations.'] };
 }
-export async function importFile(file: File): Promise<ImportResult> {
+export async function importFile(file: File, control: OcrControl = {}): Promise<ImportResult> {
   if (file.size > 20 * 1024 * 1024) throw new Error('Local import limited to 20 MB per file.');
   const bytes=new Uint8Array(await file.arrayBuffer());
   const fingerprint=await sha256Bytes(bytes);
   const ext=file.name.split('.').at(-1)?.toLowerCase();
   let result:ImportResult;
   if (ext === 'pdf') {
-    const parsed=await parsePdf(file.name,bytes,async canvas => (await import('./ocr.ts')).recognizeCanvas(canvas),
-      {associate:async (canvas,page) => (await import('./ocr.ts')).associateCanvas(canvas,page)});
+    let current=0;
+    const stage=(text:string)=>control.onStage?.(current?'page '+current+', '+text:text);
+    const pageControl={signal:control.signal,onStage:stage};
+    const parsed=await parsePdf(file.name,bytes,
+      async canvas => (await import('./ocr.ts')).recognizeCanvas(canvas,pageControl),
+      {signal:control.signal,onPage:(n,total)=>{current=n;control.onStage?.('page '+n+' of '+total);},
+        associate:async (canvas,page) => (await import('./ocr.ts')).associateCanvas(canvas,page,pageControl)});
     parsed.pdfBytes=Uint8Array.from(bytes);
     result={documents:[parsed],notes:parsed.warnings??[]};
   } else if (['png','jpg','jpeg','webp'].includes(ext||'')) {
-    const data=await (await import('./ocr.ts')).recognizeImage(file);
+    const data=await (await import('./ocr.ts')).recognizeImage(file,control);
     if(!data.text.trim())throw new Error('OCR could not read any text from this image. No partial result was saved.');
     const text='Image OCR:\n'+data.text+'\n';
     result={documents:[{

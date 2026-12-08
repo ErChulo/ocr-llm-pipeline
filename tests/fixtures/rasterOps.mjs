@@ -3,13 +3,31 @@
  * - decodeGrayJpeg: baseline, single-component (grayscale) JPEG only.
  * - encodePng: 8-bit grayscale PNG via node:zlib.
  * The application itself uses browser canvas; these helpers exist so the
- * benchmark can run in plain Node. Output is verified against PIL pixels.
+ * benchmark can run in plain Node. Pixels equal the libjpeg decode (tests/ocrDecodeParity.test.mjs).
  */
 import {deflateSync,crc32} from 'node:zlib';
 const ZZ=[0,1,8,16,9,2,3,10,17,24,32,25,18,11,4,5,12,19,26,33,40,48,41,34,27,20,13,6,7,14,21,28,
  35,42,49,56,57,50,43,36,29,22,15,23,30,37,44,51,58,59,52,45,38,31,39,46,53,60,61,54,47,55,62,63];
-const COS=Array.from({length:8},(_,x)=>Array.from({length:8},(_,u)=>
- (u===0?Math.SQRT1_2:1)*Math.cos((2*x+1)*u*Math.PI/16)/2));
+/**
+ * Integer inverse DCT of libjpeg (jidctint.c, "ISLOW"), the default of Chromium and
+ * of the Tesseract core. A float IDCT differs by one gray level on some pixels, and
+ * that changes OCR results. CONST_BITS=13, PASS1_BITS=2.
+ */
+function idct1(v,at,step,shift,out,to){
+ const x=k=>v[at+k*step];
+ let z2=x(2),z3=x(6),z1=(z2+z3)*4433;
+ const e2=z1-z3*15137,e3=z1+z2*6270;
+ const e0=(x(0)+x(4))*8192,e1=(x(0)-x(4))*8192;
+ const a=e0+e3,d=e0-e3,b=e1+e2,c=e1-e2;
+ let t0=x(7),t1=x(5),t2=x(3),t3=x(1);
+ z1=t0+t3;z2=t1+t2;z3=t0+t2;let z4=t1+t3;
+ const z5=(z3+z4)*9633;
+ t0*=2446;t1*=16819;t2*=25172;t3*=12299;
+ z1*=-7373;z2*=-20995;z3=z3*-16069+z5;z4=z4*-3196+z5;
+ t0+=z1+z3;t1+=z2+z4;t2+=z2+z3;t3+=z1+z4;
+ const r=[a+t3,b+t2,c+t1,d+t0,d-t0,c-t1,b-t2,a-t3];
+ for(let k=0;k<8;k++)out[to+k*step]=(r[k]+(1<<(shift-1)))>>shift;
+}
 function buildHuff(counts,symbols){
  const codes=new Map();let code=0,k=0;
  for(let len=1;len<=16;len++){
@@ -50,17 +68,18 @@ export function decodeGrayJpeg(bytes){
   const s=tab.get((len<<16)|code);if(s!==undefined)return s;}throw Error('Bad Huffman code');};
  const bw=Math.ceil(width/8),bh=Math.ceil(height/8);
  const out=new Uint8ClampedArray(width*height);let pred=0;
+ const tmp=new Int32Array(64),pix=new Int32Array(64);
  const q=qt[sofTable],dcT=ht[dcTab],acT=ht[0x10|acTab];
  for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){
-  const blk=new Float64Array(64);
+  const blk=new Int32Array(64);
   const t=dec(dcT);pred+=extend(receive(t),t);blk[0]=pred*q[0];
   for(let k=1;k<64;){const rs=dec(acT),r=rs>>4,s=rs&15;
    if(s===0){if(r===15){k+=16;continue;}break;}
    k+=r;if(k>63)break;blk[ZZ[k]]=extend(receive(s),s)*q[ZZ[k]];k++;}
-  const tmp=new Float64Array(64);
-  for(let y=0;y<8;y++)for(let x=0;x<8;x++){let s=0;for(let u=0;u<8;u++)s+=COS[x][u]*blk[y*8+u];tmp[y*8+x]=s;}
-  for(let x=0;x<8;x++)for(let y=0;y<8;y++){let s=0;for(let v=0;v<8;v++)s+=COS[y][v]*tmp[v*8+x];
-   const px=bx*8+x,py=by*8+y;if(px<width&&py<height)out[py*width+px]=Math.round(s+128);}
+  for(let x=0;x<8;x++)idct1(blk,x,8,11,tmp,x);
+  for(let y=0;y<8;y++)idct1(tmp,y*8,1,18,pix,y*8);
+  for(let x=0;x<8;x++)for(let y=0;y<8;y++){const px=bx*8+x,py=by*8+y;
+   if(px<width&&py<height)out[py*width+px]=pix[y*8+x]+128;}
  }
  return {width,height,gray:out};
 }

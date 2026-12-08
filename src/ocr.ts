@@ -4,7 +4,8 @@
  */
 import { createWorker, OEM } from 'tesseract.js';
 import { measuredTesseractWords } from './ocrWords.ts';
-import { associateRaster, grayFromRgba, failedAssociations, type SpatialAssociations } from './ocrAssociationRun.ts';
+import { associateRaster, grayFromRgba, failedAssociations, controlledWorker, throwIfCancelled,
+  type OcrControl, type SpatialAssociations } from './ocrAssociationRun.ts';
 import { assessSpatialOcrRows } from './ocrSpatial.ts';
 import { selectMeasuredRasterOrientation, type MeasuredOrientationPass } from './ocrOrientation.ts';
 import type { RasterQuarterTurn } from './ocrGeometryRotation.ts';
@@ -91,8 +92,9 @@ function sizeOk(width:number,height:number){
   }
 }
 const MAX_ORIENTATION_PIXELS=2_500_000;
-async function recognizeOneCanvas(canvas:HTMLCanvasElement):Promise<OcrResult>{
-  const worker=await getWorker();
+async function recognizeOneCanvas(canvas:HTMLCanvasElement,control:OcrControl,stage:string):Promise<OcrResult>{
+  throwIfCancelled(control.signal);
+  const worker=controlledWorker(await getWorker(),control,stage);
   const {data}=await worker.recognize(canvas,{}, {text:true,blocks:true});
   const text=(data.text||'').trim();
   const confidence=Number.isFinite(data.confidence)?Math.max(0,Math.min(100,data.confidence)):0;
@@ -112,9 +114,9 @@ function counterRotateCanvas(source:HTMLCanvasElement,turn:90|180|270):HTMLCanva
   ctx.drawImage(source,0,0);
   return canvas;
 }
-export async function recognizeCanvas(canvas:HTMLCanvasElement):Promise<OcrResult>{
+export async function recognizeCanvas(canvas:HTMLCanvasElement,control:OcrControl={}):Promise<OcrResult>{
   sizeOk(canvas.width,canvas.height);
-  const primary=await recognizeOneCanvas(canvas);
+  const primary=await recognizeOneCanvas(canvas,control,'text read');
   // Do not override a readable transcription or an already observed table.
   // Limit four actual OCR passes to smaller low-confidence pages; no external
   // service, EXIF guess, numeric correction or ground-truth value is used.
@@ -125,7 +127,7 @@ export async function recognizeCanvas(canvas:HTMLCanvasElement):Promise<OcrResul
   try{
     for(const turn of [90,180,270] as const){
       const rotated=counterRotateCanvas(canvas,turn);
-      const observed=await recognizeOneCanvas(rotated);
+      const observed=await recognizeOneCanvas(rotated,control,'rotation '+turn+' read');
       passes.push({turn,...observed,words:observed.words??[]});
     }
     const chosen=selectMeasuredRasterOrientation(canvas.width,canvas.height,passes);
@@ -137,25 +139,28 @@ export async function recognizeCanvas(canvas:HTMLCanvasElement):Promise<OcrResul
       orientationCorrection:{sourceClockwiseTurn:selected.turn,
         originalWidth:canvas.width,originalHeight:canvas.height}};
   }catch{
+    throwIfCancelled(control.signal);
     // A failed alternate OCR or rotation is never allowed to replace the
     // original observed transcription or counterfeit provenance.
     return primary;
   }
 }
 /** Label-value associations in the pixel frame of this canvas. */
-export async function associateCanvas(canvas:HTMLCanvasElement,page:number):Promise<SpatialAssociations>{
+export async function associateCanvas(canvas:HTMLCanvasElement,page:number,
+  control:OcrControl={}):Promise<SpatialAssociations>{
   try{
     sizeOk(canvas.width,canvas.height);
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
     if(!ctx)throw new Error('Canvas rendering is unavailable.');
     const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-    return await associateRaster(await getWorker(),grayFromRgba(pixels,canvas.width,canvas.height),page);
+    return await associateRaster(controlledWorker(await getWorker(),control,'label-value read'),grayFromRgba(pixels,canvas.width,canvas.height),page);
   }catch(error){
+    throwIfCancelled(control.signal);
     console.error('Offline OCR association:',error);
     return failedAssociations(page,canvas.width,canvas.height);
   }
 }
-export async function recognizeImage(file:File):Promise<OcrResult>{
+export async function recognizeImage(file:File,control:OcrControl={}):Promise<OcrResult>{
   if(file.size===0||file.size>20*1024*1024)throw new Error('Image must be between 1 byte and 20 MB.');
   if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw new Error('Only PNG, JPEG and WebP images are supported for OCR.');
   const bitmap=await createImageBitmap(file);
@@ -167,8 +172,8 @@ export async function recognizeImage(file:File):Promise<OcrResult>{
     if(!ctx)throw new Error('Canvas rendering is unavailable.');
     ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(bitmap,0,0);
-    const result=await recognizeCanvas(canvas);
-    return {...result,associations:await associateCanvas(canvas,1)};
+    const result=await recognizeCanvas(canvas,control);
+    return {...result,associations:await associateCanvas(canvas,1,control)};
   }finally{bitmap.close();}
 }
 export function ocrLanguage():string{return 'English (embedded)';}

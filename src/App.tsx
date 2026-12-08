@@ -242,7 +242,7 @@ export default function App() {
     try {
       const batch = await importDocumentBatch(files,docs,importFile,(done,total)=>{
         setStatus('Reading local files '+done+' of '+total+'. No documents are committed until all succeed.');
-      },controller.signal);
+      },controller.signal,stage=>setStatus(stage+'. No documents are committed until all succeed.'));
       const added = batch.documents;
       setDocs(current => [...current, ...added]);
       setDocumentIndex(docs.length);
@@ -487,7 +487,7 @@ export default function App() {
         {importing && <button type="button" className="secondary"
           onClick={()=>{
             importAbort.current?.abort();
-            setStatus('Cancellation requested. The current local file may finish before the entire batch is discarded.');
+            setStatus('Cancellation requested. The current OCR read finishes, then the entire batch is discarded.');
           }}>Cancel document import</button>}
         <p className="help">Supports PDF (including scanned pages), images, DOCX, XLSX, OCR JSONC and text. OCR is English-only.</p>
         <p className="help">{docs.length} document(s) in this session</p>
