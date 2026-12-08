@@ -5,6 +5,7 @@
  * Ambiguity yields no association (abstention), never a guessed value.
  */
 import type {MeasuredOcrWord, MeasuredRasterBox} from './ocrSpatial.ts';
+import {pensionLabelField} from './ocrLabels.ts';
 
 export type FieldSpec={
   field:string;
@@ -17,6 +18,8 @@ export type AssociationConfig={
   fields:readonly FieldSpec[];
   /** Section headings. A label inherits the nearest heading above it. */
   sections?:readonly string[];
+  /** Reads wording outside the alias lists. Returns a field name, or null to abstain. */
+  labelField?:(label:string)=>string|null;
 };
 export type Association={
   page:number;
@@ -113,19 +116,46 @@ function segments(lines:Line[]):Seg[]{
   return out;
 }
 type LabelHit={seg:Seg;spec:FieldSpec;labelWords:W[];rest:W[];labelText:string};
-function matchLabel(seg:Seg,specs:readonly FieldSpec[]):LabelHit|null{
-  let best:LabelHit|null=null,bestLen=0;
+const wording=(ws:W[])=>ws.map(w=>w.text).join(' ');
+/** The field named by exactly these words: an alias first, then the grammar. */
+function labelSpec(labelWords:W[],config:AssociationConfig):FieldSpec|undefined{
+  const labelText=wording(labelWords),text=norm(labelText);
+  const alias=config.fields.find(spec=>spec.labels.some(a=>norm(a)===text));
+  // A colon closes a label, so grammar wording never reaches past one.
+  if(alias||labelWords.slice(0,-1).some(w=>w.text.endsWith(':')))return alias;
+  const field=config.labelField?.(labelText);
+  return field?config.fields.find(f=>f.field===field):undefined;
+}
+function matchLabel(seg:Seg,config:AssociationConfig):LabelHit|null{
   for(let n=seg.words.length;n>=1;n--){
-    const text=norm(seg.words.slice(0,n).map(w=>w.text).join(' '));
-    for(const spec of specs)for(const alias of spec.labels){
-      if(norm(alias)===text&&n>bestLen){
-        best={seg,spec,labelWords:seg.words.slice(0,n),rest:seg.words.slice(n),
-          labelText:seg.words.slice(0,n).map(w=>w.text).join(' ')};
-        bestLen=n;
-      }
-    }
+    const labelWords=seg.words.slice(0,n),rest=seg.words.slice(n),spec=labelSpec(labelWords,config);
+    // Inside running text, grammar wording is a label only when a value follows it.
+    if(spec&&(!rest.length||spec.labels.some(a=>norm(a)===norm(wording(labelWords)))||
+      /^[$0-9]/.test(rest[0].text)||spec.valuePattern.test(wording(rest))))
+      return {seg,spec,labelWords,rest,labelText:wording(labelWords)};
   }
-  return best??matchMisreadLabel(seg,specs);
+  return matchMisreadLabel(seg,config.fields);
+}
+/** Adjacent column headers can touch. Returns the labels that make up the whole run,
+ *  or null when it is one label, does not parse, or parses in more than one way. */
+function splitHeaderRun(words:W[],config:AssociationConfig):W[][]|null{
+  const known=(ws:W[])=>!!labelSpec(ws,config)||
+    matchMisreadLabel({words:ws} as Seg,config.fields)?.rest.length===0;
+  const memo=new Map<number,W[][][]>();
+  const parses=(from:number):W[][][]=>{
+    if(from===words.length)return [[]];
+    let out=memo.get(from);
+    if(out)return out;
+    memo.set(from,out=[]);
+    if(known(words.slice(from))){out.push([words.slice(from)]);return out;}
+    for(let to=words.length-1;to>from&&out.length<2;to--){
+      const head=words.slice(from,to);
+      if(known(head))for(const tail of parses(to))out.push([head,...tail]);
+    }
+    return out;
+  };
+  const all=parses(0);
+  return all.length===1&&all[0].length>1?all[0]:null;
 }
 const oneLetterOff=(a:string,b:string)=>{
   if(a.length!==b.length)return false;
@@ -205,18 +235,11 @@ export function associateLabelValues(args:{
     return {words:ws,line,x0:b.x0,x1:b.x1,y0:b.y0,y1:b.y1,text:ws.map(w=>w.text).join(' ')};};
   const expanded:Seg[]=[];
   for(const s of segs){
-    // Adjacent column headers can touch ("Commencement Date  Monthly Amount").
-    // If the whole segment parses as a run of known labels, split it into them.
-    const parts:Seg[]=[];let rest=s.words,ok=true;
-    while(rest.length){
-      const h=matchLabel(subseg(rest,s.line),config.fields);
-      if(!h){ok=false;break;}
-      parts.push(subseg(h.labelWords,s.line));rest=h.rest;
-    }
-    if(ok&&parts.length>1)expanded.push(...parts);else expanded.push(s);
+    const parts=splitHeaderRun(s.words,config);
+    if(parts)expanded.push(...parts.map(ws=>subseg(ws,s.line)));else expanded.push(s);
   }
   segs.length=0;segs.push(...expanded);
-  for(const s of segs){const h=matchLabel(s,config.fields);if(h){hits.push(h);labelSegs.add(s);}}
+  for(const s of segs){const h=matchLabel(s,config);if(h){hits.push(h);labelSegs.add(s);}}
   const sectionHeads=(config.sections??[]).flatMap(name=>
     segs.filter(s=>norm(s.text).replace(/ /g,'')===norm(name).replace(/ /g,'')).map(s=>({name,seg:s})));
   const sectionOf=(box:{x0:number;x1:number;y0:number}):string|null=>{
@@ -363,6 +386,7 @@ const ACCRUAL=['Credited','Benefit','Pensionable'];
 /** Default pension field dictionary. Patterns check syntax only. */
 export const PENSION_FIELDS:AssociationConfig={
   sections:['Single Life Annuity','Joint and Survivor Annuity','Accrued Benefit','Lump Sum Option','Projection'],
+  labelField:pensionLabelField,
   fields:[
     {field:'participant_id',labels:phrases(['Participant','Member','Employee'],['ID','No.','Number']),valuePattern:/^PN\d{6}$/,critical:true},
     {field:'date_of_birth',labels:phrases(PERSON,BIRTH),valuePattern:/^\d{2}\/\d{2}\/\d{4}$/,critical:true},

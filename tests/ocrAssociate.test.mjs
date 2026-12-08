@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {associateLabelValues,PENSION_FIELDS} from '../src/ocrAssociate.ts';
+import {pensionLabelField} from '../src/ocrLabels.ts';
 
 const word=(text,x,y,{w=text.length*10,h=20,c=95}={})=>({text,confidence:c,bbox:{x0:x,y0:y,x1:x+w,y1:y+h}});
 const run=words=>associateLabelValues({page:1,imageWidth:1200,imageHeight:800,words,config:PENSION_FIELDS})
@@ -62,4 +63,37 @@ test('an unknown table header keeps its cells out of the neighbouring column',()
   word('Retirement',540,100),word('Date',650,100),
   word('PN123456',60,160),word('03/04/1960',280,160),word('01/02/2030',540,160)]);
  assert.deepEqual(got,[['participant_id','PN123456',true],['retirement_date','01/02/2030',true]]);
+});
+test('concept grammar reads word order and abbreviations',()=>{
+ for(const [label,field] of [['Date Member Was Born',null],['Dt. of Birth','date_of_birth'],["Participant's Birth Date",'date_of_birth'],
+  ['EE No.','participant_id'],['Emp.ID','participant_id'],['Member Identification #','participant_id'],
+  ['Date Benefits Commence','retirement_date'],['Effective Date of Retirement','retirement_date'],['First Payment Date','retirement_date'],
+  ['Original Date of Employment','hire_date'],['Employment Start Date','hire_date'],['DOH','hire_date'],
+  ['Mo. Pension Amt.','monthly_benefit'],['Benefit Payable Per Month','monthly_benefit'],['Monthly Retirement Income','monthly_benefit'],
+  ['Credited Svc. (Yrs)','service_years'],['Total Years of Service','service_years'],
+  ['Age at Normal Retirement','normal_retirement_age'],['Status of Participant','status']])
+  assert.equal(pensionLabelField(label),field,label);
+});
+test('ambiguous, qualified, heading and prose wording is not a label',()=>{
+ for(const label of ['Date','Amount','Number','Service','Years','Monthly','Start Date','Effective Date','Payment Date',
+  'Benefit Date','Plan Number','Pension ID','Hire/Retirement Date','Normal Retirement Date','Earliest Commencement Date',
+  'Re-Hire Date','Termination Date','Employment End Date','Service Date','Vesting Service','Service Retirement','Service Pension',
+  'Spouse Monthly Benefit','Ben. DOB','Annual Pension Amount','Monthly Contribution','Monthly Income','Marital Status',
+  'Retirement Status','Social Security Number','Employer ID','Retirement Plan Effective Date','Retirement Benefit Statement',
+  'Pension Benefits','Age at Retirement','Early Retirement Age','The monthly benefit is not guaranteed'])
+  assert.equal(pensionLabelField(label),null,label);
+});
+test('grammar wording inside a sentence yields nothing; with a value it is read',()=>{
+ assert.deepEqual(run([word('Mo.',100,100),word('Pension',140,100),word('may',220,100),word('change',260,100)]),[]);
+ assert.deepEqual(run([word('Mo.',100,100),word('Pension:',140,100),word('$900.00',230,100)]),[['monthly_benefit','$900.00',true]]);
+});
+test('touching grammar headers split into their columns',()=>{
+ const got=run([word('EE',100,100),word('No.',125,100),word('Dt.',170,100,{w:30}),word('of',205,100),word('Birth',230,100),
+  word('PN123456',100,160,{w:60}),word('01/02/1960',180,160,{w:100})]);
+ assert.deepEqual(got,[['participant_id','PN123456',true],['date_of_birth','01/02/1960',true]]);
+});
+test('a touching header is split by its only full parse',()=>{
+ const got=run([word('Commencement',100,100),word('Date',230,100),word('Benefit',280,100),word('Amount',360,100),
+  word('01/02/2030',100,160),word('$900.00',280,160)]);
+ assert.deepEqual(got,[['retirement_date','01/02/2030',true],['monthly_benefit','$900.00',true]]);
 });
