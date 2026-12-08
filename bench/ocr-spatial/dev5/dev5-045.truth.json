@@ -1,0 +1,1151 @@
+{
+ "document": "dev5-045",
+ "family": "dense-actuarial",
+ "degradation": "rot90",
+ "rotation": 90,
+ "seed": 16045,
+ "width": 778,
+ "height": 1100,
+ "associations": [
+  {
+   "field": "age",
+   "section": null,
+   "ordinal": 0,
+   "value": "49",
+   "valueRect": [
+    579,
+    60,
+    593,
+    86
+   ],
+   "labelRect": [
+    623,
+    60,
+    643,
+    102
+   ],
+   "critical": false
+  },
+  {
+   "field": "qx",
+   "section": null,
+   "ordinal": 0,
+   "value": "0.00882",
+   "valueRect": [
+    579,
+    220,
+    593,
+    312
+   ],
+   "labelRect": [
+    623,
+    220,
+    640,
+    246
+   ],
+   "critical": false
+  },
+  {
+   "field": "lx",
+   "section": null,
+   "ordinal": 0,
+   "value": "100,000",
+   "valueRect": [
+    575,
+    420,
+    593,
+    512
+   ],
+   "labelRect": [
+    628,
+    420,
+    644,
+    439
+   ],
+   "critical": false
+  },
+  {
+   "field": "dx",
+   "section": null,
+   "ordinal": 0,
+   "value": "882",
+   "valueRect": [
+    579,
+    640,
+    593,
+    680
+   ],
+   "labelRect": [
+    628,
+    640,
+    644,
+    666
+   ],
+   "critical": false
+  },
+  {
+   "field": "ex",
+   "section": null,
+   "ordinal": 0,
+   "value": "40.00",
+   "valueRect": [
+    579,
+    840,
+    593,
+    906
+   ],
+   "labelRect": [
+    628,
+    840,
+    640,
+    865
+   ],
+   "critical": false
+  },
+  {
+   "field": "age",
+   "section": null,
+   "ordinal": 1,
+   "value": "50",
+   "valueRect": [
+    535,
+    60,
+    549,
+    86
+   ],
+   "labelRect": [
+    623,
+    60,
+    643,
+    102
+   ],
+   "critical": false
+  },
+  {
+   "field": "qx",
+   "section": null,
+   "ordinal": 1,
+   "value": "0.00936",
+   "valueRect": [
+    535,
+    220,
+    549,
+    312
+   ],
+   "labelRect": [
+    623,
+    220,
+    640,
+    246
+   ],
+   "critical": false
+  },
+  {
+   "field": "lx",
+   "section": null,
+   "ordinal": 1,
+   "value": "99,118",
+   "valueRect": [
+    531,
+    420,
+    549,
+    499
+   ],
+   "labelRect": [
+    628,
+    420,
+    644,
+    439
+   ],
+   "critical": false
+  },
+  {
+   "field": "dx",
+   "section": null,
+   "ordinal": 1,
+   "value": "928",
+   "valueRect": [
+    535,
+    640,
+    549,
+    680
+   ],
+   "labelRect": [
+    628,
+    640,
+    644,
+    666
+   ],
+   "critical": false
+  },
+  {
+   "field": "ex",
+   "section": null,
+   "ordinal": 1,
+   "value": "39.40",
+   "valueRect": [
+    535,
+    840,
+    549,
+    906
+   ],
+   "labelRect": [
+    628,
+    840,
+    640,
+    865
+   ],
+   "critical": false
+  },
+  {
+   "field": "age",
+   "section": null,
+   "ordinal": 2,
+   "value": "51",
+   "valueRect": [
+    491,
+    60,
+    505,
+    86
+   ],
+   "labelRect": [
+    623,
+    60,
+    643,
+    102
+   ],
+   "critical": false
+  },
+  {
+   "field": "qx",
+   "section": null,
+   "ordinal": 2,
+   "value": "0.01116",
+   "valueRect": [
+    491,
+    220,
+    505,
+    312
+   ],
+   "labelRect": [
+    623,
+    220,
+    640,
+    246
+   ],
+   "critical": false
+  },
+  {
+   "field": "lx",
+   "section": null,
+   "ordinal": 2,
+   "value": "98,190",
+   "valueRect": [
+    487,
+    420,
+    505,
+    499
+   ],
+   "labelRect": [
+    628,
+    420,
+    644,
+    439
+   ],
+   "critical": false
+  },
+  {
+   "field": "dx",
+   "section": null,
+   "ordinal": 2,
+   "value": "1,095",
+   "valueRect": [
+    487,
+    640,
+    505,
+    706
+   ],
+   "labelRect": [
+    628,
+    640,
+    644,
+    666
+   ],
+   "critical": false
+  },
+  {
+   "field": "ex",
+   "section": null,
+   "ordinal": 2,
+   "value": "38.80",
+   "valueRect": [
+    491,
+    840,
+    505,
+    906
+   ],
+   "labelRect": [
+    628,
+    840,
+    640,
+    865
+   ],
+   "critical": false
+  },
+  {
+   "field": "age",
+   "section": null,
+   "ordinal": 3,
+   "value": "52",
+   "valueRect": [
+    447,
+    60,
+    461,
+    86
+   ],
+   "labelRect": [
+    623,
+    60,
+    643,
+    102
+   ],
+   "critical": false
+  },
+  {
+   "field": "qx",
+   "section": null,
+   "ordinal": 3,
+   "value": "0.01077",
+   "valueRect": [
+    447,
+    220,
+    461,
+    312
+   ],
+   "labelRect": [
+    623,
+    220,
+    640,
+    246
+   ],
+   "critical": false
+  },
+  {
+   "field": "lx",
+   "section": null,
+   "ordinal": 3,
+   "value": "97,094",
+   "valueRect": [
+    443,
+    420,
+    461,
+    499
+   ],
+   "labelRect": [
+    628,
+    420,
+    644,
+    439
+   ],
+   "critical": false
+  },
+  {
+   "field": "dx",
+   "section": null,
+   "ordinal": 3,
+   "value": "1,045",
+   "valueRect": [
+    443,
+    640,
+    461,
+    706
+   ],
+   "labelRect": [
+    628,
+    640,
+    644,
+    666
+   ],
+   "critical": false
+  },
+  {
+   "field": "ex",
+   "section": null,
+   "ordinal": 3,
+   "value": "38.20",
+   "valueRect": [
+    447,
+    840,
+    461,
+    906
+   ],
+   "labelRect": [
+    628,
+    840,
+    640,
+    865
+   ],
+   "critical": false
+  },
+  {
+   "field": "age",
+   "section": null,
+   "ordinal": 4,
+   "value": "53",
+   "valueRect": [
+    403,
+    60,
+    417,
+    86
+   ],
+   "labelRect": [
+    623,
+    60,
+    643,
+    102
+   ],
+   "critical": false
+  },
+  {
+   "field": "qx",
+   "section": null,
+   "ordinal": 4,
+   "value": "0.01340",
+   "valueRect": [
+    403,
+    220,
+    417,
+    312
+   ],
+   "labelRect": [
+    623,
+    220,
+    640,
+    246
+   ],
+   "critical": false
+  },
+  {
+   "field": "lx",
+   "section": null,
+   "ordinal": 4,
+   "value": "96,049",
+   "valueRect": [
+    399,
+    420,
+    417,
+    499
+   ],
+   "labelRect": [
+    628,
+    420,
+    644,
+    439
+   ],
+   "critical": false
+  },
+  {
+   "field": "dx",
+   "section": null,
+   "ordinal": 4,
+   "value": "1,287",
+   "valueRect": [
+    399,
+    640,
+    417,
+    706
+   ],
+   "labelRect": [
+    628,
+    640,
+    644,
+    666
+   ],
+   "critical": false
+  },
+  {
+   "field": "ex",
+   "section": null,
+   "ordinal": 4,
+   "value": "37.60",
+   "valueRect": [
+    403,
+    840,
+    417,
+    906
+   ],
+   "labelRect": [
+    628,
+    840,
+    640,
+    865
+   ],
+   "critical": false
+  },
+  {
+   "field": "age",
+   "section": null,
+   "ordinal": 5,
+   "value": "54",
+   "valueRect": [
+    359,
+    60,
+    373,
+    86
+   ],
+   "labelRect": [
+    623,
+    60,
+    643,
+    102
+   ],
+   "critical": false
+  },
+  {
+   "field": "qx",
+   "section": null,
+   "ordinal": 5,
+   "value": "0.01274",
+   "valueRect": [
+    359,
+    220,
+    373,
+    312
+   ],
+   "labelRect": [
+    623,
+    220,
+    640,
+    246
+   ],
+   "critical": false
+  },
+  {
+   "field": "lx",
+   "section": null,
+   "ordinal": 5,
+   "value": "94,762",
+   "valueRect": [
+    355,
+    420,
+    373,
+    499
+   ],
+   "labelRect": [
+    628,
+    420,
+    644,
+    439
+   ],
+   "critical": false
+  },
+  {
+   "field": "dx",
+   "section": null,
+   "ordinal": 5,
+   "value": "1,207",
+   "valueRect": [
+    355,
+    640,
+    373,
+    706
+   ],
+   "labelRect": [
+    628,
+    640,
+    644,
+    666
+   ],
+   "critical": false
+  },
+  {
+   "field": "ex",
+   "section": null,
+   "ordinal": 5,
+   "value": "37.00",
+   "valueRect": [
+    359,
+    840,
+    373,
+    906
+   ],
+   "labelRect": [
+    628,
+    840,
+    640,
+    865
+   ],
+   "critical": false
+  },
+  {
+   "field": "age",
+   "section": null,
+   "ordinal": 6,
+   "value": "55",
+   "valueRect": [
+    315,
+    60,
+    329,
+    86
+   ],
+   "labelRect": [
+    623,
+    60,
+    643,
+    102
+   ],
+   "critical": false
+  },
+  {
+   "field": "qx",
+   "section": null,
+   "ordinal": 6,
+   "value": "0.01404",
+   "valueRect": [
+    315,
+    220,
+    329,
+    312
+   ],
+   "labelRect": [
+    623,
+    220,
+    640,
+    246
+   ],
+   "critical": false
+  },
+  {
+   "field": "lx",
+   "section": null,
+   "ordinal": 6,
+   "value": "93,555",
+   "valueRect": [
+    311,
+    420,
+    329,
+    499
+   ],
+   "labelRect": [
+    628,
+    420,
+    644,
+    439
+   ],
+   "critical": false
+  },
+  {
+   "field": "dx",
+   "section": null,
+   "ordinal": 6,
+   "value": "1,313",
+   "valueRect": [
+    311,
+    640,
+    329,
+    706
+   ],
+   "labelRect": [
+    628,
+    640,
+    644,
+    666
+   ],
+   "critical": false
+  },
+  {
+   "field": "ex",
+   "section": null,
+   "ordinal": 6,
+   "value": "36.40",
+   "valueRect": [
+    315,
+    840,
+    329,
+    906
+   ],
+   "labelRect": [
+    628,
+    840,
+    640,
+    865
+   ],
+   "critical": false
+  },
+  {
+   "field": "age",
+   "section": null,
+   "ordinal": 7,
+   "value": "56",
+   "valueRect": [
+    271,
+    60,
+    285,
+    86
+   ],
+   "labelRect": [
+    623,
+    60,
+    643,
+    102
+   ],
+   "critical": false
+  },
+  {
+   "field": "qx",
+   "section": null,
+   "ordinal": 7,
+   "value": "0.01401",
+   "valueRect": [
+    271,
+    220,
+    285,
+    312
+   ],
+   "labelRect": [
+    623,
+    220,
+    640,
+    246
+   ],
+   "critical": false
+  },
+  {
+   "field": "lx",
+   "section": null,
+   "ordinal": 7,
+   "value": "92,242",
+   "valueRect": [
+    267,
+    420,
+    285,
+    499
+   ],
+   "labelRect": [
+    628,
+    420,
+    644,
+    439
+   ],
+   "critical": false
+  },
+  {
+   "field": "dx",
+   "section": null,
+   "ordinal": 7,
+   "value": "1,292",
+   "valueRect": [
+    267,
+    640,
+    285,
+    706
+   ],
+   "labelRect": [
+    628,
+    640,
+    644,
+    666
+   ],
+   "critical": false
+  },
+  {
+   "field": "ex",
+   "section": null,
+   "ordinal": 7,
+   "value": "35.80",
+   "valueRect": [
+    271,
+    840,
+    285,
+    906
+   ],
+   "labelRect": [
+    628,
+    840,
+    640,
+    865
+   ],
+   "critical": false
+  },
+  {
+   "field": "age",
+   "section": null,
+   "ordinal": 8,
+   "value": "57",
+   "valueRect": [
+    227,
+    60,
+    241,
+    86
+   ],
+   "labelRect": [
+    623,
+    60,
+    643,
+    102
+   ],
+   "critical": false
+  },
+  {
+   "field": "qx",
+   "section": null,
+   "ordinal": 8,
+   "value": "0.01529",
+   "valueRect": [
+    227,
+    220,
+    241,
+    312
+   ],
+   "labelRect": [
+    623,
+    220,
+    640,
+    246
+   ],
+   "critical": false
+  },
+  {
+   "field": "lx",
+   "section": null,
+   "ordinal": 8,
+   "value": "90,949",
+   "valueRect": [
+    223,
+    420,
+    241,
+    499
+   ],
+   "labelRect": [
+    628,
+    420,
+    644,
+    439
+   ],
+   "critical": false
+  },
+  {
+   "field": "dx",
+   "section": null,
+   "ordinal": 8,
+   "value": "1,390",
+   "valueRect": [
+    223,
+    640,
+    241,
+    706
+   ],
+   "labelRect": [
+    628,
+    640,
+    644,
+    666
+   ],
+   "critical": false
+  },
+  {
+   "field": "ex",
+   "section": null,
+   "ordinal": 8,
+   "value": "35.20",
+   "valueRect": [
+    227,
+    840,
+    241,
+    906
+   ],
+   "labelRect": [
+    628,
+    840,
+    640,
+    865
+   ],
+   "critical": false
+  },
+  {
+   "field": "age",
+   "section": null,
+   "ordinal": 9,
+   "value": "58",
+   "valueRect": [
+    183,
+    60,
+    197,
+    86
+   ],
+   "labelRect": [
+    623,
+    60,
+    643,
+    102
+   ],
+   "critical": false
+  },
+  {
+   "field": "qx",
+   "section": null,
+   "ordinal": 9,
+   "value": "0.01706",
+   "valueRect": [
+    183,
+    220,
+    197,
+    312
+   ],
+   "labelRect": [
+    623,
+    220,
+    640,
+    246
+   ],
+   "critical": false
+  },
+  {
+   "field": "lx",
+   "section": null,
+   "ordinal": 9,
+   "value": "89,559",
+   "valueRect": [
+    179,
+    420,
+    197,
+    499
+   ],
+   "labelRect": [
+    628,
+    420,
+    644,
+    439
+   ],
+   "critical": false
+  },
+  {
+   "field": "dx",
+   "section": null,
+   "ordinal": 9,
+   "value": "1,528",
+   "valueRect": [
+    179,
+    640,
+    197,
+    706
+   ],
+   "labelRect": [
+    628,
+    640,
+    644,
+    666
+   ],
+   "critical": false
+  },
+  {
+   "field": "ex",
+   "section": null,
+   "ordinal": 9,
+   "value": "34.60",
+   "valueRect": [
+    183,
+    840,
+    197,
+    906
+   ],
+   "labelRect": [
+    628,
+    840,
+    640,
+    865
+   ],
+   "critical": false
+  },
+  {
+   "field": "age",
+   "section": null,
+   "ordinal": 10,
+   "value": "59",
+   "valueRect": [
+    139,
+    60,
+    153,
+    86
+   ],
+   "labelRect": [
+    623,
+    60,
+    643,
+    102
+   ],
+   "critical": false
+  },
+  {
+   "field": "qx",
+   "section": null,
+   "ordinal": 10,
+   "value": "0.01858",
+   "valueRect": [
+    139,
+    220,
+    153,
+    312
+   ],
+   "labelRect": [
+    623,
+    220,
+    640,
+    246
+   ],
+   "critical": false
+  },
+  {
+   "field": "lx",
+   "section": null,
+   "ordinal": 10,
+   "value": "88,031",
+   "valueRect": [
+    135,
+    420,
+    153,
+    499
+   ],
+   "labelRect": [
+    628,
+    420,
+    644,
+    439
+   ],
+   "critical": false
+  },
+  {
+   "field": "dx",
+   "section": null,
+   "ordinal": 10,
+   "value": "1,636",
+   "valueRect": [
+    135,
+    640,
+    153,
+    706
+   ],
+   "labelRect": [
+    628,
+    640,
+    644,
+    666
+   ],
+   "critical": false
+  },
+  {
+   "field": "ex",
+   "section": null,
+   "ordinal": 10,
+   "value": "34.00",
+   "valueRect": [
+    139,
+    840,
+    153,
+    906
+   ],
+   "labelRect": [
+    628,
+    840,
+    640,
+    865
+   ],
+   "critical": false
+  },
+  {
+   "field": "age",
+   "section": null,
+   "ordinal": 11,
+   "value": "60",
+   "valueRect": [
+    95,
+    60,
+    109,
+    86
+   ],
+   "labelRect": [
+    623,
+    60,
+    643,
+    102
+   ],
+   "critical": false
+  },
+  {
+   "field": "qx",
+   "section": null,
+   "ordinal": 11,
+   "value": "0.01789",
+   "valueRect": [
+    95,
+    220,
+    109,
+    312
+   ],
+   "labelRect": [
+    623,
+    220,
+    640,
+    246
+   ],
+   "critical": false
+  },
+  {
+   "field": "lx",
+   "section": null,
+   "ordinal": 11,
+   "value": "86,396",
+   "valueRect": [
+    91,
+    420,
+    109,
+    499
+   ],
+   "labelRect": [
+    628,
+    420,
+    644,
+    439
+   ],
+   "critical": false
+  },
+  {
+   "field": "dx",
+   "section": null,
+   "ordinal": 11,
+   "value": "1,545",
+   "valueRect": [
+    91,
+    640,
+    109,
+    706
+   ],
+   "labelRect": [
+    628,
+    640,
+    644,
+    666
+   ],
+   "critical": false
+  },
+  {
+   "field": "ex",
+   "section": null,
+   "ordinal": 11,
+   "value": "33.40",
+   "valueRect": [
+    95,
+    840,
+    109,
+    906
+   ],
+   "labelRect": [
+    628,
+    840,
+    640,
+    865
+   ],
+   "critical": false
+  }
+ ]
+}

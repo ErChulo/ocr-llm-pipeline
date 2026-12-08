@@ -1,0 +1,106 @@
+{
+ "document": "dev4-054",
+ "family": "repeated-labels",
+ "degradation": "skew-",
+ "rotation": 0,
+ "seed": 15054,
+ "width": 1100,
+ "height": 720,
+ "associations": [
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN192318",
+   "valueRect": [
+    425.5,
+    132.7,
+    543.9,
+    152.8
+   ],
+   "labelRect": [
+    65.6,
+    122.3,
+    217.0,
+    144.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Lump Sum Option",
+   "ordinal": 0,
+   "value": "$7,355.82",
+   "valueRect": [
+    421.8,
+    266.6,
+    533.4,
+    291.5
+   ],
+   "labelRect": [
+    82.0,
+    258.7,
+    302.4,
+    282.5
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Lump Sum Option",
+   "ordinal": 0,
+   "value": "11/27/2023",
+   "valueRect": [
+    420.4,
+    323.6,
+    543.9,
+    344.8
+   ],
+   "labelRect": [
+    80.4,
+    314.7,
+    352.9,
+    344.8
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Joint and Survivor Annuity",
+   "ordinal": 0,
+   "value": "$7,939.50",
+   "valueRect": [
+    416.4,
+    474.6,
+    527.9,
+    499.5
+   ],
+   "labelRect": [
+    76.6,
+    466.7,
+    210.0,
+    488.1
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Joint and Survivor Annuity",
+   "ordinal": 0,
+   "value": "12/01/2030",
+   "valueRect": [
+    415.0,
+    531.5,
+    540.4,
+    552.8
+   ],
+   "labelRect": [
+    75.1,
+    522.6,
+    208.5,
+    544.1
+   ],
+   "critical": true
+  }
+ ]
+}

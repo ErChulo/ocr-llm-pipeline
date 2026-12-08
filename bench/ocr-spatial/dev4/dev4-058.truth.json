@@ -1,0 +1,106 @@
+{
+ "document": "dev4-058",
+ "family": "repeated-labels",
+ "degradation": "photocopy",
+ "rotation": 0,
+ "seed": 15058,
+ "width": 1100,
+ "height": 720,
+ "associations": [
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN582969",
+   "valueRect": [
+    417.3,
+    136.2,
+    535.5,
+    154.6
+   ],
+   "labelRect": [
+    57.3,
+    140.9,
+    149.5,
+    159.0
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Single Life Annuity",
+   "ordinal": 0,
+   "value": "$3,550.93",
+   "valueRect": [
+    418.9,
+    270.2,
+    530.2,
+    293.6
+   ],
+   "labelRect": [
+    78.9,
+    274.1,
+    299.2,
+    294.7
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Single Life Annuity",
+   "ordinal": 0,
+   "value": "06/07/2030",
+   "valueRect": [
+    419.6,
+    327.1,
+    544.8,
+    346.6
+   ],
+   "labelRect": [
+    79.6,
+    329.4,
+    351.9,
+    355.7
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Lump Sum Option",
+   "ordinal": 0,
+   "value": "$5,856.27",
+   "valueRect": [
+    421.5,
+    478.2,
+    532.7,
+    501.6
+   ],
+   "labelRect": [
+    81.5,
+    481.3,
+    358.7,
+    507.7
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Lump Sum Option",
+   "ordinal": 0,
+   "value": "12/17/2040",
+   "valueRect": [
+    422.1,
+    535.0,
+    547.4,
+    554.6
+   ],
+   "labelRect": [
+    82.2,
+    539.1,
+    215.4,
+    558.7
+   ],
+   "critical": true
+  }
+ ]
+}

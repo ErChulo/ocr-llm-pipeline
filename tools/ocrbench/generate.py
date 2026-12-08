@@ -5,7 +5,7 @@ Ground truth is written by the DRAWING code from authored layout positions.
 It never calls, imports or reads any extraction code (src/*). Output is
 committed; CI and the acceptance runner need no Python.
 
-Usage: generate.py OUT_DIR --split dev|dev2|acceptance|dev3|acceptance-v3
+Usage: generate.py OUT_DIR --split dev|dev2|acceptance|dev3|acceptance-v3|dev4|dev5
 """
 import argparse, hashlib, json, math, os, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -38,19 +38,31 @@ VARIANT_LABELS = {
     'normal_retirement_age': ['Normal Ret. Age', 'Normal Pension Age', 'NR Age'],
     'status': ['Member Status', 'Plan Status', 'Employment Status'],
 }
-VARIANT_SPLITS = {'dev3', 'acceptance-v3'}
+VARIANT_SPLITS = {'dev3'}
+# Held-out splits draw wordings ONLY from heldout/<split>.json (pools are disjoint).
+HELDOUT_SPLITS = {'dev4', 'dev5', 'acceptance-v3'}
+HELDOUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'heldout')
+
+def label_pool(split):
+    """Wordings for a split (None: LABELS only) and the held-out file hash."""
+    if split in HELDOUT_SPLITS:
+        data = open(os.path.join(HELDOUT_DIR, split + '.json'), 'rb').read()
+        return json.loads(data), hashlib.sha256(data).hexdigest()
+    if split in VARIANT_SPLITS:
+        return {k: LABELS[k] + VARIANT_LABELS[k] for k in LABELS}, None
+    return None, None
 
 def font(kind, size):
     return ImageFont.truetype(FONT_DIR + FONTS[kind], size)
 
 class Rng:
-    def __init__(self, seed, variants=False): self.r = random.Random(seed); self.variants = variants
+    def __init__(self, seed, pool=None): self.r = random.Random(seed); self.pool = pool; self.variants = pool is not None
     def label(self, field, page, fnt, room, fixed=None, suffix=''):
         # Earlier splits: same wording and same random-stream use as before.
         if not self.variants:
             return (self.r.choice(LABELS[field]) if fixed is None else LABELS[field][fixed]) + suffix
-        # Variant splits: any wording that fits the layout slot without overlap.
-        pool = [s + suffix for s in LABELS[field] + VARIANT_LABELS[field]]
+        # Variant and held-out splits: any wording that fits the layout slot without overlap.
+        pool = [s + suffix for s in self.pool[field]]
         return self.r.choice([s for s in pool if page.d.textlength(s, font=fnt) <= room])
     def pid(self): return 'PN' + ''.join(self.r.choice('0123456789') for _ in range(6))
     def date(self, lo, hi):
@@ -309,15 +321,18 @@ def plan_acceptance():
         for j, lvl in enumerate(levels): plan.append((fam, lvl))
     return plan
 
-SEED_BASE = {'dev': 1000, 'dev2': 5000, 'acceptance': 9000, 'dev3': 12000, 'acceptance-v3': 13000}
+SEED_BASE = {'dev': 1000, 'dev2': 5000, 'acceptance': 9000, 'dev3': 12000, 'acceptance-v3': 13000,
+             'dev4': 15000, 'dev5': 16000}
 
 def build(out, split):
     plan = PLAN_DEV if split == 'dev' else plan_acceptance()
     base = SEED_BASE[split]
     os.makedirs(out, exist_ok=True)
     manifest = {'split': split, 'generator': 'tools/ocrbench/generate.py', 'documents': [], 'associations': 0}
+    pool, pool_sha = label_pool(split)
+    if pool_sha: manifest['labelPoolSha256'] = pool_sha
     for i, (fam, lvl) in enumerate(plan):
-        seed = base + i; rng = Rng(seed, split in VARIANT_SPLITS)
+        seed = base + i; rng = Rng(seed, pool)
         page = FAMILIES[fam](rng, seed)
         img, quality, rot = degrade(page, lvl, rng)
         name = f'{split}-{i:03d}'

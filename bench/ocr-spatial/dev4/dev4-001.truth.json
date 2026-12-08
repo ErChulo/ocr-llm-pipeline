@@ -1,0 +1,144 @@
+{
+ "document": "dev4-001",
+ "family": "kv-inline",
+ "degradation": "scan",
+ "rotation": 0,
+ "seed": 15001,
+ "width": 1100,
+ "height": 620,
+ "associations": [
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 0,
+   "value": "$8,361.00",
+   "valueRect": [
+    480,
+    155,
+    588,
+    179
+   ],
+   "labelRect": [
+    60,
+    156,
+    274,
+    175
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "10/12/1941",
+   "valueRect": [
+    480,
+    215,
+    603,
+    233
+   ],
+   "labelRect": [
+    60,
+    214,
+    274,
+    233
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 0,
+   "value": "24.5",
+   "valueRect": [
+    480,
+    273,
+    527,
+    291
+   ],
+   "labelRect": [
+    60,
+    273,
+    181,
+    291
+   ],
+   "critical": false
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "01/21/1981",
+   "valueRect": [
+    480,
+    331,
+    603,
+    349
+   ],
+   "labelRect": [
+    60,
+    330,
+    294,
+    355
+   ],
+   "critical": false
+  },
+  {
+   "field": "status",
+   "section": null,
+   "ordinal": 0,
+   "value": "Retired",
+   "valueRect": [
+    480,
+    388,
+    560,
+    407
+   ],
+   "labelRect": [
+    60,
+    389,
+    223,
+    407
+   ],
+   "critical": false
+  },
+  {
+   "field": "normal_retirement_age",
+   "section": null,
+   "ordinal": 0,
+   "value": "60",
+   "valueRect": [
+    480,
+    447,
+    507,
+    465
+   ],
+   "labelRect": [
+    60,
+    446,
+    273,
+    471
+   ],
+   "critical": false
+  },
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN035145",
+   "valueRect": [
+    480,
+    505,
+    596,
+    523
+   ],
+   "labelRect": [
+    60,
+    504,
+    266,
+    523
+   ],
+   "critical": true
+  }
+ ]
+}

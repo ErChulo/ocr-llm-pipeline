@@ -1,0 +1,50 @@
+{
+ "participant_id": [
+  "Part. ID",
+  "Pensioner ID",
+  "Participant Ref. No.",
+  "Member Identifier"
+ ],
+ "date_of_birth": [
+  "Born On",
+  "Member Birth Date",
+  "Date of Birth/DOB",
+  "Birthday"
+ ],
+ "retirement_date": [
+  "Retire Date",
+  "Retirement Eff. Date",
+  "Pension Begin Date",
+  "Date Retirement Begins"
+ ],
+ "monthly_benefit": [
+  "Mo. Benefit",
+  "Monthly Pension Benefit",
+  "Benefit Per Month",
+  "Pension Per Month"
+ ],
+ "hire_date": [
+  "Hired On",
+  "Date of Employment",
+  "Employee Hire Date",
+  "Date First Hired"
+ ],
+ "service_years": [
+  "Svc. Years",
+  "Years Credited",
+  "Credited Svc. Years",
+  "Service in Years"
+ ],
+ "normal_retirement_age": [
+  "Plan NRA",
+  "Normal Retire Age",
+  "Plan Normal Ret. Age",
+  "Age at Normal Ret."
+ ],
+ "status": [
+  "Mbr Status",
+  "Pension Status",
+  "Status of Member",
+  "Current Status"
+ ]
+}

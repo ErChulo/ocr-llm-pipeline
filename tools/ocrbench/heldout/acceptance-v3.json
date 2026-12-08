@@ -1,0 +1,50 @@
+{
+ "participant_id": [
+  "Ptcpt. ID",
+  "Pension Member ID",
+  "Plan Participant No.",
+  "Participant Reference"
+ ],
+ "date_of_birth": [
+  "Born",
+  "Employee Birth Date",
+  "Date of Member Birth",
+  "Member Date of Birth"
+ ],
+ "retirement_date": [
+  "Retires On",
+  "Pension Effective Date",
+  "Benefit Commencement Date",
+  "Date Pension Starts"
+ ],
+ "monthly_benefit": [
+  "Benefit/Mo.",
+  "Monthly Retirement Benefit",
+  "Monthly Pension Amount",
+  "Pension Paid Monthly"
+ ],
+ "hire_date": [
+  "Hired",
+  "Employment Start Date",
+  "Date Joined Employer",
+  "Company Hire Date"
+ ],
+ "service_years": [
+  "Svc Credit",
+  "Credited Service Years",
+  "Years of Benefit Service",
+  "Accrued Service Years"
+ ],
+ "normal_retirement_age": [
+  "NRA in Yrs",
+  "Normal Retirement Age Yrs",
+  "Normal Age of Retirement",
+  "Plan Normal Pension Age"
+ ],
+ "status": [
+  "Emp. Status",
+  "Participation Status",
+  "Membership Status",
+  "Participant Standing"
+ ]
+}

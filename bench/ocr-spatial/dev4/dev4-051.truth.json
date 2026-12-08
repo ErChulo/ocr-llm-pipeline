@@ -1,0 +1,106 @@
+{
+ "document": "dev4-051",
+ "family": "repeated-labels",
+ "degradation": "scan",
+ "rotation": 0,
+ "seed": 15051,
+ "width": 1100,
+ "height": 720,
+ "associations": [
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN456465",
+   "valueRect": [
+    420,
+    136,
+    538,
+    153
+   ],
+   "labelRect": [
+    60,
+    135,
+    284,
+    158
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Single Life Annuity",
+   "ordinal": 0,
+   "value": "$1,689.88",
+   "valueRect": [
+    420,
+    270,
+    531,
+    292
+   ],
+   "labelRect": [
+    80,
+    271,
+    300,
+    289
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Single Life Annuity",
+   "ordinal": 0,
+   "value": "06/22/2031",
+   "valueRect": [
+    420,
+    327,
+    545,
+    345
+   ],
+   "labelRect": [
+    80,
+    327,
+    313,
+    345
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Accrued Benefit",
+   "ordinal": 0,
+   "value": "$1,917.89",
+   "valueRect": [
+    420,
+    478,
+    531,
+    500
+   ],
+   "labelRect": [
+    80,
+    479,
+    287,
+    497
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Accrued Benefit",
+   "ordinal": 0,
+   "value": "09/28/2031",
+   "valueRect": [
+    420,
+    535,
+    545,
+    553
+   ],
+   "labelRect": [
+    80,
+    535,
+    352,
+    558
+   ],
+   "critical": true
+  }
+ ]
+}

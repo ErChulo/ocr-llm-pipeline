@@ -1,0 +1,220 @@
+{
+ "document": "dev4-061",
+ "family": "pension-statement",
+ "degradation": "scan",
+ "rotation": 0,
+ "seed": 15061,
+ "width": 1100,
+ "height": 900,
+ "associations": [
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN736911",
+   "valueRect": [
+    420,
+    125,
+    532,
+    142
+   ],
+   "labelRect": [
+    60,
+    125,
+    253,
+    142
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "10/15/1971",
+   "valueRect": [
+    420,
+    179,
+    540,
+    196
+   ],
+   "labelRect": [
+    60,
+    179,
+    155,
+    201
+   ],
+   "critical": true
+  },
+  {
+   "field": "normal_retirement_age",
+   "section": null,
+   "ordinal": 0,
+   "value": "66",
+   "valueRect": [
+    420,
+    233,
+    447,
+    250
+   ],
+   "labelRect": [
+    60,
+    233,
+    297,
+    255
+   ],
+   "critical": false
+  },
+  {
+   "field": "retirement_date",
+   "section": "Accrued Benefit",
+   "ordinal": 0,
+   "value": "05/07/2028",
+   "valueRect": [
+    420,
+    373,
+    540,
+    390
+   ],
+   "labelRect": [
+    80,
+    373,
+    208,
+    390
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Accrued Benefit",
+   "ordinal": 0,
+   "value": "$5,763.89",
+   "valueRect": [
+    420,
+    426,
+    527,
+    447
+   ],
+   "labelRect": [
+    80,
+    427,
+    208,
+    444
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Projection",
+   "ordinal": 0,
+   "value": "11/15/2030",
+   "valueRect": [
+    80,
+    623,
+    198,
+    640
+   ],
+   "labelRect": [
+    80,
+    567,
+    309,
+    584
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Projection",
+   "ordinal": 0,
+   "value": "$5,129.46",
+   "valueRect": [
+    420,
+    622,
+    527,
+    643
+   ],
+   "labelRect": [
+    420,
+    567,
+    625,
+    584
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Projection",
+   "ordinal": 1,
+   "value": "11/19/2037",
+   "valueRect": [
+    80,
+    673,
+    198,
+    690
+   ],
+   "labelRect": [
+    80,
+    567,
+    309,
+    584
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Projection",
+   "ordinal": 1,
+   "value": "$3,912.29",
+   "valueRect": [
+    420,
+    672,
+    527,
+    693
+   ],
+   "labelRect": [
+    420,
+    567,
+    625,
+    584
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": "Projection",
+   "ordinal": 2,
+   "value": "07/07/2023",
+   "valueRect": [
+    80,
+    723,
+    200,
+    740
+   ],
+   "labelRect": [
+    80,
+    567,
+    309,
+    584
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": "Projection",
+   "ordinal": 2,
+   "value": "$1,196.28",
+   "valueRect": [
+    420,
+    722,
+    527,
+    743
+   ],
+   "labelRect": [
+    420,
+    567,
+    625,
+    584
+   ],
+   "critical": true
+  }
+ ]
+}

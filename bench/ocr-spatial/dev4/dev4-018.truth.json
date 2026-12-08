@@ -1,0 +1,144 @@
+{
+ "document": "dev4-018",
+ "family": "kv-stacked",
+ "degradation": "photocopy",
+ "rotation": 0,
+ "seed": 15018,
+ "width": 1100,
+ "height": 520,
+ "associations": [
+  {
+   "field": "participant_id",
+   "section": null,
+   "ordinal": 0,
+   "value": "PN075488",
+   "valueRect": [
+    59.7,
+    240.5,
+    177.9,
+    259.0
+   ],
+   "labelRect": [
+    59.0,
+    179.1,
+    212.2,
+    199.0
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "06/11/1957",
+   "valueRect": [
+    299.7,
+    236.6,
+    422.9,
+    256.1
+   ],
+   "labelRect": [
+    299.0,
+    177.8,
+    399.2,
+    196.1
+   ],
+   "critical": true
+  },
+  {
+   "field": "retirement_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "07/22/2028",
+   "valueRect": [
+    559.7,
+    233.4,
+    684.9,
+    252.9
+   ],
+   "labelRect": [
+    559.0,
+    173.3,
+    691.2,
+    192.9
+   ],
+   "critical": true
+  },
+  {
+   "field": "monthly_benefit",
+   "section": null,
+   "ordinal": 0,
+   "value": "$7,101.09",
+   "valueRect": [
+    829.7,
+    229.2,
+    940.9,
+    252.6
+   ],
+   "labelRect": [
+    828.9,
+    168.8,
+    1055.1,
+    189.6
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "12/06/2014",
+   "valueRect": [
+    61.8,
+    409.4,
+    187.0,
+    429.0
+   ],
+   "labelRect": [
+    61.1,
+    348.7,
+    247.3,
+    369.0
+   ],
+   "critical": false
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 0,
+   "value": "20.0",
+   "valueRect": [
+    301.8,
+    408.4,
+    351.0,
+    426.0
+   ],
+   "labelRect": [
+    301.1,
+    347.5,
+    426.3,
+    366.0
+   ],
+   "critical": false
+  },
+  {
+   "field": "status",
+   "section": null,
+   "ordinal": 0,
+   "value": "Vested",
+   "valueRect": [
+    561.8,
+    403.9,
+    638.0,
+    422.9
+   ],
+   "labelRect": [
+    561.0,
+    342.3,
+    771.2,
+    362.9
+   ],
+   "critical": false
+  }
+ ]
+}
