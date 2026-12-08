@@ -97,3 +97,37 @@ test('a touching header is split by its only full parse',()=>{
   word('01/02/2030',100,160),word('$900.00',280,160)]);
  assert.deepEqual(got,[['retirement_date','01/02/2030',true],['monthly_benefit','$900.00',true]]);
 });
+
+const ask=(words,requestedLabels)=>associateLabelValues({page:1,imageWidth:1200,imageHeight:800,words,
+ config:PENSION_FIELDS,requestedLabels});
+const line=(text,y,value='01/02/1960')=>[...text.split(' ').map((t,i)=>word(t,100+i*100,y,{w:90})),word(value,900,y)];
+const got=(words,labels)=>ask(words,labels).associations.map(a=>[a.labelText,a.valueText,a.ordinal]);
+
+test('requested labels: only the requested wording returns, with no synonym expansion',()=>{
+ const words=[...line('DOB:',100),...line('Date of Birth:',200,'03/04/1970')];
+ assert.deepEqual(got(words,['Date of Birth']),[['Date of Birth:','03/04/1970',0]]);
+ assert.deepEqual(got(words,['Birth Date']),[]);
+ assert.equal(ask(words,['Birth Date']).status,'abstain');
+ assert.deepEqual(ask(words,[]),ask(words));
+});
+test('requested labels: confusable wordings never map to a requested one',()=>{
+ for(const [seen,asked] of [['Date of Death','Date of Birth'],['Date of Birth','Date of Death'],
+  ['Date of Hire','Date of Hira'],['Date of Hira','Date of Hire'],['Date Hired','Date of Hire'],
+  ['Date of Rehire','Date of Hire'],['Credited Services','Credited Service'],['Benefit Service','Credited Service'],
+  ['Monthly Pension','Monthly Benefit'],['Menthly Benefit','Monthly Benefit'],['Spouse DOB','DOB']])
+  assert.deepEqual(ask(line(seen+':',100),[asked]),{status:'abstain',reason:'no-requested-label-value',
+   associations:[],unresolved:[]},seen+' / '+asked);
+});
+test('requested labels: text running on after a requested wording is not that label',()=>{
+ const words=[word('DOB',100,100),word('Verification',140,100),word('01/02/1960',265,100)];
+ assert.deepEqual(got(words,['DOB']),[]);
+});
+test('requested labels: unrequested columns keep their cells and do not shift ordinals',()=>{
+ const words=[word('Date',100,100),word('of',150,100),word('Hire',180,100),word('Hire',600,100),word('Date',650,100),
+  word('01/02/2000',100,160),word('05/06/2001',600,160),word('07/08/2002',100,220),word('09/10/2003',600,220)];
+ assert.deepEqual(got(words,['Hire Date']),[['Hire Date','05/06/2001',0],['Hire Date','09/10/2003',1]]);
+});
+test('requested labels: a requested label with an empty value is unresolved, others are silent',()=>{
+ const r=ask([word('DOB:',100,100),word('Status:',100,400)],['DOB']);
+ assert.deepEqual(r.unresolved.map(u=>u.field),['date_of_birth']);
+});

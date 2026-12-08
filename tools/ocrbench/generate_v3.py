@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generator of the frozen v3-final label-value association set (authoring only).
+"""Generator of the v3-final label-value association set (authoring only; now development data).
 
 Ground truth comes from the drawing code. This file never calls or reads any
 extraction code. Truth/manifest schema and degradations come from generate.py.

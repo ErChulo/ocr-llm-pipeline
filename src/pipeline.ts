@@ -148,7 +148,7 @@ export async function importFile(file: File, control: OcrControl = {}): Promise<
   if (ext === 'pdf') {
     let current=0;
     const stage=(text:string)=>control.onStage?.(current?'page '+current+', '+text:text);
-    const pageControl={signal:control.signal,onStage:stage};
+    const pageControl={signal:control.signal,onStage:stage,requestedLabels:control.requestedLabels};
     const parsed=await parsePdf(file.name,bytes,
       async canvas => (await import('./ocr.ts')).recognizeCanvas(canvas,pageControl),
       {signal:control.signal,onPage:(n,total)=>{current=n;control.onStage?.('page '+n+' of '+total);},

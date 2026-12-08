@@ -153,11 +153,12 @@ export async function associateCanvas(canvas:HTMLCanvasElement,page:number,
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
     if(!ctx)throw new Error('Canvas rendering is unavailable.');
     const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-    return await associateRaster(controlledWorker(await getWorker(),control,'label-value read'),grayFromRgba(pixels,canvas.width,canvas.height),page);
+    return await associateRaster(controlledWorker(await getWorker(),control,'label-value read'),grayFromRgba(pixels,canvas.width,canvas.height),page,
+      control.requestedLabels);
   }catch(error){
     throwIfCancelled(control.signal);
     console.error('Offline OCR association:',error);
-    return failedAssociations(page,canvas.width,canvas.height);
+    return failedAssociations(page,canvas.width,canvas.height,control.requestedLabels);
   }
 }
 export async function recognizeImage(file:File,control:OcrControl={}):Promise<OcrResult>{

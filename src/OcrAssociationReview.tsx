@@ -1,4 +1,5 @@
 import type { SourceRecord } from './pipeline';
+import { notFoundLabels } from './ocrAssociationRun';
 
 const box=(b:{x0:number;y0:number;x1:number;y1:number})=>
   [b.x0,b.y0,b.x1,b.y1].map(v=>Math.round(v)).join(', ');
@@ -7,7 +8,12 @@ const box=(b:{x0:number;y0:number;x1:number;y1:number})=>
 export default function OcrAssociationReview({records}:{records?:SourceRecord[]}){
   const pages=(records??[]).flatMap(record=>record.ocrAssociations?[record.ocrAssociations]:[]);
   if(!pages.length)return null;
-  return <details className="ocr-spatial-diagnostics">
+  const missing=pages.flatMap(result=>notFoundLabels(result).map(label=>({page:result.page,label})));
+  return <>
+  {missing.length>0 && <ul role="status" aria-label="Requested fields not found">
+    {missing.map(m=><li key={m.page+' '+m.label}><strong>Field not found:</strong> {m.label} (page {m.page}). Check the original.</li>)}
+  </ul>}
+  <details className="ocr-spatial-diagnostics">
     <summary>OCR label-value associations — not verified</summary>
     <p className="help">Candidates from measured word positions. They are not source citations or approved facts. Compare each value with the original. Boxes are x0, y0, x1, y1 in original image or rendered-page pixels.</p>
     {pages.map(result=><section key={result.page}>
@@ -28,5 +34,6 @@ export default function OcrAssociationReview({records}:{records?:SourceRecord[]}
         </table>
       </div>}
     </section>)}
-  </details>;
+  </details>
+  </>;
 }

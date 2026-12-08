@@ -27,6 +27,7 @@ for(const e of entries){
  const start=performance.now();
  let rows=[],text='',failed=null;
  try{
+  if(process.env.REQUESTED_LABELS)await page.getByLabel('Requested labels').fill(process.env.REQUESTED_LABELS);
   await input.setInputFiles({name:e.image,mimeType:'image/jpeg',buffer:bytes});
   await page.getByText('1 document(s) in this session').waitFor({timeout:600000});
   text=(await page.locator('pre.preview').allTextContents()).join('\n');

@@ -5,7 +5,7 @@
  * Results are an unverified intermediate. They never edit OCR text or evidence.
  */
 import {zlibSync} from 'fflate';
-import {PENSION_FIELDS} from './ocrAssociate.ts';
+import {PENSION_FIELDS,labelKey} from './ocrAssociate.ts';
 import {recognizeAssociations,type GrayRaster,type ImageOps,type RecognizeResult} from './ocrRecognize.ts';
 import {rotateQuarter,scaleBilinear,enhance} from './ocrPreprocess.ts';
 import {measuredTesseractWords} from './ocrWords.ts';
@@ -14,7 +14,23 @@ export type SpatialAssociations=RecognizeResult&{
   page:number;
   /** Pixel frame of every box: the ORIGINAL decoded image or rendered PDF page. */
   imageWidth:number;imageHeight:number;
+  /** Labels the user asked for. Absent means every known label. */
+  requestedLabels?:string[];
 };
+/** One label per line or comma. Blank input means no restriction. */
+export function parseRequestedLabels(input:string):string[]{
+  const seen=new Set<string>();
+  return input.split(/[\n,;]+/).map(s=>s.trim()).filter(s=>{
+    const key=labelKey(s);
+    if(!key||seen.has(key))return false;
+    seen.add(key);return true;
+  });
+}
+/** Requested labels with no value on this page, including abstained and failed pages. */
+export function notFoundLabels(result:SpatialAssociations):string[]{
+  const found=new Set(result.associations.map(a=>labelKey(a.labelText)));
+  return (result.requestedLabels??[]).filter(label=>!found.has(labelKey(label)));
+}
 export function grayFromRgba(rgba:Uint8ClampedArray,width:number,height:number):GrayRaster{
   if(rgba.length!==width*height*4)throw new Error('RGBA length does not match the image size.');
   const gray=new Uint8ClampedArray(width*height);
@@ -48,7 +64,9 @@ export function encodeGrayPng({width,height,gray}:GrayRaster):Uint8Array{
 }
 type Worker=Parameters<typeof recognizeAssociations>[0]['worker'];
 /** Cancellation and progress for an import. A running OCR read is never interrupted. */
-export type OcrControl={signal?:AbortSignal;onStage?:(stage:string)=>void};
+export type OcrControl={signal?:AbortSignal;onStage?:(stage:string)=>void;
+  /** Passed to the association layer. Empty or absent means every known label. */
+  requestedLabels?:readonly string[]};
 export function throwIfCancelled(signal?:AbortSignal):void{
   if(signal?.aborted)throw new Error('Document import cancelled. No files were imported.');
 }
@@ -63,18 +81,21 @@ export function controlledWorker(worker:Worker,control:OcrControl,stage:string):
     return result;
   }};
 }
-export async function associateRaster(worker:Worker,raster:GrayRaster,page:number):Promise<SpatialAssociations>{
+export async function associateRaster(worker:Worker,raster:GrayRaster,page:number,
+  requestedLabels?:readonly string[]):Promise<SpatialAssociations>{
+  const requested=requestedLabels?.length?[...requestedLabels]:undefined;
   const source=encodeGrayPng(raster);
   const imageOps:ImageOps={
     // recognizeAssociations decodes only the source image, which is already decoded.
     decode:()=>raster,encode:encodeGrayPng,rotate:rotateQuarter,scale:scaleBilinear,enhance
   };
   const result=await recognizeAssociations({worker,jpeg:source,page,config:PENSION_FIELDS,
-    orient:true,imageOps,measuredTesseractWords});
-  return {...result,page,imageWidth:raster.width,imageHeight:raster.height};
+    orient:true,imageOps,measuredTesseractWords,requestedLabels:requested});
+  return {...result,page,imageWidth:raster.width,imageHeight:raster.height,requestedLabels:requested};
 }
 /** A failed spatial pass is an explicit abstention. It never blocks the OCR import. */
-export function failedAssociations(page:number,imageWidth:number,imageHeight:number):SpatialAssociations{
+export function failedAssociations(page:number,imageWidth:number,imageHeight:number,
+  requestedLabels?:readonly string[]):SpatialAssociations{
   return {status:'abstain',reason:'association-failed',turn:null,scale:null,associations:[],passes:[],
-    page,imageWidth,imageHeight};
+    page,imageWidth,imageHeight,requestedLabels:requestedLabels?.length?[...requestedLabels]:undefined};
 }

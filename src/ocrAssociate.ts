@@ -57,6 +57,8 @@ const MIN_FUZZY_LABEL=12;
 /** Fold OCR-confusable glyphs (I, 1, | read for l) so a label survives one such error. */
 const fold=(s:string)=>s.replace(/[i1|]/g,'l').replace(/0/g,'o');
 const norm=(s:string)=>fold(s.toLowerCase()).replace(/[:;,]+$/,'').replace(/[^a-z0-9\s/]/g,'').replace(/\s+/g,' ').trim();
+/** The wording key used for aliases and for requested labels. */
+export const labelKey=norm;
 const union=(ws:W[]):MeasuredRasterBox=>({
   x0:Math.min(...ws.map(w=>w.bbox.x0)),y0:Math.min(...ws.map(w=>w.bbox.y0)),
   x1:Math.max(...ws.map(w=>w.bbox.x1)),y1:Math.max(...ws.map(w=>w.bbox.y1))
@@ -215,8 +217,16 @@ type SW=W&{o:W};
 export function associateLabelValues(args:{
   page:number;imageWidth:number;imageHeight:number;
   words:readonly MeasuredOcrWord[];config:AssociationConfig;
+  /** When non-empty, only labels worded as one of these strings return anything. No
+   *  synonym, grammar or misread tolerance applies. Geometry still uses the full config,
+   *  so other labels keep owning their cells. */
+  requestedLabels?:readonly string[];
 }):AssociationResult{
   const {page,imageWidth:iw,imageHeight:ih,words,config}=args;
+  const requested=args.requestedLabels?.length?new Set(args.requestedLabels.map(norm).filter(Boolean)):null;
+  const wanted=(h:LabelHit)=>!requested||requested.has(norm(h.labelText));
+  // Unrequested columns count their rows apart, so they never shift a requested ordinal.
+  const ordinalName=(h:LabelHit)=>wanted(h)?h.spec.field:h.spec.field+'|unrequested';
   const none=(reason:string):AssociationResult=>({status:'abstain',reason,associations:[],unresolved:[]});
   if(!Number.isSafeInteger(page)||page<1||!Number.isSafeInteger(iw)||!Number.isSafeInteger(ih)||
      iw<1||ih<1||iw>8000||ih>8000||!Array.isArray(words)||words.length>MAX_WORDS)
@@ -324,7 +334,7 @@ export function associateLabelValues(args:{
           w.confidence>=ANCHOR_CONFIDENCE&&config.fields.some(f=>f.valuePattern.test(w.text))));
         if(filled){
           lastY=line.yc;
-          for(const h of known)ordinalByField.set(h.spec.field,(ordinalByField.get(h.spec.field)??0)+1);
+          for(const h of known)ordinalByField.set(ordinalName(h),(ordinalByField.get(ordinalName(h))??0)+1);
         }
         continue;
       }
@@ -333,11 +343,13 @@ export function associateLabelValues(args:{
         if(!h.spec)return;
         const spec=h.spec;
         const ws=(cells.get(i)??[]).sort((a,b)=>a.bbox.x0-b.bbox.x0);
-        const ordinal=ordinalByField.get(spec.field)??0;
-        ordinalByField.set(spec.field,ordinal+1);
+        const hit=h as LabelHit,name=ordinalName(hit);
+        const ordinal=ordinalByField.get(name)??0;
+        ordinalByField.set(name,ordinal+1);
         const v=valueFrom(ws,spec);
         if(!v)return;
         ws.forEach(w=>consumed.add(w));
+        if(!wanted(hit))return;
         associations.push({page,field:spec.field,section:sectionOf(h.seg),ordinal,
           valueText:v.text,valueBox:v.box,confidence:v.conf,labelText:h.labelText,
           labelBox:outBox(h.labelWords),relation:'table-cell',syntaxValid:v.valid});
@@ -351,7 +363,7 @@ export function associateLabelValues(args:{
     a.seg.line-b.seg.line||a.seg.x0-b.seg.x0);
   for(const h of kvHits){
     const spec=h.spec,labelBox=outBox(h.labelWords);
-    const key=spec.field+'|'+(sectionOf(h.seg)??'');
+    const key=ordinalName(h)+'|'+(sectionOf(h.seg)??'');
     const ordinal=ordinalKV.get(key)??0;ordinalKV.set(key,ordinal+1);
     let relation:Association['relation']|null=null,cand:W[]=[];
     if(h.rest.length){relation='inline';cand=h.rest;}
@@ -377,6 +389,10 @@ export function associateLabelValues(args:{
       if(below&&!blocker){relation='below';cand=below.words;}
     }
     const v=relation?valueFrom(cand,spec):null;
+    // Text that runs on after the words of a requested label belongs to a longer,
+    // unrequested wording ("... Verification 01/02/2000"), unless it is the value itself.
+    if(requested&&(!wanted(h)||(h.rest.length&&!/^[$0-9]/.test(h.rest[0].text)&&
+      !spec.valuePattern.test(wording(h.rest)))))continue;
     if(!v||!relation){
       unresolved.push({field:spec.field,reason:'no-value-found',labelBox});
       continue;
@@ -386,7 +402,8 @@ export function associateLabelValues(args:{
       valueText:v.text,valueBox:v.box,confidence:v.conf,labelText:h.labelText,labelBox,relation,syntaxValid:v.valid});
   }
   return {status:associations.length?'associations':'abstain',
-    reason:associations.length?'observed-ocr-word-geometry-not-verified':'no-valid-label-value-pairs',
+    reason:associations.length?'observed-ocr-word-geometry-not-verified':
+      requested?'no-requested-label-value':'no-valid-label-value-pairs',
     associations,unresolved};
 }
 

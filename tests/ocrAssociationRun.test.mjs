@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createWorker,OEM} from 'tesseract.js';
-import {associateRaster,encodeGrayPng,grayFromRgba} from '../src/ocrAssociationRun.ts';
+import {associateRaster,encodeGrayPng,grayFromRgba,failedAssociations,notFoundLabels,parseRequestedLabels} from '../src/ocrAssociationRun.ts';
 import {recognizeAssociations} from '../src/ocrRecognize.ts';
 import {PENSION_FIELDS} from '../src/ocrAssociate.ts';
 import {rotateQuarter,scaleBilinear,enhance} from '../src/ocrPreprocess.ts';
@@ -66,4 +66,54 @@ test('image and scanned-PDF imports, supplement re-parse and review view are wir
   assert.match(read('../src/pdfText.ts'),/ocrSpatial:spatial,ocrAssociations:associations/);
   assert.match(read('../src/App.tsx'),/ocrMixedPages:true,associate:associateCanvas/);
   assert.match(read('../src/App.tsx'),/<OcrAssociationReview records=\{active\.records\}\/>/);
+});
+
+test('requested labels are parsed, and every one without a value is reported, also on a failed page',()=>{
+  assert.deepEqual(parseRequestedLabels(' DOB, Date of Hire\nDOB:;\n\n'),['DOB','Date of Hire']);
+  assert.deepEqual(parseRequestedLabels('  '),[]);
+  const failed=failedAssociations(1,10,10,['DOB','Date of Hire']);
+  assert.deepEqual(notFoundLabels(failed),['DOB','Date of Hire']);
+  assert.deepEqual(notFoundLabels({...failed,associations:[{labelText:'DOB:'}]}),['Date of Hire']);
+  assert.deepEqual(notFoundLabels(failedAssociations(1,10,10)),[]);
+});
+test('pass selection ignores the requested labels',async()=>{
+  const make=(text,x,y)=>({text,confidence:95,bbox:{x0:x,y0:y,x1:x+text.length*10,y1:y+20}});
+  const words=[make('DOB:',100,100),make('01/02/1960',400,100),make('Status:',100,300),make('Active',400,300),
+    make('Age:',100,500),make('61',400,500)];
+  const blank={width:1200,height:1200,gray:new Uint8ClampedArray(1200*1200).fill(255)};
+  let reads=0;
+  const worker={recognize:async()=>{reads++;return {data:{confidence:95,blocks:[]}};}};
+  const result=await recognizeAssociations({worker,jpeg:encodeGrayPng(blank),page:1,config:PENSION_FIELDS,orient:true,
+    imageOps:{decode:()=>blank,encode:encodeGrayPng,rotate:rotateQuarter,scale:scaleBilinear,enhance},
+    measuredTesseractWords:()=>words,requestedLabels:['Hire Date']});
+  assert.equal(reads,1);
+  assert.equal(result.passes[0].count,3);
+  assert.deepEqual([result.status,result.reason,result.turn,result.associations.length],['abstain','no-requested-label-value',0,0]);
+});
+test('a ruled page where every orientation fails is read again without rules, in original coordinates',async()=>{
+  const make=(text,x,y)=>({text,confidence:95,bbox:{x0:x,y0:y,x1:x+text.length*10,y1:y+20}});
+  const words=[make('DOB:',100,100),make('01/02/1960',400,100),make('Status:',100,300),make('Active',400,300),
+    make('Age:',100,500),make('61',400,500)];
+  const page=ruled=>{const gray=new Uint8ClampedArray(1200*1100).fill(255);
+    if(ruled)gray.fill(0,1200*200,1200*201);return {width:1200,height:1100,gray};};
+  const go=async(source,requestedLabels=['DOB'])=>{
+    let image=source;
+    const worker={recognize:async()=>({data:{confidence:95,
+      blocks:!image.turn&&image.gray.every(v=>v===255)?words:[]}})};
+    return recognizeAssociations({worker,jpeg:encodeGrayPng(source),page:1,config:PENSION_FIELDS,orient:true,
+      imageOps:{decode:()=>source,encode:r=>{image=r;return new Uint8Array(1);},
+        rotate:(r,turn)=>({...rotateQuarter(r,turn),turn}),scale:scaleBilinear,enhance},
+      measuredTesseractWords:b=>b,requestedLabels});
+  };
+  const result=await go(page(true));
+  assert.deepEqual([result.status,result.reason,result.turn],['associations','unique-measured-orientation-without-rules',0]);
+  assert.deepEqual(result.associations[0].valueBox,{x0:400,y0:100,x1:500,y1:120});
+  assert.equal(result.passes.filter(p=>p.unruled).length,4);
+  const unfiltered=await go(page(true),[]);
+  assert.equal(unfiltered.reason,'no-orientation-reached-minimum-associations');
+  assert.equal(unfiltered.passes.filter(p=>p.unruled).length,0);
+  const plain=page(false);plain.gray[0]=0;
+  const none=await go(plain);
+  assert.equal(none.reason,'no-orientation-reached-minimum-associations');
+  assert.equal(none.passes.filter(p=>p.unruled).length,0);
 });

@@ -27,6 +27,7 @@ import PdfPageViewer from './PdfPageViewer';
 import {sha256Bytes} from './fingerprint';
 import ThemeIcon from './ThemeIcon';
 import OcrAssociationReview from './OcrAssociationReview';
+import { parseRequestedLabels } from './ocrAssociationRun';
 import { downloadJsonFile } from './download';
 import { buildExportBundle } from './exportBundle';
 import './pdfViewer.css';
@@ -53,6 +54,7 @@ export default function App() {
   const [modelProfile, setModelProfile] = useState<GgufProfile|null>(null);
   const [busy, setBusy] = useState(false);
   const [importing,setImporting]=useState(false);
+  const [requestedLabelText,setRequestedLabelText]=useState('');
   const importAbort=useRef<AbortController|null>(null);
   const [testingModel, setTestingModel] = useState(false);
   const [benchmarkStatus, setBenchmarkStatus] = useState('');
@@ -240,7 +242,8 @@ export default function App() {
     setImporting(true);
     setError(''); setBusy(true); setStatus('Reading local documents. OCR may take additional time...');
     try {
-      const batch = await importDocumentBatch(files,docs,importFile,(done,total)=>{
+      const batch = await importDocumentBatch(files,docs,(file,control)=>importFile(file,{...control,
+        requestedLabels:parseRequestedLabels(requestedLabelText)}),(done,total)=>{
         setStatus('Reading local files '+done+' of '+total+'. No documents are committed until all succeed.');
       },controller.signal,stage=>setStatus(stage+'. No documents are committed until all succeed.'));
       const added = batch.documents;
@@ -481,6 +484,11 @@ export default function App() {
         </div>}
       </section>
       <section><h2>02 — Local documents</h2>
+        <label>Requested labels for OCR images and scans (optional)
+          <input type="text" aria-label="Requested labels" value={requestedLabelText} disabled={busy}
+            placeholder="Date of Birth, Date of Hire" onChange={e => setRequestedLabelText(e.target.value)}/>
+        </label>
+        <p className="help">Set before you attach. Separate labels with commas. Only these exact wordings return OCR label-value candidates. Blank returns every known label. Text layers are not filtered.</p>
         <label className="picker">Attach OCR export / text
           <input type="file" multiple accept=".jsonc,.json,.txt,.md,.csv,.docx,.xlsx,.pdf,.png,.jpg,.jpeg,.webp" disabled={busy} onChange={e => void onAttach(e)}/>
         </label>

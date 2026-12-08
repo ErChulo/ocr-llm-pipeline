@@ -8,6 +8,7 @@
 import {associateLabelValues,aliasField,type Association,type AssociationConfig} from './ocrAssociate.ts';
 import {reorientedBoxToOriginalPixels,type RasterQuarterTurn} from './ocrGeometryRotation.ts';
 import type {MeasuredOcrWord,MeasuredRasterBox} from './ocrSpatial.ts';
+import {removeRules} from './ocrPreprocess.ts';
 
 export type GrayRaster={width:number;height:number;gray:Uint8ClampedArray};
 export type ImageOps={
@@ -18,7 +19,9 @@ export type ImageOps={
   enhance(r:GrayRaster):GrayRaster;
 };
 type OcrWorker={recognize(image:any,opts:any,out:any):Promise<{data:any}>};
-export type PassSummary={turn:RasterQuarterTurn;scale:number;enhanced:boolean;count:number;confidence:number;medianWordHeight:number};
+export type PassSummary={turn:RasterQuarterTurn;scale:number;enhanced:boolean;count:number;confidence:number;medianWordHeight:number;
+  /** Set on a read made after table rules were painted out. */
+  unruled?:boolean};
 export type RecognizeResult={
   status:'associations'|'abstain';
   reason:string;
@@ -114,6 +117,8 @@ function backToOriginal(box:MeasuredRasterBox,scale:number,ow:number,oh:number,t
 export async function recognizeAssociations(args:{
   worker:OcrWorker;jpeg:Uint8Array;page:number;config:AssociationConfig;
   orient:boolean;imageOps?:ImageOps;
+  /** Filters the returned associations only. Pass and orientation selection ignore it. */
+  requestedLabels?:readonly string[];
   measuredTesseractWords:(blocks:any,w:number,h:number)=>MeasuredOcrWord[];
 }):Promise<RecognizeResult>{
   const {worker,jpeg,page,config,measuredTesseractWords,imageOps}=args;
@@ -123,11 +128,11 @@ export async function recognizeAssociations(args:{
   const abstain=(reason:string,passes:PassSummary[]=[]):RecognizeResult=>
     ({status:'abstain',reason,turn:null,scale:null,associations:[],passes});
   if(!Number.isSafeInteger(ow)||!Number.isSafeInteger(oh))return abstain('unknown-source-geometry');
-  const run=async(turn:RasterQuarterTurn,scale:number,enh=false):Promise<Pass>=>{
-    let bytes=jpeg,w=ow,h=oh,plain=raster;
-    if(turn!==0||scale!==1||enh){
-      if(!imageOps||!raster)throw new Error('imageOps required');
-      let r=turn===0?raster:imageOps.rotate(raster,turn);
+  const run=async(turn:RasterQuarterTurn,scale:number,enh=false,source=raster):Promise<Pass>=>{
+    let bytes=jpeg,w=ow,h=oh,plain=source;
+    if(turn!==0||scale!==1||enh||source!==raster){
+      if(!imageOps||!source)throw new Error('imageOps required');
+      let r=turn===0?source:imageOps.rotate(source,turn);
       if(scale!==1)r=imageOps.scale(r,scale);
       plain=r;
       if(enh)r=imageOps.enhance(r);
@@ -137,11 +142,14 @@ export async function recognizeAssociations(args:{
     let words=measuredTesseractWords(data.blocks,w,h);
     // The close-up reads use the un-enhanced pixels of this pass; boxes stay in its frame.
     if(imageOps&&plain)words=await rereadLabels(words,plain,imageOps,worker,config,measuredTesseractWords);
-    const res=associateLabelValues({page,imageWidth:w,imageHeight:h,words,config});
-    const associations=res.associations.map(a=>({...a,
+    const input={page,imageWidth:w,imageHeight:h,words,config};
+    const res=associateLabelValues(input);
+    const shown=args.requestedLabels?.length?
+      associateLabelValues({...input,requestedLabels:args.requestedLabels}):res;
+    const associations=shown.associations.map(a=>({...a,
       valueBox:backToOriginal(a.valueBox,scale,ow,oh,turn),
       labelBox:backToOriginal(a.labelBox,scale,ow,oh,turn)}));
-    return {turn,scale,enhanced:enh,count:associations.length,confidence:data.confidence??0,
+    return {turn,scale,enhanced:enh,count:res.associations.length,confidence:data.confidence??0,
       medianWordHeight:median(words.map(x=>x.bbox.y1-x.bbox.y0)),associations};
   };
   const better=(a:Pass,b:Pass)=>a.count!==b.count?a.count>b.count:a.confidence>b.confidence;
@@ -157,9 +165,11 @@ export async function recognizeAssociations(args:{
     passes.push(await run(0,(smallPage||smallText(upright))?2:1,true));
   }
   let best=passes.reduce((a,b)=>better(b,a)?b:a);
-  if(best.count>=MIN_ASSOCIATIONS)
-    return {status:'associations',reason:'upright-measured',turn:best.turn,scale:best.scale,enhanced:best.enhanced,
-      associations:best.associations,passes:summary()};
+  const accept=(p:Pass,reason:string):RecognizeResult=>({
+    status:p.associations.length?'associations':'abstain',
+    reason:p.associations.length?reason:'no-requested-label-value',
+    turn:p.turn,scale:p.scale,enhanced:p.enhanced,associations:p.associations,passes:summary()});
+  if(best.count>=MIN_ASSOCIATIONS)return accept(best,'upright-measured');
   if(!args.orient||!imageOps)return abstain('weak-without-orientation-pass',summary());
   for(const turn of [90,180,270] as RasterQuarterTurn[]){
     const p=await run(turn,1);passes.push(p);
@@ -167,11 +177,25 @@ export async function recognizeAssociations(args:{
   }
   const perTurn=([0,90,180,270] as RasterQuarterTurn[]).map(t=>
     passes.filter(p=>p.turn===t).reduce((a,b)=>better(b,a)?b:a)).sort((a,b)=>b.count-a.count);
-  best=perTurn[0];
-  const second=perTurn[1];
-  if(best.count<MIN_ASSOCIATIONS)return abstain('no-orientation-reached-minimum-associations',summary());
-  if(second&&second.count>0&&best.count<second.count*1.5)
-    return abstain('competing-orientation-candidates',summary());
-  return {status:'associations',reason:'unique-measured-orientation',turn:best.turn,scale:best.scale,
-    associations:best.associations,passes:summary()};
+  const unique=(ranked:Pass[],reason:string):RecognizeResult=>{
+    const [first,second]=ranked;
+    if(first.count<MIN_ASSOCIATIONS)return abstain('no-orientation-reached-minimum-associations',summary());
+    if(second&&second.count>0&&first.count<second.count*1.5)
+      return abstain('competing-orientation-candidates',summary());
+    return accept(first,reason);
+  };
+  const result=unique(perTurn,'unique-measured-orientation');
+  // Requested-label imports only: without a restriction, a recovered page also adds
+  // values for wording the user may not want (measured on development data).
+  if(result.reason!=='no-orientation-reached-minimum-associations'||!args.requestedLabels?.length)return result;
+  // Page layout analysis can drop the whole content of a ruled table. Only when every
+  // orientation failed, read again with the rules painted out. Pixel geometry is unchanged.
+  const unruled=removeRules(raster!);
+  if(unruled.gray.every((v,i)=>v===raster!.gray[i]))return abstain(result.reason,summary());
+  const retry:Pass[]=[];
+  for(const turn of [0,90,180,270] as RasterQuarterTurn[]){
+    const p={...await run(turn,1,false,unruled),unruled:true};
+    passes.push(p);retry.push(p);
+  }
+  return unique(retry.sort((a,b)=>b.count-a.count),'unique-measured-orientation-without-rules');
 }
