@@ -5,10 +5,10 @@
  * Decode, encode, rotate and scale are injected, so the same logic runs in
  * the browser (canvas) and in the Node test harness.
  */
-import {associateLabelValues,aliasField,type Association,type AssociationConfig} from './ocrAssociate.ts';
+import {associateLabelValues,aliasField,MIN_DIGIT_CONFIDENCE,type Association,type AssociationConfig} from './ocrAssociate.ts';
 import {reorientedBoxToOriginalPixels,type RasterQuarterTurn} from './ocrGeometryRotation.ts';
 import type {MeasuredOcrWord,MeasuredRasterBox} from './ocrSpatial.ts';
-import {removeRules} from './ocrPreprocess.ts';
+import {removeRules,darken,addMargin} from './ocrPreprocess.ts';
 
 export type GrayRaster={width:number;height:number;gray:Uint8ClampedArray};
 export type ImageOps={
@@ -91,6 +91,46 @@ async function rereadLabels(words:MeasuredOcrWord[],raster:GrayRaster,ops:ImageO
   return out;
 }
 
+/** Values below this confidence, or failing the field syntax, are read again alone. */
+export const VALUE_REREAD_CONFIDENCE=90;
+const VALUE_READ={tessedit_pageseg_mode:'7',tessedit_char_whitelist:'0123456789./,$'};
+/**
+ * Page reads lose small marks and confuse digits inside a value. Read the value box alone,
+ * twice: 3x upscaled, and the same darkened. The text changes only when both reads are
+ * identical, match the field syntax, and either the page read failed that syntax or both
+ * reads are more confident than it. Every character comes from pixels. Boxes are unchanged,
+ * and confidence is never raised.
+ */
+async function rereadValues(associations:Association[],raster:GrayRaster,turn:RasterQuarterTurn,ops:ImageOps,
+  worker:OcrWorker,config:AssociationConfig,measure:(blocks:any,w:number,h:number)=>MeasuredOcrWord[]):Promise<Association[]>{
+  const out:Association[]=[];
+  for(const a of associations){
+    out.push(a);
+    const pattern=config.fields.find(f=>f.field===a.field)?.valuePattern;
+    // Digit values only. Words such as month names are outside the digit character set.
+    if(!pattern||!/\d/.test(a.valueText)||/[A-Za-z]{3}/.test(a.valueText))continue;
+    const valid=pattern.test(a.valueText);
+    if(valid&&a.confidence>=VALUE_REREAD_CONFIDENCE)continue;
+    const b=a.valueBox,textHeight=turn===90||turn===270?b.x1-b.x0:b.y1-b.y0;
+    const region=crop(raster,b,Math.max(2,Math.round(textHeight*0.2)));
+    const large=ops.scale(turn===0?region:ops.rotate(region,turn),3);
+    const reads:{text:string;confidence:number}[]=[];
+    for(const view of [large,darken(large)]){
+      const r=addMargin(view,10);
+      const {data}=await worker.recognize(ops.encode(r),VALUE_READ,{text:true,blocks:true});
+      const words=measure(data.blocks,r.width,r.height);
+      const text=words.map(w=>w.text).join(' ');
+      if(!pattern.test(text)||(reads.length&&text!==reads[0].text))break;
+      reads.push({text,confidence:Math.min(...words.map(w=>w.confidence))});
+    }
+    if(reads.length!==2||reads[0].text===a.valueText)continue;
+    const confidence=Math.min(reads[0].confidence,reads[1].confidence);
+    if(valid&&!(confidence>a.confidence))continue;
+    const kept=Math.min(a.confidence,confidence);
+    out[out.length-1]={...a,valueText:reads[0].text,confidence:kept,syntaxValid:kept>=MIN_DIGIT_CONFIDENCE};
+  }
+  return out;
+}
 /** Read pixel size from a baseline or progressive JPEG header. Null if absent. */
 export function jpegSize(b:Uint8Array):{width:number;height:number}|null{
   if(b.length<4||b[0]!==0xFF||b[1]!==0xD8)return null;
@@ -165,10 +205,13 @@ export async function recognizeAssociations(args:{
     passes.push(await run(0,(smallPage||smallText(upright))?2:1,true));
   }
   let best=passes.reduce((a,b)=>better(b,a)?b:a);
-  const accept=(p:Pass,reason:string):RecognizeResult=>({
+  const accept=async(p:Pass,reason:string):Promise<RecognizeResult>=>({
     status:p.associations.length?'associations':'abstain',
     reason:p.associations.length?reason:'no-requested-label-value',
-    turn:p.turn,scale:p.scale,enhanced:p.enhanced,associations:p.associations,passes:summary()});
+    turn:p.turn,scale:p.scale,enhanced:p.enhanced,
+    associations:imageOps&&raster?
+      await rereadValues(p.associations,raster,p.turn,imageOps,worker,config,measuredTesseractWords):p.associations,
+    passes:summary()});
   if(best.count>=MIN_ASSOCIATIONS)return accept(best,'upright-measured');
   if(!args.orient||!imageOps)return abstain('weak-without-orientation-pass',summary());
   for(const turn of [90,180,270] as RasterQuarterTurn[]){
@@ -177,14 +220,14 @@ export async function recognizeAssociations(args:{
   }
   const perTurn=([0,90,180,270] as RasterQuarterTurn[]).map(t=>
     passes.filter(p=>p.turn===t).reduce((a,b)=>better(b,a)?b:a)).sort((a,b)=>b.count-a.count);
-  const unique=(ranked:Pass[],reason:string):RecognizeResult=>{
+  const unique=async(ranked:Pass[],reason:string):Promise<RecognizeResult>=>{
     const [first,second]=ranked;
     if(first.count<MIN_ASSOCIATIONS)return abstain('no-orientation-reached-minimum-associations',summary());
     if(second&&second.count>0&&first.count<second.count*1.5)
       return abstain('competing-orientation-candidates',summary());
     return accept(first,reason);
   };
-  const result=unique(perTurn,'unique-measured-orientation');
+  const result=await unique(perTurn,'unique-measured-orientation');
   // Requested-label imports only: without a restriction, a recovered page also adds
   // values for wording the user may not want (measured on development data).
   if(result.reason!=='no-orientation-reached-minimum-associations'||!args.requestedLabels?.length)return result;

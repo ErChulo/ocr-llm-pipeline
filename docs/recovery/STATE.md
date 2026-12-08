@@ -1,4 +1,5 @@
 # STATE (update before every stop; max 30 lines)
+G1 r2 done, commit 3386ddd. OCR causes 85/127. Need 1418. Ceiling without OCR 1347.
 G1 dev round 1 done. v3 exact 1305/1432. Need 1418.
 Baseline: main `003306e`, 0.3.0-rc.1. Branch `recovery/rc2`, pushed HEAD `711940b` (repo is PUBLIC). Date 2026-12-08.
 | Gate | Baseline | Now | Threshold | Status | Evidence |

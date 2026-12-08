@@ -26,6 +26,17 @@ export function scaleBilinear({width:w,height:h,gray}:Gray,k:number):Gray{
   }
   return {width:W,height:H,gray:o};
 }
+/** Darken mid tones so a faint small mark (a decimal point) survives binarisation. */
+export function darken({width,height,gray}:Gray):Gray{
+  return {width,height,gray:gray.map(v=>Math.round(255*(v/255)**2))};
+}
+/** Margin of the crop's own paper tone (80th percentile) around a close-up read. */
+export function addMargin({width:w,height:h,gray}:Gray,margin:number):Gray{
+  const paper=gray.slice().sort()[Math.floor(gray.length*0.8)],width=w+2*margin,height=h+2*margin;
+  const out=new Uint8ClampedArray(width*height).fill(paper);
+  for(let y=0;y<h;y++)out.set(gray.subarray(y*w,(y+1)*w),(y+margin)*width+margin);
+  return {width,height,gray:out};
+}
 /** 3x3 median removes isolated speckle; local-mean threshold removes background tone. */
 /** Paint over long thin dark horizontal or vertical runs (table rules). Text strokes are short. */
 export function removeRules({width:w,height:h,gray}:Gray,minRun=120,maxThickness=5,darkBelow=170):Gray{
