@@ -3,7 +3,6 @@
     "deny": [
       "Read(./bench/ocr-spatial/acceptance*/**)",
       "Edit(./bench/ocr-spatial/acceptance*/**)",
-      "Write(./bench/ocr-spatial/acceptance*/**)",
       "Edit(./tests/fixtures/associationMetrics.mjs)",
       "Read(./node_modules/**)",
       "Read(./bench/**/*.jpg)",
