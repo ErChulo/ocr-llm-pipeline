@@ -3,8 +3,8 @@
  * save the rows the app shows. No scoring here. Prints counts only.
  * Usage: node tests/v3-app-browser.mjs SET_DIR OUT_JSON [SHARD SHARDS] [LIMIT]
  */
-import {readFileSync,writeFileSync} from 'node:fs';
-import {resolve} from 'node:path';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
@@ -13,6 +13,7 @@ const [setDir,out,shard='0',shards='1',limit]=process.argv.slice(2);
 const manifest=JSON.parse(readFileSync(resolve(setDir,'manifest.json'),'utf8'));
 const entries=manifest.documents.filter((_,i)=>i%Number(shards)===Number(shard)).slice(0,limit?Number(limit):undefined);
 const browser=await chromium.launch({headless:true,args:['--disable-gpu'],executablePath:process.env.CHROMIUM_PATH||undefined});
+mkdirSync(dirname(resolve(out)),{recursive:true});
 const results=[];
 for(const e of entries){
  const bytes=readFileSync(resolve(setDir,e.image));

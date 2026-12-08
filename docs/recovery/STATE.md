@@ -25,3 +25,4 @@ Next: author bench/ocr-spatial/v3-final (seeds 13000+), freeze, run once in CI. 
 v3-final FROZEN. Run once. Do not read. Do not tune. 135 supported docs (1432 targets) + 45 unseen; seeds 23000-23179 (13000-16099 already used).
 manifest sha256 cac8c5cba388bcaddbe5fdc9819d43edf89e658582671a1432a364c24c371de6
 B: T0 import n=20 median/max 18.3/113 s; scanned-PDF cancel 0.81-1.33 s (n=3, tmp/pdf-cancel.log); T1 NOT TESTED.
+v3 run 48109966975: infrastructure failure, no result (missing tmp/ dir). Harness fix only; rerun.
