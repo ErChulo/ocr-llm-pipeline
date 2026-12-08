@@ -1,0 +1,43 @@
+{
+ "document": "v3-157",
+ "family": "v3-sidebar",
+ "degradation": "skew-",
+ "rotation": 0,
+ "seed": 23157,
+ "width": 1180,
+ "height": 536,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Participant Birth Date",
+   "value": "07/06/1979",
+   "valueRect": [
+    50.5,
+    146.8,
+    194.9,
+    167.6
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "01/24/2004",
+   "valueRect": [
+    48.1,
+    238.8,
+    192.5,
+    259.6
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "10.4",
+   "valueRect": [
+    45.7,
+    331.8,
+    104.1,
+    349.3
+   ]
+  }
+ ]
+}

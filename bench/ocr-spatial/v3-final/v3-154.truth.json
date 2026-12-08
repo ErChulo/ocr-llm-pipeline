@@ -1,0 +1,43 @@
+{
+ "document": "v3-154",
+ "family": "v3-right-aligned-summary",
+ "degradation": "scan",
+ "rotation": 0,
+ "seed": 23154,
+ "width": 1030,
+ "height": 662,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Benefit Service",
+   "value": "19.1",
+   "valueRect": [
+    917,
+    195,
+    964,
+    212
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "10/04/1970",
+   "valueRect": [
+    844,
+    249,
+    964,
+    266
+   ]
+  },
+  {
+   "label": "Employment Date",
+   "value": "11/04/1990",
+   "valueRect": [
+    845,
+    411,
+    964,
+    428
+   ]
+  }
+ ]
+}

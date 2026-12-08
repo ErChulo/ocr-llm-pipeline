@@ -1,0 +1,69 @@
+{
+ "document": "v3-014",
+ "family": "v3-demographic-record",
+ "degradation": "rot90",
+ "rotation": 90,
+ "seed": 23014,
+ "width": 476,
+ "height": 1350,
+ "subset": "supported",
+ "associations": [
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 0,
+   "value": "33.9",
+   "valueRect": [
+    325,
+    372,
+    339,
+    425
+   ],
+   "labelRect": [
+    324,
+    60,
+    340,
+    223
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "11/10/1965",
+   "valueRect": [
+    263,
+    1000,
+    279,
+    1132
+   ],
+   "labelRect": [
+    262,
+    690,
+    278,
+    812
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "08/05/1984",
+   "valueRect": [
+    139,
+    1000,
+    155,
+    1132
+   ],
+   "labelRect": [
+    138,
+    690,
+    154,
+    807
+   ],
+   "critical": true
+  }
+ ]
+}

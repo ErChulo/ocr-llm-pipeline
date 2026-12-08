@@ -1,0 +1,43 @@
+{
+ "document": "v3-141",
+ "family": "v3-other-persons",
+ "degradation": "rot180",
+ "rotation": 180,
+ "seed": 23141,
+ "width": 940,
+ "height": 832,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Birthdate",
+   "value": "12/11/1952",
+   "valueRect": [
+    309,
+    643,
+    413,
+    658
+   ]
+  },
+  {
+   "label": "Employment Date",
+   "value": "04/02/1973",
+   "valueRect": [
+    308,
+    603,
+    413,
+    618
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "31.7",
+   "valueRect": [
+    373,
+    563,
+    413,
+    578
+   ]
+  }
+ ]
+}

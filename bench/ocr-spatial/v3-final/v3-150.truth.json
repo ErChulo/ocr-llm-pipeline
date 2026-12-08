@@ -1,0 +1,43 @@
+{
+ "document": "v3-150",
+ "family": "v3-statement",
+ "degradation": "rot180",
+ "rotation": 180,
+ "seed": 23150,
+ "width": 930,
+ "height": 697,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Employment Date",
+   "value": "08/11/1969",
+   "valueRect": [
+    349,
+    476,
+    453,
+    491
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "06/26/1947",
+   "valueRect": [
+    348,
+    382,
+    453,
+    397
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "17.3",
+   "valueRect": [
+    413,
+    335,
+    453,
+    350
+   ]
+  }
+ ]
+}

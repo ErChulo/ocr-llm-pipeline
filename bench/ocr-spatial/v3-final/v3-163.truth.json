@@ -1,0 +1,183 @@
+{
+ "document": "v3-163",
+ "family": "v3-history-statement",
+ "degradation": "scan",
+ "rotation": 0,
+ "seed": 23163,
+ "width": 844,
+ "height": 596,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Service Years",
+   "value": "11.7",
+   "valueRect": [
+    148,
+    331,
+    187,
+    345
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "03/23/1984",
+   "valueRect": [
+    540,
+    330,
+    645,
+    345
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "10/10/1957",
+   "valueRect": [
+    683,
+    330,
+    788,
+    345
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "32.9",
+   "valueRect": [
+    148,
+    370,
+    189,
+    384
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "01/10/1989",
+   "valueRect": [
+    540,
+    369,
+    645,
+    384
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "01/03/1960",
+   "valueRect": [
+    683,
+    369,
+    788,
+    384
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "19.4",
+   "valueRect": [
+    148,
+    409,
+    189,
+    423
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "02/09/1987",
+   "valueRect": [
+    540,
+    408,
+    645,
+    423
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "10/11/1962",
+   "valueRect": [
+    683,
+    408,
+    786,
+    423
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "09/10/2006",
+   "valueRect": [
+    540,
+    447,
+    645,
+    462
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "11/15/1978",
+   "valueRect": [
+    683,
+    447,
+    786,
+    462
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "24.5",
+   "valueRect": [
+    148,
+    487,
+    189,
+    501
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "11/25/1995",
+   "valueRect": [
+    540,
+    486,
+    643,
+    501
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "01/05/1974",
+   "valueRect": [
+    683,
+    486,
+    788,
+    501
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "22.3",
+   "valueRect": [
+    148,
+    526,
+    189,
+    540
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "12/01/2005",
+   "valueRect": [
+    540,
+    525,
+    645,
+    540
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "04/21/1981",
+   "valueRect": [
+    683,
+    525,
+    788,
+    540
+   ]
+  }
+ ]
+}

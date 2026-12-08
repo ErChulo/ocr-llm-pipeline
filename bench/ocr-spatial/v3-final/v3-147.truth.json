@@ -1,0 +1,213 @@
+{
+ "document": "v3-147",
+ "family": "v3-right-aligned-table",
+ "degradation": "skew+",
+ "rotation": 0,
+ "seed": 23147,
+ "width": 1348,
+ "height": 519,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Date Hired",
+   "value": "02/23/2007",
+   "valueRect": [
+    152.0,
+    187.8,
+    261.4,
+    206.6
+   ]
+  },
+  {
+   "label": "Participant Birth Date",
+   "value": "08/10/1988",
+   "valueRect": [
+    715.8,
+    173.0,
+    825.2,
+    191.9
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "23.7",
+   "valueRect": [
+    1015.7,
+    166.9,
+    1058.1,
+    184.0
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "10/05/1991",
+   "valueRect": [
+    153.2,
+    232.8,
+    262.6,
+    251.6
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "11.3",
+   "valueRect": [
+    1017.9,
+    211.9,
+    1059.3,
+    229.0
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "06/15/2005",
+   "valueRect": [
+    154.4,
+    277.8,
+    263.8,
+    296.6
+   ]
+  },
+  {
+   "label": "Participant Birth Date",
+   "value": "08/01/1985",
+   "valueRect": [
+    718.2,
+    263.0,
+    827.6,
+    281.8
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "36.5",
+   "valueRect": [
+    1018.1,
+    256.9,
+    1060.5,
+    274.0
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "03/21/1991",
+   "valueRect": [
+    155.6,
+    322.7,
+    264.9,
+    341.6
+   ]
+  },
+  {
+   "label": "Participant Birth Date",
+   "value": "11/21/1969",
+   "valueRect": [
+    720.4,
+    308.0,
+    828.7,
+    326.8
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "36.9",
+   "valueRect": [
+    1019.3,
+    301.9,
+    1061.7,
+    319.0
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "12/07/2005",
+   "valueRect": [
+    156.7,
+    367.7,
+    266.1,
+    386.6
+   ]
+  },
+  {
+   "label": "Participant Birth Date",
+   "value": "02/15/1980",
+   "valueRect": [
+    720.5,
+    353.0,
+    829.9,
+    371.8
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "18.5",
+   "valueRect": [
+    1020.4,
+    346.9,
+    1062.8,
+    364.0
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "12/25/1996",
+   "valueRect": [
+    157.9,
+    412.7,
+    267.3,
+    431.6
+   ]
+  },
+  {
+   "label": "Participant Birth Date",
+   "value": "04/15/1977",
+   "valueRect": [
+    721.7,
+    397.9,
+    831.1,
+    416.8
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "8.1",
+   "valueRect": [
+    1033.6,
+    391.8,
+    1064.0,
+    408.6
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "08/20/1987",
+   "valueRect": [
+    159.1,
+    457.7,
+    268.5,
+    476.5
+   ]
+  },
+  {
+   "label": "Participant Birth Date",
+   "value": "07/17/1960",
+   "valueRect": [
+    722.9,
+    442.9,
+    832.3,
+    461.8
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "10.7",
+   "valueRect": [
+    1022.8,
+    436.8,
+    1065.2,
+    453.9
+   ]
+  }
+ ]
+}

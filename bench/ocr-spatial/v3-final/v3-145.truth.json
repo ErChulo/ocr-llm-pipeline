@@ -1,0 +1,253 @@
+{
+ "document": "v3-145",
+ "family": "v3-dense-table",
+ "degradation": "scan",
+ "rotation": 0,
+ "seed": 23145,
+ "width": 1121,
+ "height": 450,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Years of Service",
+   "value": "8.60",
+   "valueRect": [
+    632,
+    161,
+    680,
+    174
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "04/19/1948",
+   "valueRect": [
+    806,
+    159,
+    926,
+    174
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "09/24/1976",
+   "valueRect": [
+    945,
+    159,
+    1065,
+    174
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "21.60",
+   "valueRect": [
+    632,
+    192,
+    692,
+    205
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "08/14/1944",
+   "valueRect": [
+    806,
+    190,
+    926,
+    205
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "10/06/1970",
+   "valueRect": [
+    945,
+    190,
+    1065,
+    205
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "20.40",
+   "valueRect": [
+    632,
+    223,
+    692,
+    236
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "01/21/1955",
+   "valueRect": [
+    806,
+    221,
+    926,
+    236
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "12/07/1978",
+   "valueRect": [
+    945,
+    221,
+    1065,
+    236
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "25.40",
+   "valueRect": [
+    632,
+    254,
+    692,
+    267
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "07/04/1964",
+   "valueRect": [
+    806,
+    252,
+    926,
+    267
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "08/28/1983",
+   "valueRect": [
+    945,
+    252,
+    1065,
+    267
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "17.00",
+   "valueRect": [
+    632,
+    285,
+    692,
+    298
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "10/25/1981",
+   "valueRect": [
+    806,
+    283,
+    926,
+    298
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "08/11/2009",
+   "valueRect": [
+    945,
+    283,
+    1065,
+    298
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "3.10",
+   "valueRect": [
+    632,
+    316,
+    680,
+    329
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "10/05/1956",
+   "valueRect": [
+    806,
+    314,
+    926,
+    329
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "03/10/1986",
+   "valueRect": [
+    945,
+    314,
+    1065,
+    329
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "26.60",
+   "valueRect": [
+    632,
+    347,
+    692,
+    360
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "05/22/1964",
+   "valueRect": [
+    806,
+    345,
+    926,
+    360
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "07/02/1995",
+   "valueRect": [
+    945,
+    345,
+    1065,
+    360
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "28.50",
+   "valueRect": [
+    632,
+    378,
+    692,
+    391
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "01/22/1964",
+   "valueRect": [
+    806,
+    376,
+    926,
+    391
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "03/27/1983",
+   "valueRect": [
+    945,
+    376,
+    1065,
+    391
+   ]
+  }
+ ]
+}

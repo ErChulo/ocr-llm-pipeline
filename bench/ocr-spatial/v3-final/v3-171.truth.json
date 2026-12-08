@@ -1,0 +1,43 @@
+{
+ "document": "v3-171",
+ "family": "v3-other-persons",
+ "degradation": "clean",
+ "rotation": 0,
+ "seed": 23171,
+ "width": 940,
+ "height": 832,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Born On",
+   "value": "10/03/1967",
+   "valueRect": [
+    529,
+    374,
+    634,
+    389
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "08/17/1999",
+   "valueRect": [
+    529,
+    414,
+    634,
+    429
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "4.60",
+   "valueRect": [
+    529,
+    454,
+    569,
+    469
+   ]
+  }
+ ]
+}

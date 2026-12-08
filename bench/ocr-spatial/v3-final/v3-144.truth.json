@@ -1,0 +1,173 @@
+{
+ "document": "v3-144",
+ "family": "v3-ruled-table",
+ "degradation": "clean",
+ "rotation": 0,
+ "seed": 23144,
+ "width": 1324,
+ "height": 494,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Employment Date",
+   "value": "01/01/1972",
+   "valueRect": [
+    353,
+    178,
+    453,
+    192
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "9.5",
+   "valueRect": [
+    576,
+    178,
+    604,
+    192
+   ]
+  },
+  {
+   "label": "Participant Birth Date",
+   "value": "10/03/1949",
+   "valueRect": [
+    1030,
+    178,
+    1130,
+    192
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "12.9",
+   "valueRect": [
+    576,
+    224,
+    615,
+    238
+   ]
+  },
+  {
+   "label": "Participant Birth Date",
+   "value": "11/01/1949",
+   "valueRect": [
+    1030,
+    224,
+    1129,
+    238
+   ]
+  },
+  {
+   "label": "Employment Date",
+   "value": "01/23/1971",
+   "valueRect": [
+    353,
+    270,
+    453,
+    284
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "3.3",
+   "valueRect": [
+    576,
+    270,
+    604,
+    284
+   ]
+  },
+  {
+   "label": "Participant Birth Date",
+   "value": "08/16/1949",
+   "valueRect": [
+    1030,
+    270,
+    1130,
+    284
+   ]
+  },
+  {
+   "label": "Employment Date",
+   "value": "07/01/2007",
+   "valueRect": [
+    353,
+    316,
+    453,
+    330
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "6.1",
+   "valueRect": [
+    576,
+    316,
+    604,
+    330
+   ]
+  },
+  {
+   "label": "Participant Birth Date",
+   "value": "12/05/1981",
+   "valueRect": [
+    1030,
+    316,
+    1130,
+    330
+   ]
+  },
+  {
+   "label": "Employment Date",
+   "value": "01/15/2015",
+   "valueRect": [
+    353,
+    362,
+    453,
+    376
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "10.5",
+   "valueRect": [
+    576,
+    362,
+    615,
+    376
+   ]
+  },
+  {
+   "label": "Participant Birth Date",
+   "value": "08/19/1987",
+   "valueRect": [
+    1030,
+    362,
+    1130,
+    376
+   ]
+  },
+  {
+   "label": "Employment Date",
+   "value": "10/10/1999",
+   "valueRect": [
+    353,
+    408,
+    453,
+    422
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "24.7",
+   "valueRect": [
+    576,
+    408,
+    615,
+    422
+   ]
+  }
+ ]
+}

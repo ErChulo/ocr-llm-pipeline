@@ -1,0 +1,253 @@
+{
+ "document": "v3-149",
+ "family": "v3-grouped-table",
+ "degradation": "rot90",
+ "rotation": 90,
+ "seed": 23149,
+ "width": 560,
+ "height": 1163,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Birthdate",
+   "value": "10/22/1957",
+   "valueRect": [
+    331,
+    127,
+    346,
+    253
+   ]
+  },
+  {
+   "label": "Benefit Service",
+   "value": "16.2",
+   "valueRect": [
+    331,
+    282,
+    345,
+    332
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "09/02/1986",
+   "valueRect": [
+    331,
+    472,
+    346,
+    598
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "09/22/1970",
+   "valueRect": [
+    292,
+    127,
+    307,
+    253
+   ]
+  },
+  {
+   "label": "Benefit Service",
+   "value": "26.5",
+   "valueRect": [
+    292,
+    282,
+    306,
+    332
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "10/28/2000",
+   "valueRect": [
+    292,
+    472,
+    307,
+    598
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "10/21/1979",
+   "valueRect": [
+    253,
+    127,
+    268,
+    253
+   ]
+  },
+  {
+   "label": "Benefit Service",
+   "value": "31.3",
+   "valueRect": [
+    253,
+    282,
+    267,
+    332
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "04/19/2010",
+   "valueRect": [
+    253,
+    472,
+    268,
+    598
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "12/01/1973",
+   "valueRect": [
+    214,
+    127,
+    229,
+    253
+   ]
+  },
+  {
+   "label": "Benefit Service",
+   "value": "16.5",
+   "valueRect": [
+    214,
+    282,
+    228,
+    332
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "09/05/1999",
+   "valueRect": [
+    214,
+    472,
+    229,
+    598
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "01/22/1963",
+   "valueRect": [
+    175,
+    127,
+    190,
+    253
+   ]
+  },
+  {
+   "label": "Benefit Service",
+   "value": "32.3",
+   "valueRect": [
+    175,
+    282,
+    189,
+    332
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "08/14/1989",
+   "valueRect": [
+    175,
+    472,
+    190,
+    598
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "11/25/1948",
+   "valueRect": [
+    136,
+    127,
+    151,
+    253
+   ]
+  },
+  {
+   "label": "Benefit Service",
+   "value": "5.7",
+   "valueRect": [
+    136,
+    282,
+    150,
+    320
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "09/28/1970",
+   "valueRect": [
+    136,
+    472,
+    151,
+    598
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "01/05/1976",
+   "valueRect": [
+    97,
+    127,
+    112,
+    253
+   ]
+  },
+  {
+   "label": "Benefit Service",
+   "value": "27.0",
+   "valueRect": [
+    97,
+    282,
+    111,
+    332
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "03/16/2002",
+   "valueRect": [
+    97,
+    472,
+    112,
+    598
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "07/03/1945",
+   "valueRect": [
+    58,
+    127,
+    73,
+    253
+   ]
+  },
+  {
+   "label": "Benefit Service",
+   "value": "15.6",
+   "valueRect": [
+    58,
+    282,
+    72,
+    332
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "02/05/1965",
+   "valueRect": [
+    58,
+    472,
+    73,
+    598
+   ]
+  }
+ ]
+}

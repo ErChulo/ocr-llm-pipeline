@@ -1,0 +1,43 @@
+{
+ "document": "v3-137",
+ "family": "v3-multicolumn-form",
+ "degradation": "lowres",
+ "rotation": 0,
+ "seed": 23137,
+ "width": 771,
+ "height": 307,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Total Service",
+   "value": "33.3",
+   "valueRect": [
+    50.4,
+    114.6,
+    78.6,
+    125.4
+   ]
+  },
+  {
+   "label": "Participant Birth Date",
+   "value": "09/13/1946",
+   "valueRect": [
+    520.8,
+    114.6,
+    594.6,
+    125.4
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "04/14/1968",
+   "valueRect": [
+    285.6,
+    251.4,
+    359.4,
+    262.2
+   ]
+  }
+ ]
+}

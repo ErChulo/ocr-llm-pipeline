@@ -1,0 +1,183 @@
+{
+ "document": "v3-164",
+ "family": "v3-grouped-table",
+ "degradation": "lowres",
+ "rotation": 0,
+ "seed": 23164,
+ "width": 731,
+ "height": 288,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Birthdate",
+   "value": "05/23/1944",
+   "valueRect": [
+    201.0,
+    128.4,
+    276.6,
+    137.4
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "04/09/1976",
+   "valueRect": [
+    297.0,
+    128.4,
+    372.6,
+    137.4
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "3.80",
+   "valueRect": [
+    615.0,
+    129.0,
+    645.0,
+    137.4
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "11/22/1948",
+   "valueRect": [
+    201.0,
+    151.8,
+    276.6,
+    160.8
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "09/18/1978",
+   "valueRect": [
+    297.0,
+    151.8,
+    372.6,
+    160.8
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "29.40",
+   "valueRect": [
+    615.0,
+    152.4,
+    652.8,
+    160.8
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "08/14/1962",
+   "valueRect": [
+    201.0,
+    175.2,
+    276.6,
+    184.2
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "03/15/1983",
+   "valueRect": [
+    297.0,
+    175.2,
+    372.6,
+    184.2
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "28.30",
+   "valueRect": [
+    615.0,
+    175.8,
+    652.8,
+    184.2
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "04/11/1953",
+   "valueRect": [
+    201.0,
+    198.6,
+    276.6,
+    207.6
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "09/12/1974",
+   "valueRect": [
+    297.0,
+    198.6,
+    372.6,
+    207.6
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "18.30",
+   "valueRect": [
+    615.0,
+    199.2,
+    652.8,
+    207.6
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "12/22/1975",
+   "valueRect": [
+    201.0,
+    222.0,
+    276.6,
+    231.0
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "08/05/2005",
+   "valueRect": [
+    297.0,
+    222.0,
+    372.6,
+    231.0
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "9.70",
+   "valueRect": [
+    615.0,
+    222.6,
+    645.0,
+    231.0
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "03/28/1981",
+   "valueRect": [
+    201.0,
+    245.4,
+    276.6,
+    254.4
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "23.50",
+   "valueRect": [
+    615.0,
+    246.0,
+    652.8,
+    254.4
+   ]
+  }
+ ]
+}

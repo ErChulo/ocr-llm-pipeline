@@ -1,0 +1,69 @@
+{
+ "document": "v3-058",
+ "family": "v3-other-persons",
+ "degradation": "skew-",
+ "rotation": 0,
+ "seed": 23058,
+ "width": 940,
+ "height": 832,
+ "subset": "supported",
+ "associations": [
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "12/11/1987",
+   "valueRect": [
+    604.9,
+    177.5,
+    709.3,
+    195.2
+   ],
+   "labelRect": [
+    94.1,
+    163.1,
+    216.5,
+    182.3
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "11/26/2012",
+   "valueRect": [
+    603.9,
+    217.4,
+    708.2,
+    235.2
+   ],
+   "labelRect": [
+    93.0,
+    203.1,
+    208.4,
+    222.1
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 0,
+   "value": "18.5",
+   "valueRect": [
+    602.8,
+    257.4,
+    643.2,
+    273.5
+   ],
+   "labelRect": [
+    92.0,
+    243.1,
+    246.3,
+    263.1
+   ],
+   "critical": true
+  }
+ ]
+}

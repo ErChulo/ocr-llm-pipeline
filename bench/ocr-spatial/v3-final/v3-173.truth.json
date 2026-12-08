@@ -1,0 +1,163 @@
+{
+ "document": "v3-173",
+ "family": "v3-borderless-table",
+ "degradation": "lowres",
+ "rotation": 0,
+ "seed": 23173,
+ "width": 736,
+ "height": 250,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Birthdate",
+   "value": "06/22/1969",
+   "valueRect": [
+    244.8,
+    103.8,
+    313.8,
+    114.0
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "02/03/2000",
+   "valueRect": [
+    342.6,
+    103.8,
+    411.6,
+    114.0
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "31.7",
+   "valueRect": [
+    447.6,
+    104.4,
+    474.6,
+    114.0
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "02/05/1961",
+   "valueRect": [
+    244.8,
+    129.6,
+    313.8,
+    139.8
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "05/25/1984",
+   "valueRect": [
+    342.6,
+    129.6,
+    411.6,
+    139.8
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "5.8",
+   "valueRect": [
+    447.6,
+    130.2,
+    466.8,
+    139.8
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "10/16/1944",
+   "valueRect": [
+    244.8,
+    155.4,
+    313.8,
+    165.6
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "09/16/1974",
+   "valueRect": [
+    342.6,
+    155.4,
+    411.6,
+    165.6
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "22.1",
+   "valueRect": [
+    447.6,
+    156.0,
+    474.6,
+    165.6
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "09/13/1975",
+   "valueRect": [
+    244.8,
+    181.2,
+    313.8,
+    191.4
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "02/05/2005",
+   "valueRect": [
+    342.6,
+    181.2,
+    411.6,
+    191.4
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "9.9",
+   "valueRect": [
+    447.6,
+    181.8,
+    466.8,
+    191.4
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "10/16/1949",
+   "valueRect": [
+    244.8,
+    207.0,
+    313.8,
+    217.2
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "04/11/1975",
+   "valueRect": [
+    342.6,
+    207.0,
+    410.4,
+    217.2
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "34.9",
+   "valueRect": [
+    447.6,
+    207.6,
+    474.6,
+    217.2
+   ]
+  }
+ ]
+}

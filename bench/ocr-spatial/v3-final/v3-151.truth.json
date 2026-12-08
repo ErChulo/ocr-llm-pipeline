@@ -1,0 +1,43 @@
+{
+ "document": "v3-151",
+ "family": "v3-demographic-record",
+ "degradation": "rot270",
+ "rotation": 270,
+ "seed": 23151,
+ "width": 476,
+ "height": 1350,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Employment Start Date",
+   "value": "04/27/1997",
+   "valueRect": [
+    135,
+    218,
+    151,
+    350
+   ]
+  },
+  {
+   "label": "Benefit Service",
+   "value": "6.7",
+   "valueRect": [
+    323,
+    310,
+    337,
+    350
+   ]
+  },
+  {
+   "label": "Born On",
+   "value": "09/27/1973",
+   "valueRect": [
+    383,
+    846,
+    399,
+    978
+   ]
+  }
+ ]
+}

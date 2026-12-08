@@ -1,0 +1,273 @@
+{
+ "document": "v3-175",
+ "family": "v3-dense-table",
+ "degradation": "skew-",
+ "rotation": 0,
+ "seed": 23175,
+ "width": 1217,
+ "height": 483,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Service Years",
+   "value": "30.2",
+   "valueRect": [
+    290.8,
+    153.7,
+    330.2,
+    168.7
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "10/11/1971",
+   "valueRect": [
+    439.8,
+    156.6,
+    539.1,
+    174.2
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "02/01/1944",
+   "valueRect": [
+    680.7,
+    162.9,
+    781.0,
+    180.5
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "4.3",
+   "valueRect": [
+    290.0,
+    184.7,
+    318.4,
+    199.4
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "12/08/1987",
+   "valueRect": [
+    439.0,
+    187.6,
+    539.3,
+    205.2
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "03/07/1960",
+   "valueRect": [
+    679.9,
+    193.9,
+    780.2,
+    211.5
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "15.6",
+   "valueRect": [
+    289.2,
+    215.6,
+    328.6,
+    230.7
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "10/16/1980",
+   "valueRect": [
+    438.2,
+    218.5,
+    538.5,
+    236.2
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "02/23/1954",
+   "valueRect": [
+    679.1,
+    224.9,
+    779.4,
+    242.5
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "11.2",
+   "valueRect": [
+    288.4,
+    246.6,
+    325.7,
+    261.6
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "12/04/1981",
+   "valueRect": [
+    437.3,
+    249.5,
+    537.7,
+    267.1
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "09/03/1948",
+   "valueRect": [
+    678.3,
+    255.8,
+    778.6,
+    273.5
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "31.8",
+   "valueRect": [
+    287.6,
+    277.6,
+    326.9,
+    292.6
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "07/01/1945",
+   "valueRect": [
+    677.4,
+    286.8,
+    777.8,
+    304.4
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "36.7",
+   "valueRect": [
+    286.8,
+    308.6,
+    326.1,
+    323.6
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "10/25/1983",
+   "valueRect": [
+    435.7,
+    311.5,
+    536.1,
+    329.1
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "11/04/1960",
+   "valueRect": [
+    676.6,
+    317.8,
+    776.0,
+    335.4
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "20.4",
+   "valueRect": [
+    286.0,
+    339.6,
+    325.3,
+    354.6
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "04/03/1979",
+   "valueRect": [
+    434.9,
+    342.5,
+    535.3,
+    360.1
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "04/17/1958",
+   "valueRect": [
+    675.8,
+    348.8,
+    776.2,
+    366.4
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "20.5",
+   "valueRect": [
+    285.1,
+    370.6,
+    324.5,
+    385.6
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "08/18/1989",
+   "valueRect": [
+    434.1,
+    373.5,
+    534.5,
+    391.1
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "04/27/1970",
+   "valueRect": [
+    675.0,
+    379.8,
+    775.4,
+    397.4
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "33.6",
+   "valueRect": [
+    284.3,
+    401.6,
+    323.7,
+    416.6
+   ]
+  },
+  {
+   "label": "Employment Start Date",
+   "value": "07/16/1990",
+   "valueRect": [
+    433.3,
+    404.5,
+    533.6,
+    422.1
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "10/02/1959",
+   "valueRect": [
+    674.2,
+    410.8,
+    774.6,
+    428.4
+   ]
+  }
+ ]
+}

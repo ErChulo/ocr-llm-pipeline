@@ -1,0 +1,297 @@
+{
+ "document": "v3-134",
+ "family": "v3-grouped-table",
+ "degradation": "photocopy",
+ "rotation": 0,
+ "seed": 23134,
+ "width": 1107,
+ "height": 441,
+ "subset": "supported",
+ "associations": [
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 0,
+   "value": "13.6",
+   "valueRect": [
+    342.9,
+    217.0,
+    393.1,
+    231.6
+   ],
+   "labelRect": [
+    342.4,
+    169.5,
+    508.6,
+    186.6
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "09/05/1942",
+   "valueRect": [
+    542.9,
+    212.6,
+    669.1,
+    229.1
+   ],
+   "labelRect": [
+    542.4,
+    167.6,
+    668.5,
+    184.1
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "09/10/1962",
+   "valueRect": [
+    910.9,
+    208.1,
+    1037.1,
+    224.6
+   ],
+   "labelRect": [
+    910.3,
+    163.2,
+    1028.5,
+    179.6
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 1,
+   "value": "27.4",
+   "valueRect": [
+    343.4,
+    256.0,
+    393.6,
+    270.6
+   ],
+   "labelRect": [
+    342.4,
+    169.5,
+    508.6,
+    186.6
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 1,
+   "value": "11/04/1949",
+   "valueRect": [
+    543.4,
+    251.6,
+    669.6,
+    268.1
+   ],
+   "labelRect": [
+    542.4,
+    167.6,
+    668.5,
+    184.1
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 1,
+   "value": "03/19/1971",
+   "valueRect": [
+    911.4,
+    247.1,
+    1037.5,
+    263.6
+   ],
+   "labelRect": [
+    910.3,
+    163.2,
+    1028.5,
+    179.6
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 2,
+   "value": "16.0",
+   "valueRect": [
+    343.9,
+    295.0,
+    394.1,
+    309.6
+   ],
+   "labelRect": [
+    342.4,
+    169.5,
+    508.6,
+    186.6
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 2,
+   "value": "01/07/1959",
+   "valueRect": [
+    543.9,
+    290.6,
+    670.0,
+    307.1
+   ],
+   "labelRect": [
+    542.4,
+    167.6,
+    668.5,
+    184.1
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 2,
+   "value": "07/04/1993",
+   "valueRect": [
+    911.8,
+    286.1,
+    1038.0,
+    302.6
+   ],
+   "labelRect": [
+    910.3,
+    163.2,
+    1028.5,
+    179.6
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 3,
+   "value": "38.1",
+   "valueRect": [
+    344.4,
+    334.0,
+    394.5,
+    348.6
+   ],
+   "labelRect": [
+    342.4,
+    169.5,
+    508.6,
+    186.6
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 3,
+   "value": "06/07/1974",
+   "valueRect": [
+    544.4,
+    329.6,
+    670.5,
+    346.1
+   ],
+   "labelRect": [
+    542.4,
+    167.6,
+    668.5,
+    184.1
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 3,
+   "value": "12/20/2006",
+   "valueRect": [
+    912.3,
+    325.1,
+    1038.5,
+    341.6
+   ],
+   "labelRect": [
+    910.3,
+    163.2,
+    1028.5,
+    179.6
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 4,
+   "value": "28.9",
+   "valueRect": [
+    344.9,
+    372.9,
+    395.0,
+    387.6
+   ],
+   "labelRect": [
+    342.4,
+    169.5,
+    508.6,
+    186.6
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 4,
+   "value": "06/04/1981",
+   "valueRect": [
+    544.8,
+    368.6,
+    671.0,
+    385.1
+   ],
+   "labelRect": [
+    542.4,
+    167.6,
+    668.5,
+    184.1
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 4,
+   "value": "08/08/2013",
+   "valueRect": [
+    912.8,
+    364.1,
+    1039.0,
+    380.6
+   ],
+   "labelRect": [
+    910.3,
+    163.2,
+    1028.5,
+    179.6
+   ],
+   "critical": true
+  }
+ ]
+}

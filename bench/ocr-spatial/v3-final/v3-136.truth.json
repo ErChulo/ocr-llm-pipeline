@@ -1,0 +1,43 @@
+{
+ "document": "v3-136",
+ "family": "v3-demographic-record",
+ "degradation": "scan",
+ "rotation": 0,
+ "seed": 23136,
+ "width": 1350,
+ "height": 414,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Birthdate",
+   "value": "12/23/1984",
+   "valueRect": [
+    372,
+    135,
+    504,
+    151
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "10.1",
+   "valueRect": [
+    372,
+    199,
+    425,
+    213
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "05/17/2016",
+   "valueRect": [
+    1000,
+    197,
+    1132,
+    213
+   ]
+  }
+ ]
+}

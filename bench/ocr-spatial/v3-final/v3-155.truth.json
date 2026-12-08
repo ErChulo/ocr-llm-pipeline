@@ -1,0 +1,43 @@
+{
+ "document": "v3-155",
+ "family": "v3-adjacent-numbers",
+ "degradation": "lowres",
+ "rotation": 0,
+ "seed": 23155,
+ "width": 750,
+ "height": 187,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Born On",
+   "value": "02/11/1958",
+   "valueRect": [
+    454.2,
+    78.6,
+    522.0,
+    88.8
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "04/02/1981",
+   "valueRect": [
+    96.0,
+    141.0,
+    165.0,
+    151.2
+   ]
+  },
+  {
+   "label": "Service Years",
+   "value": "18.50",
+   "valueRect": [
+    426.6,
+    141.6,
+    461.4,
+    151.2
+   ]
+  }
+ ]
+}

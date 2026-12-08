@@ -1,0 +1,43 @@
+{
+ "document": "v3-170",
+ "family": "v3-adjacent-numbers",
+ "degradation": "photocopy",
+ "rotation": 0,
+ "seed": 23170,
+ "width": 1250,
+ "height": 312,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Birthdate",
+   "value": "01/22/1975",
+   "valueRect": [
+    144.4,
+    187.5,
+    259.6,
+    205.9
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "18.3",
+   "valueRect": [
+    430.4,
+    185.8,
+    475.5,
+    202.4
+   ]
+  },
+  {
+   "label": "Employment Date",
+   "value": "02/26/2000",
+   "valueRect": [
+    496.0,
+    235.2,
+    611.2,
+    253.6
+   ]
+  }
+ ]
+}

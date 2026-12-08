@@ -1,0 +1,43 @@
+{
+ "document": "v3-169",
+ "family": "v3-right-aligned-summary",
+ "degradation": "rot270",
+ "rotation": 270,
+ "seed": 23169,
+ "width": 716,
+ "height": 1030,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Hire Date",
+   "value": "04/13/1988",
+   "valueRect": [
+    141,
+    66,
+    158,
+    186
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "37.60",
+   "valueRect": [
+    195,
+    66,
+    212,
+    126
+   ]
+  },
+  {
+   "label": "Born On",
+   "value": "01/18/1960",
+   "valueRect": [
+    627,
+    66,
+    644,
+    186
+   ]
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "document": "v3-143",
+ "family": "v3-borderless-table",
+ "degradation": "photocopy",
+ "rotation": 0,
+ "seed": 23143,
+ "width": 1405,
+ "height": 461,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Pensionable Service",
+   "value": "28.3",
+   "valueRect": [
+    641.3,
+    174.2,
+    686.5,
+    190.7
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "08/01/1975",
+   "valueRect": [
+    929.3,
+    168.8,
+    1044.5,
+    187.2
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "10/04/1945",
+   "valueRect": [
+    1233.3,
+    165.1,
+    1348.5,
+    183.5
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "14.6",
+   "valueRect": [
+    641.8,
+    217.2,
+    687.0,
+    233.7
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "08/28/1990",
+   "valueRect": [
+    929.8,
+    211.8,
+    1045.0,
+    230.2
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "07/14/1963",
+   "valueRect": [
+    1233.8,
+    208.1,
+    1349.0,
+    226.5
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "38.8",
+   "valueRect": [
+    642.4,
+    260.2,
+    687.6,
+    276.7
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "12/19/1994",
+   "valueRect": [
+    930.3,
+    254.8,
+    1045.5,
+    273.2
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "05/23/1963",
+   "valueRect": [
+    1234.3,
+    251.1,
+    1349.5,
+    269.5
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "16.4",
+   "valueRect": [
+    642.9,
+    303.2,
+    688.1,
+    319.7
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "08/02/1973",
+   "valueRect": [
+    930.9,
+    297.8,
+    1046.1,
+    316.2
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "11/21/1950",
+   "valueRect": [
+    1234.8,
+    294.1,
+    1348.0,
+    312.5
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "10.9",
+   "valueRect": [
+    643.4,
+    346.2,
+    688.6,
+    362.7
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "10/22/1966",
+   "valueRect": [
+    931.4,
+    340.8,
+    1046.6,
+    359.2
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "09/15/1944",
+   "valueRect": [
+    1235.4,
+    337.1,
+    1350.6,
+    355.5
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "38.1",
+   "valueRect": [
+    643.9,
+    389.2,
+    689.1,
+    405.7
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "10/02/1980",
+   "valueRect": [
+    931.9,
+    383.8,
+    1047.1,
+    402.2
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "07/09/1956",
+   "valueRect": [
+    1235.9,
+    380.1,
+    1351.1,
+    398.5
+   ]
+  }
+ ]
+}

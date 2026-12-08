@@ -1,0 +1,43 @@
+{
+ "document": "v3-142",
+ "family": "v3-sidebar",
+ "degradation": "rot270",
+ "rotation": 270,
+ "seed": 23142,
+ "width": 536,
+ "height": 1180,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Date First Employed",
+   "value": "06/09/1978",
+   "valueRect": [
+    161,
+    186,
+    178,
+    330
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "03/24/1947",
+   "valueRect": [
+    253,
+    186,
+    270,
+    330
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "10.7",
+   "valueRect": [
+    346,
+    272,
+    362,
+    330
+   ]
+  }
+ ]
+}

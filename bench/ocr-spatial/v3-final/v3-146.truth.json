@@ -1,0 +1,163 @@
+{
+ "document": "v3-146",
+ "family": "v3-empty-cells",
+ "degradation": "lowres",
+ "rotation": 0,
+ "seed": 23146,
+ "width": 739,
+ "height": 314,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Total Service",
+   "value": "2.10",
+   "valueRect": [
+    226.8,
+    105.0,
+    252.6,
+    114.0
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "05/20/2013",
+   "valueRect": [
+    468.6,
+    104.4,
+    534.6,
+    114.0
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "04/19/1986",
+   "valueRect": [
+    624.0,
+    104.4,
+    690.0,
+    114.0
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "18.30",
+   "valueRect": [
+    226.8,
+    131.4,
+    259.8,
+    140.4
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "05/06/2002",
+   "valueRect": [
+    468.6,
+    130.8,
+    534.6,
+    140.4
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "02/18/1972",
+   "valueRect": [
+    624.0,
+    130.8,
+    690.0,
+    140.4
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "01/25/1980",
+   "valueRect": [
+    624.0,
+    157.2,
+    690.0,
+    166.8
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "39.00",
+   "valueRect": [
+    226.8,
+    184.2,
+    259.8,
+    193.2
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "10/11/2019",
+   "valueRect": [
+    468.6,
+    183.6,
+    533.4,
+    193.2
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "6.40",
+   "valueRect": [
+    226.8,
+    210.6,
+    252.6,
+    219.6
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "01/22/1987",
+   "valueRect": [
+    468.6,
+    210.0,
+    534.6,
+    219.6
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "06/20/1966",
+   "valueRect": [
+    624.0,
+    210.0,
+    690.0,
+    219.6
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "07/17/2017",
+   "valueRect": [
+    468.6,
+    236.4,
+    534.6,
+    246.0
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "03/16/1964",
+   "valueRect": [
+    468.6,
+    262.8,
+    534.6,
+    272.4
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "12/11/1942",
+   "valueRect": [
+    624.0,
+    262.8,
+    688.8,
+    272.4
+   ]
+  }
+ ]
+}

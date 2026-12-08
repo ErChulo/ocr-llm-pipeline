@@ -1,0 +1,69 @@
+{
+ "document": "v3-020",
+ "family": "v3-multicolumn-form",
+ "degradation": "lowres",
+ "rotation": 0,
+ "seed": 23020,
+ "width": 771,
+ "height": 307,
+ "subset": "supported",
+ "associations": [
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "11/25/1969",
+   "valueRect": [
+    50.4,
+    114.6,
+    123.6,
+    125.4
+   ],
+   "labelRect": [
+    40.8,
+    87.0,
+    66.6,
+    95.4
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 0,
+   "value": "14.0",
+   "valueRect": [
+    285.6,
+    114.6,
+    313.8,
+    125.4
+   ],
+   "labelRect": [
+    276.0,
+    86.4,
+    364.8,
+    95.4
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "10/24/2001",
+   "valueRect": [
+    520.8,
+    251.4,
+    594.6,
+    262.2
+   ],
+   "labelRect": [
+    511.2,
+    223.2,
+    575.4,
+    232.2
+   ],
+   "critical": true
+  }
+ ]
+}

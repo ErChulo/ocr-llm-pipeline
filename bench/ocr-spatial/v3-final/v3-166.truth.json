@@ -1,0 +1,43 @@
+{
+ "document": "v3-166",
+ "family": "v3-demographic-record",
+ "degradation": "skew-",
+ "rotation": 0,
+ "seed": 23166,
+ "width": 1350,
+ "height": 414,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Years of Service",
+   "value": "13.90",
+   "valueRect": [
+    373.6,
+    129.1,
+    439.9,
+    144.8
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "04/18/1985",
+   "valueRect": [
+    370.3,
+    251.1,
+    502.7,
+    270.5
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "07/18/2013",
+   "valueRect": [
+    368.7,
+    313.0,
+    501.1,
+    332.5
+   ]
+  }
+ ]
+}

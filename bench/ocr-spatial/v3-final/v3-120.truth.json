@@ -1,0 +1,349 @@
+{
+ "document": "v3-120",
+ "family": "v3-history-statement",
+ "degradation": "skew+",
+ "rotation": 0,
+ "seed": 23120,
+ "width": 886,
+ "height": 596,
+ "subset": "supported",
+ "associations": [
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 0,
+   "value": "03/17/1941",
+   "valueRect": [
+    355.9,
+    329.5,
+    461.2,
+    347.3
+   ],
+   "labelRect": [
+    354.7,
+    285.1,
+    402.0,
+    300.3
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 0,
+   "value": "06/24/1963",
+   "valueRect": [
+    511.8,
+    325.5,
+    617.2,
+    343.2
+   ],
+   "labelRect": [
+    510.6,
+    278.1,
+    628.9,
+    296.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 0,
+   "value": "35.1",
+   "valueRect": [
+    664.8,
+    324.1,
+    706.1,
+    339.2
+   ],
+   "labelRect": [
+    663.5,
+    272.9,
+    829.9,
+    292.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 1,
+   "value": "04/20/1968",
+   "valueRect": [
+    356.9,
+    368.5,
+    462.2,
+    386.3
+   ],
+   "labelRect": [
+    354.7,
+    285.1,
+    402.0,
+    300.3
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 1,
+   "value": "05/03/1990",
+   "valueRect": [
+    512.8,
+    364.4,
+    618.2,
+    382.2
+   ],
+   "labelRect": [
+    510.6,
+    278.1,
+    628.9,
+    296.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 1,
+   "value": "35.4",
+   "valueRect": [
+    665.8,
+    363.1,
+    707.2,
+    378.2
+   ],
+   "labelRect": [
+    663.5,
+    272.9,
+    829.9,
+    292.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 2,
+   "value": "10/09/1968",
+   "valueRect": [
+    357.9,
+    407.5,
+    463.3,
+    425.3
+   ],
+   "labelRect": [
+    354.7,
+    285.1,
+    402.0,
+    300.3
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 2,
+   "value": "10/10/1996",
+   "valueRect": [
+    513.9,
+    403.4,
+    619.2,
+    421.2
+   ],
+   "labelRect": [
+    510.6,
+    278.1,
+    628.9,
+    296.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 2,
+   "value": "4.5",
+   "valueRect": [
+    666.8,
+    402.4,
+    696.2,
+    417.2
+   ],
+   "labelRect": [
+    663.5,
+    272.9,
+    829.9,
+    292.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 3,
+   "value": "01/28/1953",
+   "valueRect": [
+    358.9,
+    446.5,
+    464.3,
+    464.2
+   ],
+   "labelRect": [
+    354.7,
+    285.1,
+    402.0,
+    300.3
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 3,
+   "value": "06/16/1985",
+   "valueRect": [
+    514.9,
+    442.4,
+    620.2,
+    460.2
+   ],
+   "labelRect": [
+    510.6,
+    278.1,
+    628.9,
+    296.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 3,
+   "value": null,
+   "valueRect": null,
+   "labelRect": [
+    663.5,
+    272.9,
+    829.9,
+    292.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 4,
+   "value": "06/02/1975",
+   "valueRect": [
+    360.0,
+    485.5,
+    465.3,
+    503.2
+   ],
+   "labelRect": [
+    354.7,
+    285.1,
+    402.0,
+    300.3
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 4,
+   "value": "04/19/2007",
+   "valueRect": [
+    515.9,
+    481.4,
+    621.3,
+    499.2
+   ],
+   "labelRect": [
+    510.6,
+    278.1,
+    628.9,
+    296.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 4,
+   "value": "38.3",
+   "valueRect": [
+    668.9,
+    480.1,
+    710.2,
+    495.1
+   ],
+   "labelRect": [
+    663.5,
+    272.9,
+    829.9,
+    292.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "date_of_birth",
+   "section": null,
+   "ordinal": 5,
+   "value": "07/06/1950",
+   "valueRect": [
+    361.0,
+    524.5,
+    466.3,
+    542.2
+   ],
+   "labelRect": [
+    354.7,
+    285.1,
+    402.0,
+    300.3
+   ],
+   "critical": true
+  },
+  {
+   "field": "hire_date",
+   "section": null,
+   "ordinal": 5,
+   "value": "01/07/1983",
+   "valueRect": [
+    516.9,
+    520.4,
+    622.3,
+    538.1
+   ],
+   "labelRect": [
+    510.6,
+    278.1,
+    628.9,
+    296.2
+   ],
+   "critical": true
+  },
+  {
+   "field": "service_years",
+   "section": null,
+   "ordinal": 5,
+   "value": "23.5",
+   "valueRect": [
+    669.9,
+    519.1,
+    711.2,
+    534.1
+   ],
+   "labelRect": [
+    663.5,
+    272.9,
+    829.9,
+    292.2
+   ],
+   "critical": true
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "document": "v3-156",
+ "family": "v3-other-persons",
+ "degradation": "skew+",
+ "rotation": 0,
+ "seed": 23156,
+ "width": 940,
+ "height": 872,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Participant Birth Date",
+   "value": "12/27/1963",
+   "valueRect": [
+    584.3,
+    368.2,
+    689.7,
+    386.0
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "07/02/1985",
+   "valueRect": [
+    585.4,
+    408.2,
+    690.7,
+    426.0
+   ]
+  },
+  {
+   "label": "Benefit Service",
+   "value": "24.30",
+   "valueRect": [
+    586.4,
+    449.6,
+    638.8,
+    466.0
+   ]
+  }
+ ]
+}

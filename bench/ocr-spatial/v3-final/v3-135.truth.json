@@ -1,0 +1,43 @@
+{
+ "document": "v3-135",
+ "family": "v3-statement",
+ "degradation": "clean",
+ "rotation": 0,
+ "seed": 23135,
+ "width": 930,
+ "height": 702,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Birth Date",
+   "value": "06/25/1976",
+   "valueRect": [
+    505,
+    207,
+    633,
+    225
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "10/11/2005",
+   "valueRect": [
+    505,
+    254,
+    632,
+    272
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "6.40",
+   "valueRect": [
+    505,
+    348,
+    554,
+    366
+   ]
+  }
+ ]
+}

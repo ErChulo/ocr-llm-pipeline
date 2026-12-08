@@ -19,8 +19,9 @@ TIME GATE: DROPPED (user, 2026-12-08): 5 exact lost, no measurable time saved. P
 KNOWN LIMIT: import costs up to about 9 extra full-page OCR passes on some pages.
 User chose A: supported labels for v3, unseen wording abstains. Label draft stays in private/ (never committed).
 Label rule: dictionary row is Input, ordinary English, used on a public PBGC or IRS form. No internal codes. Ambiguous name: ask.
-dev5 STALE (old decoder; unseen wording, run once): spatial 1656/2014, critical 857/1161, wrong association 0/2014.
 Held-out pools: tools/ocrbench/heldout/ (439af0f). Never read acceptance-v3.json when tuning.
 v3 labels (user): Date of Birth, DOB, Date of Hire, Credited Service. All other fields excluded.
-To confirm: mappings in src/ocrLabels.ts. Audit 2db076f: report accepted rate separately.
 Next: author bench/ocr-spatial/v3-final (seeds 13000+), freeze, run once in CI. Order: G1 -> G2 -> G3 -> office tiers -> docs -> verifier -> RC decision. Ask before any dependency.
+v3-final FROZEN. Run once. Do not read. Do not tune. 135 supported docs (1432 targets) + 45 unseen; seeds 23000-23179 (13000-16099 already used).
+manifest sha256 cac8c5cba388bcaddbe5fdc9819d43edf89e658582671a1432a364c24c371de6
+B: T0 import n=20 median/max 18.3/113 s; scanned-PDF cancel 0.81-1.33 s (n=3, tmp/pdf-cancel.log); T1 NOT TESTED.

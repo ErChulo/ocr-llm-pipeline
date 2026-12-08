@@ -1,0 +1,43 @@
+{
+ "document": "v3-167",
+ "family": "v3-multicolumn-form",
+ "degradation": "rot90",
+ "rotation": 90,
+ "seed": 23167,
+ "width": 626,
+ "height": 1286,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Total Service",
+   "value": "24.4",
+   "valueRect": [
+    417,
+    868,
+    435,
+    916
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "02/10/1976",
+   "valueRect": [
+    303,
+    84,
+    321,
+    207
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "04/11/1995",
+   "valueRect": [
+    303,
+    868,
+    321,
+    990
+   ]
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "document": "v3-176",
+ "family": "v3-empty-cells",
+ "degradation": "rot90",
+ "rotation": 90,
+ "seed": 23176,
+ "width": 568,
+ "height": 1128,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Birth Date",
+   "value": "04/13/1950",
+   "valueRect": [
+    378,
+    768,
+    394,
+    878
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "38.2",
+   "valueRect": [
+    378,
+    924,
+    393,
+    967
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "10/12/2002",
+   "valueRect": [
+    290,
+    141,
+    306,
+    251
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "18.2",
+   "valueRect": [
+    290,
+    924,
+    305,
+    967
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "06/19/2003",
+   "valueRect": [
+    246,
+    141,
+    262,
+    251
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "05/06/1976",
+   "valueRect": [
+    246,
+    768,
+    262,
+    878
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "24.6",
+   "valueRect": [
+    246,
+    924,
+    261,
+    967
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "02/14/1979",
+   "valueRect": [
+    202,
+    768,
+    218,
+    878
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "18.6",
+   "valueRect": [
+    202,
+    924,
+    217,
+    967
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "01/23/1986",
+   "valueRect": [
+    158,
+    141,
+    174,
+    251
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "27.5",
+   "valueRect": [
+    158,
+    924,
+    173,
+    967
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "09/18/1997",
+   "valueRect": [
+    114,
+    141,
+    130,
+    251
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "07/14/1963",
+   "valueRect": [
+    114,
+    768,
+    130,
+    878
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "7.4",
+   "valueRect": [
+    114,
+    924,
+    129,
+    955
+   ]
+  },
+  {
+   "label": "Date Hired",
+   "value": "09/04/1962",
+   "valueRect": [
+    70,
+    141,
+    86,
+    251
+   ]
+  },
+  {
+   "label": "Birth Date",
+   "value": "06/20/1941",
+   "valueRect": [
+    70,
+    768,
+    86,
+    878
+   ]
+  }
+ ]
+}

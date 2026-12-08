@@ -1,0 +1,43 @@
+{
+ "document": "v3-168",
+ "family": "v3-label-above",
+ "degradation": "rot180",
+ "rotation": 180,
+ "seed": 23168,
+ "width": 940,
+ "height": 819,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Born On",
+   "value": "07/24/1956",
+   "valueRect": [
+    711,
+    602,
+    856,
+    623
+   ]
+  },
+  {
+   "label": "Benefit Service",
+   "value": "11.50",
+   "valueRect": [
+    786,
+    290,
+    856,
+    310
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "04/03/1983",
+   "valueRect": [
+    295,
+    212,
+    440,
+    233
+   ]
+  }
+ ]
+}

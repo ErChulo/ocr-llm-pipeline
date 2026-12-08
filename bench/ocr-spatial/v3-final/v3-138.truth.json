@@ -1,0 +1,43 @@
+{
+ "document": "v3-138",
+ "family": "v3-label-above",
+ "degradation": "skew+",
+ "rotation": 0,
+ "seed": 23138,
+ "width": 940,
+ "height": 897,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Date Hired",
+   "value": "06/15/1976",
+   "valueRect": [
+    85.7,
+    514.3,
+    231.2,
+    539.1
+   ]
+  },
+  {
+   "label": "Years of Service",
+   "value": "19.40",
+   "valueRect": [
+    507.7,
+    740.2,
+    581.2,
+    762.1
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "12/19/1947",
+   "valueRect": [
+    93.9,
+    826.2,
+    239.4,
+    851.0
+   ]
+  }
+ ]
+}

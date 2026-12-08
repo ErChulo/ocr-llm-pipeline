@@ -1,0 +1,243 @@
+{
+ "document": "v3-177",
+ "family": "v3-right-aligned-table",
+ "degradation": "rot180",
+ "rotation": 180,
+ "seed": 23177,
+ "width": 1207,
+ "height": 564,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Hire Date",
+   "value": "05/03/1998",
+   "valueRect": [
+    721,
+    371,
+    830,
+    387
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "34.50",
+   "valueRect": [
+    533,
+    371,
+    587,
+    387
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "06/17/1975",
+   "valueRect": [
+    384,
+    371,
+    493,
+    387
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "04/04/2007",
+   "valueRect": [
+    721,
+    326,
+    830,
+    342
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "33.10",
+   "valueRect": [
+    533,
+    326,
+    587,
+    342
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "05/15/1981",
+   "valueRect": [
+    384,
+    326,
+    493,
+    342
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "05/16/2016",
+   "valueRect": [
+    721,
+    281,
+    830,
+    297
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "29.50",
+   "valueRect": [
+    533,
+    281,
+    587,
+    297
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "03/18/1983",
+   "valueRect": [
+    384,
+    281,
+    493,
+    297
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "11/22/1974",
+   "valueRect": [
+    721,
+    236,
+    829,
+    252
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "32.70",
+   "valueRect": [
+    533,
+    236,
+    587,
+    252
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "06/14/1946",
+   "valueRect": [
+    384,
+    236,
+    493,
+    252
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "04/13/2013",
+   "valueRect": [
+    721,
+    191,
+    830,
+    207
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "21.80",
+   "valueRect": [
+    533,
+    191,
+    587,
+    207
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "11/07/1984",
+   "valueRect": [
+    384,
+    191,
+    492,
+    207
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "03/11/1995",
+   "valueRect": [
+    721,
+    146,
+    829,
+    162
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "5.80",
+   "valueRect": [
+    533,
+    146,
+    575,
+    162
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "04/13/1966",
+   "valueRect": [
+    384,
+    146,
+    493,
+    162
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "05/27/1970",
+   "valueRect": [
+    721,
+    101,
+    830,
+    117
+   ]
+  },
+  {
+   "label": "Total Service",
+   "value": "19.90",
+   "valueRect": [
+    533,
+    101,
+    587,
+    117
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "11/06/1945",
+   "valueRect": [
+    384,
+    101,
+    492,
+    117
+   ]
+  },
+  {
+   "label": "Hire Date",
+   "value": "01/26/1980",
+   "valueRect": [
+    721,
+    56,
+    830,
+    72
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "01/16/1953",
+   "valueRect": [
+    384,
+    56,
+    493,
+    72
+   ]
+  }
+ ]
+}

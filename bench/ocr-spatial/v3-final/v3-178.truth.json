@@ -1,0 +1,163 @@
+{
+ "document": "v3-178",
+ "family": "v3-history-statement",
+ "degradation": "rot270",
+ "rotation": 270,
+ "seed": 23178,
+ "width": 557,
+ "height": 999,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Born On",
+   "value": "04/23/1988",
+   "valueRect": [
+    330,
+    761,
+    345,
+    866
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "1.6",
+   "valueRect": [
+    331,
+    696,
+    345,
+    725
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "04/06/2015",
+   "valueRect": [
+    330,
+    154,
+    345,
+    259
+   ]
+  },
+  {
+   "label": "Born On",
+   "value": "09/15/1980",
+   "valueRect": [
+    369,
+    761,
+    384,
+    866
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "6.8",
+   "valueRect": [
+    370,
+    696,
+    384,
+    725
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "03/01/2011",
+   "valueRect": [
+    369,
+    156,
+    384,
+    259
+   ]
+  },
+  {
+   "label": "Born On",
+   "value": "04/10/1954",
+   "valueRect": [
+    408,
+    761,
+    423,
+    866
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "22.5",
+   "valueRect": [
+    409,
+    684,
+    423,
+    725
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "02/05/1985",
+   "valueRect": [
+    408,
+    154,
+    423,
+    259
+   ]
+  },
+  {
+   "label": "Born On",
+   "value": "01/13/1957",
+   "valueRect": [
+    447,
+    761,
+    462,
+    866
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "20.6",
+   "valueRect": [
+    448,
+    684,
+    462,
+    725
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "09/05/1978",
+   "valueRect": [
+    447,
+    154,
+    462,
+    259
+   ]
+  },
+  {
+   "label": "Born On",
+   "value": "12/02/1958",
+   "valueRect": [
+    486,
+    761,
+    501,
+    866
+   ]
+  },
+  {
+   "label": "Pensionable Service",
+   "value": "25.0",
+   "valueRect": [
+    487,
+    684,
+    501,
+    725
+   ]
+  },
+  {
+   "label": "Date First Employed",
+   "value": "08/11/1991",
+   "valueRect": [
+    486,
+    156,
+    501,
+    259
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "document": "v3-140",
+ "family": "v3-adjacent-numbers",
+ "degradation": "rot90",
+ "rotation": 90,
+ "seed": 23140,
+ "width": 312,
+ "height": 1250,
+ "subset": "unseen",
+ "associations": [],
+ "unseen": [
+  {
+   "label": "Date Hired",
+   "value": "09/25/1963",
+   "valueRect": [
+    164,
+    160,
+    181,
+    275
+   ]
+  },
+  {
+   "label": "Birthdate",
+   "value": "01/10/1943",
+   "valueRect": [
+    164,
+    700,
+    181,
+    815
+   ]
+  },
+  {
+   "label": "Benefit Service",
+   "value": "30.6",
+   "valueRect": [
+    112,
+    495,
+    128,
+    540
+   ]
+  }
+ ]
+}
