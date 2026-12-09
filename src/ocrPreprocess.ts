@@ -88,8 +88,10 @@ export function enhance(input:Gray,window=41,bias=14):Gray{
   }
   return removeSpecks({width:w,height:h,gray:out});
 }
+/** A pixel of an enhanced raster below this value is ink. */
+export const INK_BELOW=140;
 /** Remove dark connected components of at most `maxArea` pixels (isolated speckle). */
-export function removeSpecks({width:w,height:h,gray}:Gray,maxArea=9,darkBelow=140):Gray{
+export function removeSpecks({width:w,height:h,gray}:Gray,maxArea=9,darkBelow=INK_BELOW):Gray{
   const out=new Uint8ClampedArray(gray),seen=new Uint8Array(w*h),stack:number[]=[];
   for(let i=0;i<w*h;i++){
     if(seen[i]||gray[i]>=darkBelow)continue;

@@ -5,7 +5,7 @@
  * Results are an unverified intermediate. They never edit OCR text or evidence.
  */
 import {zlibSync} from 'fflate';
-import {PENSION_FIELDS,REQUEST_ALIASES,labelKey} from './ocrAssociate.ts';
+import {PENSION_FIELDS,REQUEST_ALIASES,labelKey,type Association} from './ocrAssociate.ts';
 import {recognizeAssociations,type GrayRaster,type ImageOps,type RecognizeResult} from './ocrRecognize.ts';
 import {rotateQuarter,scaleBilinear,enhance} from './ocrPreprocess.ts';
 import {measuredTesseractWords} from './ocrWords.ts';
@@ -57,6 +57,29 @@ export function notFoundRows(result:SpatialAssociations):{label:string;section:s
     for(const ordinal of Array.from({length:Math.max(...rows)+1},(_,i)=>i))
       for(const [field,label] of fields)
         if(!inSection.some(a=>a.field===field&&a.ordinal===ordinal))out.push({label,section,ordinal});
+  }
+  return out;
+}
+/**
+ * Lost rows: a gap between two detected rows of more than 1.5 times the median row pitch.
+ * `after` is the ordinal of the row before the gap. Needs three rows to know a pitch.
+ */
+export function lostRows(result:{turn:number|null;associations:readonly Association[]}):{section:string|null;after:number;count:number}[]{
+  const alongY=result.turn!==90&&result.turn!==270;
+  const out:{section:string|null;after:number;count:number}[]=[];
+  const cells=result.associations.filter(a=>a.relation==='table-cell');
+  for(const section of new Set(cells.map(a=>a.section))){
+    const rows=new Map<number,number[]>();
+    for(const a of cells.filter(c=>c.section===section)){
+      const b=a.valueBox,c=alongY?(b.y0+b.y1)/2:(b.x0+b.x1)/2;
+      (rows.get(a.ordinal)??rows.set(a.ordinal,[]).get(a.ordinal)!).push(c);
+    }
+    const ordered=[...rows.entries()].sort((x,y)=>x[0]-y[0])
+      .map(([ordinal,cs])=>({ordinal,c:cs.reduce((s,v)=>s+v,0)/cs.length}));
+    if(ordered.length<3)continue;
+    const gaps=ordered.slice(1).map((r,i)=>Math.abs(r.c-ordered[i].c));
+    const pitch=[...gaps].sort((x,y)=>x-y)[Math.floor(gaps.length/2)];
+    gaps.forEach((g,i)=>{if(g>pitch*1.5)out.push({section,after:ordered[i].ordinal,count:Math.max(1,Math.round(g/pitch)-1)});});
   }
   return out;
 }

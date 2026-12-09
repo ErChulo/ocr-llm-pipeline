@@ -9,6 +9,7 @@ import {associateLabelValues,aliasField,MIN_DIGIT_CONFIDENCE,type Association,ty
 import {reorientedBoxToOriginalPixels,type RasterQuarterTurn} from './ocrGeometryRotation.ts';
 import type {MeasuredOcrWord,MeasuredRasterBox} from './ocrSpatial.ts';
 import {removeRules,darken,addMargin} from './ocrPreprocess.ts';
+import {findUnreadInk,type UnreadInk} from './ocrUnreadInk.ts';
 
 export type GrayRaster={width:number;height:number;gray:Uint8ClampedArray};
 export type ImageOps={
@@ -30,6 +31,8 @@ export type RecognizeResult={
   enhanced?:boolean;
   associations:Association[];
   passes:PassSummary[];
+  /** Table-column ink that no OCR word covers (a lost row). Absent when not measured. */
+  unreadInk?:UnreadInk[];
 };
 export const MIN_ASSOCIATIONS=3;
 /** Mean OCR confidence below this triggers an enhanced re-read. */
@@ -38,7 +41,7 @@ export const WEAK_CONFIDENCE=88;
 export const MIN_WORD_HEIGHT_PX=16;
 /** Pages whose long edge is below this are also read at 2x (about 120 dpi on letter paper). */
 export const MIN_LONG_EDGE_PX=1000;
-type Pass=PassSummary&{associations:Association[]};
+type Pass=PassSummary&{associations:Association[];boxes:MeasuredRasterBox[]};
 /** Words below this confidence are candidates for a close-up label re-read. */
 const UNREAD_CONFIDENCE=30;
 /** Both close-up reads must reach this confidence. */
@@ -194,11 +197,12 @@ export async function recognizeAssociations(args:{
       valueBox:backToOriginal(a.valueBox,scale,ow,oh,turn),
       labelBox:backToOriginal(a.labelBox,scale,ow,oh,turn)}));
     return {turn,scale,enhanced:enh,count:res.associations.length,confidence:data.confidence??0,
-      medianWordHeight:median(words.map(x=>x.bbox.y1-x.bbox.y0)),associations};
+      medianWordHeight:median(words.map(x=>x.bbox.y1-x.bbox.y0)),associations,
+      boxes:words.map(x=>backToOriginal(x.bbox,scale,ow,oh,turn))};
   };
   const better=(a:Pass,b:Pass)=>a.count!==b.count?a.count>b.count:a.confidence>b.confidence;
   const passes:Pass[]=[await run(0,1)];
-  const summary=()=>passes.map(({associations:_a,...s})=>s);
+  const summary=()=>passes.map(({associations:_a,boxes:_b,...s})=>s);
   const upright=passes[0];
   // Resolution normalization: small measured text is re-read at 2x.
   const smallText=(p:Pass)=>p.medianWordHeight>0&&p.medianWordHeight<MIN_WORD_HEIGHT_PX;
@@ -209,13 +213,16 @@ export async function recognizeAssociations(args:{
     passes.push(await run(0,(smallPage||smallText(upright))?2:1,true));
   }
   let best=passes.reduce((a,b)=>better(b,a)?b:a);
-  const accept=async(p:Pass,reason:string):Promise<RecognizeResult>=>({
-    status:p.associations.length?'associations':'abstain',
-    reason:p.associations.length?reason:'no-requested-label-value',
-    turn:p.turn,scale:p.scale,enhanced:p.enhanced,
-    associations:imageOps&&raster?
-      flagLowConfidence(await rereadValues(p.associations,raster,p.turn,imageOps,worker,config,measuredTesseractWords)):p.associations,
-    passes:summary()});
+  const accept=async(p:Pass,reason:string):Promise<RecognizeResult>=>{
+    const associations=imageOps&&raster?
+      flagLowConfidence(await rereadValues(p.associations,raster,p.turn,imageOps,worker,config,measuredTesseractWords)):p.associations;
+    return {
+      status:p.associations.length?'associations':'abstain',
+      reason:p.associations.length?reason:'no-requested-label-value',
+      turn:p.turn,scale:p.scale,enhanced:p.enhanced,associations,
+      unreadInk:imageOps&&raster?findUnreadInk({ink:imageOps.enhance(raster),boxes:p.boxes,associations,turn:p.turn}):undefined,
+      passes:summary()};
+  };
   if(best.count>=MIN_ASSOCIATIONS)return accept(best,'upright-measured');
   if(!args.orient||!imageOps)return abstain('weak-without-orientation-pass',summary());
   for(const turn of [90,180,270] as RasterQuarterTurn[]){
