@@ -6,13 +6,15 @@ PROMOTE only if exact >= 1384, new wrong = 0, accepted-wrong <= 3, dev1-5 loss <
 |---|---|---|
 | A0 current | done | v3 1350/1432; aw 3; dev1-5 baseline |
 | A1 page PSM 11 | done, NOT PROMOTED | v3 1339/1432 (-11); closed 54, lost 65; wrong 15; aw 1; dev1-5 lost 118/203/196/155/207 (8-10%); box changed 394 docs; spatial 1386 vs 1390; s/page med/max 2.86/34.3 vs 3.38/104.7. Logs tmp/bakeoff/A1-score.log |
-| A2 PP-OCRv5 page | NOT TESTED | BLOCKED: `npm i paddleocr onnxruntime-web` in tmp/bakeoff denied by auto-mode check |
-| A3 PP-OCRv5 re-read | NOT TESTED | same block |
-Step 7 CSP feasibility: NOT TESTED (no promoted arm). Licence list: NOT TESTED (no install). Model sha256: none downloaded.
+| A2 PP-OCRv5 page | NOT TESTED (instrument FAIL) | Adapter box agreement IoU>=0.5 with truth = 293/1432 = 20.5% (<90%): adapter invalid, 640 run NOT done. Cause: DB unclip 1.5 makes boxes ~2x taller than cells; text reads correct. Diagnostic only (not a result): unclip 1.0 gives 1051/1432 = 73.4%, still <90%. Logs tmp/bakeoff/instr*.json |
+| A3 PP-OCRv5 re-read | done, NOT PROMOTED | v3 1305/1432 (-45); closed 0, lost 45; wrong 4; aw 7; flagged-correct 218 vs 243, flagged-wrong 82 vs 41; dev1-5 8473 vs 8540 of 9136 (-0.78%); s/page med/max 3.96/103.78 vs 3.38/104.68; model 16534782 B. Failure map v3 A0->A3: missed 38/38, dropped decimal 17/38, digit 8/19, other 19/32. Log tmp/bakeoff/A3-score.log |
+Step 7 CSP: NOT TESTED (no promoted arm). Licences: paddleocr@1.2.1 MIT (github x3zvawq/paddleocr.js, npm only used for install; models loaded via onnxruntime-web directly); onnxruntime-web@1.23.2 MIT (github microsoft/onnxruntime); PP-OCRv5 mobile det/rec ONNX Apache-2.0 (huggingface.co/PaddlePaddle/PP-OCRv5_mobile_{det,rec}_onnx). npm test 479/479 (tmp/bakeoff/npm-test-b.log). Model sha256: none downloaded.
 A1 note: PSM set with setParameters (page read only, reset to 3). Scratch variant tmp/bakeoff/recognizeX.ts; repo src unchanged.
 S1b step 0 (2026-12-09): STOPPED. tmp/bakeoff has no package.json and no node_modules. Owner install not done. A2, A3 NOT TESTED. Repo package.json and lockfile unchanged.
 S1b part 2 (2026-12-09): G1 bake-off part 2. Now: A3, then A2. Step 0 OK: install log shows paddleocr@1.2.1, onnxruntime-web@1.23.2; repo package.json+lock unchanged; tmp.json = 0 bytes (untracked, kept).
 S1b step 1 (2026-12-09): STOPPED. Official HF repos PaddlePaddle/{PP-OCRv5_mobile_det,PP-OCRv5_mobile_rec,en_PP-OCRv5_mobile_rec} hold Paddle format only (inference.json, .pdiparams, .yml). No official ONNX. Nothing downloaded. A2, A3 NOT TESTED. Needs owner decision: paddle2onnx (new tool) or non-official ONNX source.
+S1b models (2026-12-09, owner pointed to official _onnx repos): HF PaddlePaddle/PP-OCRv5_mobile_det_onnx and _rec_onnx (Apache-2.0). Files: inference.onnx, inference.yml (dict inside rec yml). Recognizer = multilingual PP-OCRv5 mobile (includes English). sha256/bytes: det.onnx a4319856..6e61d 4826518; rec.onnx da72dc72..50092 16534782; det.yml 98069072.. 903; rec.yml 5dfeb277.. 148345. Files in tmp/bakeoff/models.
+A3 fairness: CTC decode masked to 0123456789./,$ only (matches Tesseract re-read whitelist).
 Prev next: owner runs the install block in PROMPT_S1B_BAKEOFF.md, then /clear and rerun the prompt.
 | Gate | Baseline | Now | Threshold | Status | Evidence |
 |---|---|---|---|---|---|
