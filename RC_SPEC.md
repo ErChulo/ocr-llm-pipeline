@@ -122,6 +122,11 @@ Terms (fixed in every report):
 * accepted-wrong: wrong value, no flag.
 * new wrong: correct in A0, accepted-wrong now.
 
+Flag rule (Owner decision, 2026-12-09, post hoc, after the S2 result):
+* Flag cut = 90. This is the existing re-read trigger. No new constant.
+* Flag ceiling = 30% of values (was 25%).
+* The decision came after the result was known. It is development data only. It is not a G1 claim.
+
 Report raw and integrated results separately.
 
 4. Gate G2 — Actual Qwen extraction
