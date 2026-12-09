@@ -127,6 +127,12 @@ Flag rule (Owner decision, 2026-12-09, post hoc, after the S2 result):
 * Flag ceiling = 30% of values (was 25%).
 * The decision came after the result was known. It is development data only. It is not a G1 claim.
 
+Measured, r10 (dev data v3 1432 items + dev1-5, no G1 claim):
+* D1 (rule U on digit-pattern words only): U fired in 5 docs and covered all 15 missing unflagged. False U in 2 docs (v3-019, v3-023). Revert rule hit. D1 REVERTED.
+* D2 (row ordinals from vertical pitch): v3-085 #16 and #17 unchanged, still accepted-wrong. Kept. Combined D2-only code not re-measured (one round only).
+* Run D1+D2: exact 1350/1432, missing 38, accepted-wrong 2, new wrong 0, flagged 371/1432 = 25.9%, dev1-5 delta 0.00%.
+* Known G1 risk: 15 missing values stay unflagged in the shipped code (v3-084 row 6; v3-102 rows 3-7). Accepted-wrong = 2 (v3-085 #16, #17). Threshold is not weakened. G1 critical fields: FAIL (dev).
+
 Report raw and integrated results separately.
 
 4. Gate G2 — Actual Qwen extraction

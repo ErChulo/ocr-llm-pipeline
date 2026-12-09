@@ -1,11 +1,10 @@
 # STATE (update before every stop; max 30 lines)
 Branch `recovery/rc2`. Date 2026-12-09. Baseline main `003306e`. Repo PUBLIC; private/ never committed.
-G1 r9 DONE, STOPPED (missing unflagged 15>0). DEV data only. Logs tmp/g1r9 (report.log). Needs owner decision.
-r9 v3 (1432 items): exact 1350 (=r8), missing 38, flagged 371=25.9%, aw 2 (v3-085 #16,#17), new wrong 0, dev1-5 8540->8540 (0.00%), boxes changed 0/640. npm test 488/488.
-r9 aw cause: v3-085 row at y370 (truth row 4) gets ordinal 5. Line y349 holds noise '5'(conf 96, unknown col) + '13.10' fragment, split off by skew from the row line y360. `filled` branch (ocrAssociate.ts ~L337) counts it as a row. Row 5 (y416) unread, so truth row 5 pairs with row 4 values, conf 96, not flagged (app and scorer agree). Not a flag/scorer mismatch. Fix not made (ordinal by pitch needed; also breaks row 6 pairing).
-r9 L restored (src/ocrAssociationRun.ts lostRows, gap>1.5x pitch): fires v3-130, v3-099, v3-085; covers 0 missing; 0 false. L kept (aw 2<=2, flagged 25.9%).
-r9 U (src/ocrUnreadInk.ts, INK_BELOW=140): fires 0 docs, covers 0/15 missing unflagged (v3-084 row 6; v3-102 rows 3-7), 0 false U. Cause: (1) ink band 15-18 px < median detected word height 27 (v3-084) / 23 (v3-102), inflated by tall noise boxes; (2) noise boxes overlap the lost rows (1-3 per band). Ink exists (445-624 px in lost cell). U inert, no revert rule hit, kept.
-Options for owner: median of box heights from digit-pattern words only; ignore boxes with conf<30 in the overlap test. Both change the stated rule.
+G1 r10 DONE, STOPPED (one round). DEV data only. Logs tmp/g1r10 (report.log, tmp/g1r10-test-final.log). No more G1 rules or constants.
+r10 D1+D2 run: exact 1350/1432, missing 38, flagged 371=25.9%, aw 2 (v3-085 #16,#17), new wrong 0, dev1-5 delta 0.00%. U fired 5 docs, covered 15/15 missing unflagged, false U 2 docs (v3-019, v3-023) -> D1 REVERTED (revert rule).
+D2 (src/ocrAssociate.ts filled branch, pitch ordinals) kept: no effect on v3-085 (#16,#17 still accepted-wrong); code alone not re-measured. npm test 488/488.
+KNOWN G1 RISK: 15 missing unflagged (v3-084 row 6; v3-102 rows 3-7) and aw 2 remain. Threshold not weakened. G1 critical fields FAIL (dev). Recorded in RC_SPEC 3.4.1.
+(r9 below, shortened)
 r8 F1 (cut 90, in code src/ocrRecognize.ts flagLowConfidence): exact 1350/1432 (=A0), missing 38, flagged 371/1432=25.9% (<=30%), aw 2 (v3-085 #16,#17; A0 3), new wrong 0, dev1-5 0.00%. Log tmp/g1r8/report.log. Truth-token fail 4/1432 (tmp/g1r8/spatial.log).
 G1 r7: Engine search closed (Tesseract.js stays). Now: metric record, accepted-wrong, row grouping. DEV data only (v3, dev1-5). No G1 claim.
 Metric (RC_SPEC 3.4.1, commit 1d9f976): truth-token spatial >=99%, accepted-wrong = 0, missing/low-conf flagged; exact reported, not gated.

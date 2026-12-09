@@ -297,6 +297,7 @@ export function associateLabelValues(args:{
     const limit=Math.min(nextHeader,nextSection);
     let ordinalByField=new Map<string,number>();
     let lastY=lines[li].yc;
+    const rowYs:number[]=[];
     for(let r=li+1;r<limit;r++){
       const line=lines[r];
       if(line.yc-lastY>lineH*6)break;
@@ -338,12 +339,19 @@ export function associateLabelValues(args:{
         const filled=headers.some((h,i)=>!h.spec&&(cells.get(i)??[]).some(w=>
           w.confidence>=ANCHOR_CONFIDENCE&&config.fields.some(f=>f.valuePattern.test(w.text))));
         if(filled){
-          lastY=line.yc;
-          for(const h of known)ordinalByField.set(ordinalName(h),(ordinalByField.get(ordinalName(h))??0)+1);
+          // Ordinals follow the vertical pitch of the rows read so far. A line closer to
+          // the last row than half a pitch is a skew fragment of it, not a row.
+          const gaps=rowYs.slice(1).map((y,i)=>y-rowYs[i]).sort((a,b)=>a-b);
+          const pitch=gaps.length?gaps[Math.floor(gaps.length/2)]:0;
+          const steps=pitch>0?Math.round((line.yc-lastY)/pitch):1;
+          if(steps>=1){
+            lastY=line.yc;rowYs.push(line.yc);
+            for(const h of known)ordinalByField.set(ordinalName(h),(ordinalByField.get(ordinalName(h))??0)+1);
+          }
         }
         continue;
       }
-      lastY=line.yc;
+      lastY=line.yc;rowYs.push(line.yc);
       headers.forEach((h,i)=>{
         if(!h.spec)return;
         const spec=h.spec;
