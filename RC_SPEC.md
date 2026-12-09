@@ -133,6 +133,13 @@ Measured, r10 (dev data v3 1432 items + dev1-5, no G1 claim):
 * Run D1+D2: exact 1350/1432, missing 38, accepted-wrong 2, new wrong 0, flagged 371/1432 = 25.9%, dev1-5 delta 0.00%.
 * Known G1 risk: 15 missing values stay unflagged in the shipped code (v3-084 row 6; v3-102 rows 3-7). Accepted-wrong = 2 (v3-085 #16, #17). Threshold is not weakened. G1 critical fields: FAIL (dev).
 
+Owner decision after the r10 result (2026-12-09):
+* D1 restored. Shipped code = r10 measured state (D1 + D2). Reproduced: tmp/g1r10b/report.log, identical to tmp/g1r10/report.log.
+* The revert rule "false U on any document" is retired. A false U costs one reviewer look. A missing unflagged value is a silent loss.
+* False U is reported as a count (r10: 2 documents, v3-019 and v3-023). Flag ceiling 30% stays.
+* G1 dev work is frozen. Known G1 risks: v3-085 accepted-wrong 2 (#16, #17); 3 header-match failures; U precision 3/5 documents.
+* Development data only. Not a G1 claim.
+
 Report raw and integrated results separately.
 
 4. Gate G2 — Actual Qwen extraction

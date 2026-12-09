@@ -41,7 +41,7 @@ export const WEAK_CONFIDENCE=88;
 export const MIN_WORD_HEIGHT_PX=16;
 /** Pages whose long edge is below this are also read at 2x (about 120 dpi on letter paper). */
 export const MIN_LONG_EDGE_PX=1000;
-type Pass=PassSummary&{associations:Association[];boxes:MeasuredRasterBox[]};
+type Pass=PassSummary&{associations:Association[];boxes:MeasuredRasterBox[];valueBoxes:MeasuredRasterBox[]};
 /** Words below this confidence are candidates for a close-up label re-read. */
 const UNREAD_CONFIDENCE=30;
 /** Both close-up reads must reach this confidence. */
@@ -198,11 +198,12 @@ export async function recognizeAssociations(args:{
       labelBox:backToOriginal(a.labelBox,scale,ow,oh,turn)}));
     return {turn,scale,enhanced:enh,count:res.associations.length,confidence:data.confidence??0,
       medianWordHeight:median(words.map(x=>x.bbox.y1-x.bbox.y0)),associations,
-      boxes:words.map(x=>backToOriginal(x.bbox,scale,ow,oh,turn))};
+      boxes:words.map(x=>backToOriginal(x.bbox,scale,ow,oh,turn)),
+      valueBoxes:words.filter(x=>/\d/.test(x.text)).map(x=>backToOriginal(x.bbox,scale,ow,oh,turn))};
   };
   const better=(a:Pass,b:Pass)=>a.count!==b.count?a.count>b.count:a.confidence>b.confidence;
   const passes:Pass[]=[await run(0,1)];
-  const summary=()=>passes.map(({associations:_a,boxes:_b,...s})=>s);
+  const summary=()=>passes.map(({associations:_a,boxes:_b,valueBoxes:_v,...s})=>s);
   const upright=passes[0];
   // Resolution normalization: small measured text is re-read at 2x.
   const smallText=(p:Pass)=>p.medianWordHeight>0&&p.medianWordHeight<MIN_WORD_HEIGHT_PX;
@@ -220,7 +221,7 @@ export async function recognizeAssociations(args:{
       status:p.associations.length?'associations':'abstain',
       reason:p.associations.length?reason:'no-requested-label-value',
       turn:p.turn,scale:p.scale,enhanced:p.enhanced,associations,
-      unreadInk:imageOps&&raster?findUnreadInk({ink:imageOps.enhance(raster),boxes:p.boxes,associations,turn:p.turn}):undefined,
+      unreadInk:imageOps&&raster?findUnreadInk({ink:imageOps.enhance(raster),boxes:p.valueBoxes,associations,turn:p.turn}):undefined,
       passes:summary()};
   };
   if(best.count>=MIN_ASSOCIATIONS)return accept(best,'upright-measured');

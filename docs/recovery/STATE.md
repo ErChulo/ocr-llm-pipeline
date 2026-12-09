@@ -1,9 +1,9 @@
 # STATE (update before every stop; max 30 lines)
 Branch `recovery/rc2`. Date 2026-12-09. Baseline main `003306e`. Repo PUBLIC; private/ never committed.
-G1 r10 DONE, STOPPED (one round). DEV data only. Logs tmp/g1r10 (report.log, tmp/g1r10-test-final.log). No more G1 rules or constants.
-r10 D1+D2 run: exact 1350/1432, missing 38, flagged 371=25.9%, aw 2 (v3-085 #16,#17), new wrong 0, dev1-5 delta 0.00%. U fired 5 docs, covered 15/15 missing unflagged, false U 2 docs (v3-019, v3-023) -> D1 REVERTED (revert rule).
-D2 (src/ocrAssociate.ts filled branch, pitch ordinals) kept: no effect on v3-085 (#16,#17 still accepted-wrong); code alone not re-measured. npm test 488/488.
-KNOWN G1 RISK: 15 missing unflagged (v3-084 row 6; v3-102 rows 3-7) and aw 2 remain. Threshold not weakened. G1 critical fields FAIL (dev). Recorded in RC_SPEC 3.4.1.
+G1 r10 DONE, G1 DEV WORK FROZEN (owner). DEV data only. Logs tmp/g1r10, tmp/g1r10b (reproduction, identical).
+r10 D1+D2 (shipped): exact 1350/1432, missing 38 (U covers 15, unflagged 0), flagged 371=25.9%, aw 2 (v3-085 #16,#17), new wrong 0, dev1-5 delta 0.00%, U fires 5 docs, false U 2 docs.
+D1 RESTORED by owner. Rule 'false U on any document' retired (false U = one look; missing unflagged = silent loss). False U is reported as a count. Ceiling 30% stays.
+KNOWN G1 RISKS: v3-085 aw 2; 3 header-match failures; U precision 3/5 docs. Threshold not weakened. G1 critical fields FAIL (dev). RC_SPEC 3.4.1. npm test 488/488.
 (r9 below, shortened)
 r8 F1 (cut 90, in code src/ocrRecognize.ts flagLowConfidence): exact 1350/1432 (=A0), missing 38, flagged 371/1432=25.9% (<=30%), aw 2 (v3-085 #16,#17; A0 3), new wrong 0, dev1-5 0.00%. Log tmp/g1r8/report.log. Truth-token fail 4/1432 (tmp/g1r8/spatial.log).
 G1 r7: Engine search closed (Tesseract.js stays). Now: metric record, accepted-wrong, row grouping. DEV data only (v3, dev1-5). No G1 claim.

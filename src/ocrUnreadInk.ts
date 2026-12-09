@@ -19,6 +19,7 @@ export function findUnreadInk(args:{ink:Gray;boxes:readonly Box[];associations:r
   const alongY=args.turn!==90&&args.turn!==270;
   const lo=(b:Box)=>alongY?b.y0:b.x0,hi=(b:Box)=>alongY?b.y1:b.x1;
   const cLo=(b:Box)=>alongY?b.x0:b.y0,cHi=(b:Box)=>alongY?b.x1:b.y1;
+  // `boxes` holds P: only words with value syntax (a digit). Noise boxes do not set the row height or hide a band.
   const bodyH=median(boxes.map(b=>hi(b)-lo(b)));
   // Rows by section and ordinal, with their extent along the row axis.
   const rows=new Map<string,{section:string|null;ordinal:number;lo:number;hi:number}>();
