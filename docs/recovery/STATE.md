@@ -10,7 +10,8 @@ PROMOTE only if exact >= 1384, new wrong = 0, accepted-wrong <= 3, dev1-5 loss <
 | A3 PP-OCRv5 re-read | NOT TESTED | same block |
 Step 7 CSP feasibility: NOT TESTED (no promoted arm). Licence list: NOT TESTED (no install). Model sha256: none downloaded.
 A1 note: PSM set with setParameters (page read only, reset to 3). Scratch variant tmp/bakeoff/recognizeX.ts; repo src unchanged.
-Next: owner allows scratch install (tmp/bakeoff only, pinned paddleocr 1.2.1 + onnxruntime-web), then run A2, A3.
+S1b step 0 (2026-12-09): STOPPED. tmp/bakeoff has no package.json and no node_modules. Owner install not done. A2, A3 NOT TESTED. Repo package.json and lockfile unchanged.
+Next: owner runs the install block in PROMPT_S1B_BAKEOFF.md, then /clear and rerun the prompt.
 | Gate | Baseline | Now | Threshold | Status | Evidence |
 |---|---|---|---|---|---|
 | G1 raw + integrated fixture | 16/22 | CI 711940b 22/22; HEAD NOT TESTED (rounds 3-6 changed OCR code) | 22/22 | NOT TESTED at HEAD | CI 48006930467 |
