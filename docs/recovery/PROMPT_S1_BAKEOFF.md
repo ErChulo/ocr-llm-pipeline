@@ -35,6 +35,11 @@ STATE first: "G1 bake-off. Now: A0-A3 on the r5 640 docs."
 7. Promoted arm only: feasibility test under the release CSP in Chromium from file://, with
    workers and threads forced off. Load the model, read one crop. Report PASS or FAIL and
    the single-file HTML size delta. Do not wire it into the app.
+   Airgap checks, same run: (a) model bytes and WASM binary embedded, no CDN path;
+   (b) all network blocked in Chromium, log requests, 0 allowed;
+   (c) the package's own fetch stubbed to throw, engine still reads the crop;
+   (d) list every http:// or https:// string in the built bundle, each one justified.
+   Any FAIL = the arm does not promote.
 8. Licence list: name, version, licence, source URL for each model and library. No copied text.
 9. npm test 479+. Scorer frozen. Update STATE (max 30 lines, fix audit defects 3 and 4).
    Commit STATE.md only. Push. Report in 15 lines. Stop.
