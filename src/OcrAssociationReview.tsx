@@ -1,5 +1,5 @@
 import type { SourceRecord } from './pipeline';
-import { notFoundLabels } from './ocrAssociationRun';
+import { notFoundLabels, notFoundRows } from './ocrAssociationRun';
 
 const box=(b:{x0:number;y0:number;x1:number;y1:number})=>
   [b.x0,b.y0,b.x1,b.y1].map(v=>Math.round(v)).join(', ');
@@ -9,12 +9,16 @@ export default function OcrAssociationReview({records}:{records?:SourceRecord[]}
   const pages=(records??[]).flatMap(record=>record.ocrAssociations?[record.ocrAssociations]:[]);
   if(!pages.length)return null;
   const missing=pages.flatMap(result=>notFoundLabels(result).map(label=>({page:result.page,label})));
+  const missingRows=pages.flatMap(result=>notFoundRows(result).map(m=>({page:result.page,...m})));
   return <>
   {pages.some(result=>result.reason==='no-requested-labels') && <p role="status">
     <strong>No labels requested.</strong> No label-value candidate was returned. Enter requested labels, then attach the document again.
   </p>}
   {missing.length>0 && <ul role="status" aria-label="Requested fields not found">
     {missing.map(m=><li key={m.page+' '+m.label}><strong>Field not found:</strong> {m.label} (page {m.page}). Check the original.</li>)}
+  </ul>}
+  {missingRows.length>0 && <ul role="status" aria-label="Table values not found">
+    {missingRows.map(m=><li key={m.page+' '+m.section+' '+m.label+' '+m.ordinal}><strong>Value not found:</strong> {m.label}, row {m.ordinal+1} (page {m.page}). Check the original.</li>)}
   </ul>}
   <details className="ocr-spatial-diagnostics">
     <summary>OCR label-value associations — not verified</summary>

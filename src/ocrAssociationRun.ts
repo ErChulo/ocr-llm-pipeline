@@ -41,6 +41,25 @@ export function notFoundLabels(result:SpatialAssociations):string[]{
     return !keys.some(key=>found.has(key));
   });
 }
+/**
+ * Table rows with no value for a requested field. The rows of one section share one row index.
+ * A field with no association at a row index that another requested field has is "not found".
+ * A row that no requested field has cannot be seen here (see STATE).
+ */
+export function notFoundRows(result:SpatialAssociations):{label:string;section:string|null;ordinal:number}[]{
+  const asked=new Set((result.requestedLabels??[]).flatMap(l=>aliasesOf(l).map(labelKey)));
+  const rel=result.associations.filter(a=>!asked.size||asked.has(labelKey(a.labelText)));
+  const out:{label:string;section:string|null;ordinal:number}[]=[];
+  for(const section of new Set(rel.map(a=>a.section))){
+    const inSection=rel.filter(a=>a.section===section);
+    const fields=new Map(inSection.map(a=>[a.field,a.labelText.replace(/[:\s]+$/,'')]));
+    const rows=[...new Set(inSection.map(a=>a.ordinal))].sort((x,y)=>x-y);
+    for(const ordinal of Array.from({length:Math.max(...rows)+1},(_,i)=>i))
+      for(const [field,label] of fields)
+        if(!inSection.some(a=>a.field===field&&a.ordinal===ordinal))out.push({label,section,ordinal});
+  }
+  return out;
+}
 /** App boundary: with no requested label the page returns no value and is not read.
  *  Null means labels were requested. The spatial layer itself is not restricted. */
 export function unrequestedPage(page:number,imageWidth:number,imageHeight:number,

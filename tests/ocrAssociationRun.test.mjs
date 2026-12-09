@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createWorker,OEM} from 'tesseract.js';
-import {associateRaster,encodeGrayPng,grayFromRgba,failedAssociations,notFoundLabels,parseRequestedLabels,unrequestedPage} from '../src/ocrAssociationRun.ts';
+import {associateRaster,encodeGrayPng,grayFromRgba,failedAssociations,notFoundLabels,notFoundRows,parseRequestedLabels,unrequestedPage} from '../src/ocrAssociationRun.ts';
 import {recognizeAssociations} from '../src/ocrRecognize.ts';
 import {PENSION_FIELDS} from '../src/ocrAssociate.ts';
 import {rotateQuarter,scaleBilinear,enhance} from '../src/ocrPreprocess.ts';
@@ -161,4 +161,20 @@ test('text-layer imports emit no label-value candidate, with or without requeste
     assert.ok(documents[0].records.length);
     assert.ok(documents[0].records.every(r=>!r.ocrAssociations));
   }
+});
+
+test('a requested table value with no result is reported as not found, by row, in the review view',()=>{
+  const a=(field,labelText,ordinal)=>({field,labelText,ordinal,section:null});
+  const page={...failedAssociations(1,10,10,['Date of Birth','Date of Hire']),associations:[
+    a('date_of_birth','Date of Birth',0),a('date_of_birth','Date of Birth',1),a('date_of_birth','Date of Birth',2),
+    a('hire_date','Date of Hire',0),a('hire_date','Date of Hire',2)]};
+  assert.deepEqual(notFoundRows(page),[{label:'Date of Hire',section:null,ordinal:1}]);
+  // whole label absent: page-level rule; no gap: no row entry
+  assert.deepEqual(notFoundLabels({...page,requestedLabels:['Date of Birth','Date of Hire','Credited Service']}),['Credited Service']);
+  assert.deepEqual(notFoundRows({...page,associations:page.associations.filter(x=>x.ordinal!==1)}).map(x=>x.ordinal),[1,1]);
+  assert.deepEqual(notFoundRows({...page,associations:page.associations.filter(x=>x.ordinal===0)}),[]);
+  assert.deepEqual(notFoundRows(failedAssociations(1,10,10,['DOB'])),[]);
+  const view=read('../src/OcrAssociationReview.tsx');
+  assert.match(view,/Field not found:/);
+  assert.match(view,/Value not found:/);
 });
