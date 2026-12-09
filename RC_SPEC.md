@@ -99,12 +99,28 @@ Separate development fixtures from acceptance fixtures. Freeze the acceptance fi
 Metric	Required result
 Original integrated fixture	22/22
 Original raw OCR fixture	22/22
-Independent spatial association accuracy	≥99%
-Critical-field association accuracy	100%
+Independent spatial association accuracy (see 3.4.1)	≥99%
+Critical-field association accuracy (see 3.4.1)	100%
 Source coordinate integrity	100%
 Existing regression tests	100% PASS
 
 Critical fields include participant identifiers, dates of birth, retirement dates, benefit amounts, and other fields that affect actuarial calculations.
+
+3.4.1 G1 metric amendment (Owner, 2026-12-09, on advisor recommendation)
+
+G1 metric (option 1):
+* Spatial accuracy on true text >= 99%. Method: truth-token replay with the frozen scorer.
+* Accepted-wrong = 0.
+* Every missing or low-confidence value is flagged.
+* End-to-end exact match is reported beside the gate. It is not gated.
+
+G1 critical fields = the supported labels: Date of Birth, DOB, Date of Hire, Credited Service. This replaces the list above for G1 only.
+
+Terms (fixed in every report):
+* missing: no value returned.
+* flagged: value returned with a review flag.
+* accepted-wrong: wrong value, no flag.
+* new wrong: correct in A0, accepted-wrong now.
 
 Report raw and integrated results separately.
 
