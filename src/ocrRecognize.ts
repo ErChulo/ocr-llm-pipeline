@@ -131,6 +131,10 @@ async function rereadValues(associations:Association[],raster:GrayRaster,turn:Ra
   }
   return out;
 }
+/** After the re-read, a value below the re-read confidence stays visible but is flagged for review. */
+function flagLowConfidence(associations:Association[]):Association[]{
+  return associations.map(a=>a.syntaxValid&&a.confidence<VALUE_REREAD_CONFIDENCE?{...a,syntaxValid:false}:a);
+}
 /** Read pixel size from a baseline or progressive JPEG header. Null if absent. */
 export function jpegSize(b:Uint8Array):{width:number;height:number}|null{
   if(b.length<4||b[0]!==0xFF||b[1]!==0xD8)return null;
@@ -210,7 +214,7 @@ export async function recognizeAssociations(args:{
     reason:p.associations.length?reason:'no-requested-label-value',
     turn:p.turn,scale:p.scale,enhanced:p.enhanced,
     associations:imageOps&&raster?
-      await rereadValues(p.associations,raster,p.turn,imageOps,worker,config,measuredTesseractWords):p.associations,
+      flagLowConfidence(await rereadValues(p.associations,raster,p.turn,imageOps,worker,config,measuredTesseractWords)):p.associations,
     passes:summary()});
   if(best.count>=MIN_ASSOCIATIONS)return accept(best,'upright-measured');
   if(!args.orient||!imageOps)return abstain('weak-without-orientation-pass',summary());
