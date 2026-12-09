@@ -40,3 +40,11 @@ STATE first: "G1 bake-off. Now: A0-A3 on the r5 640 docs."
    Commit STATE.md only. Push. Report in 15 lines. Stop.
 Wait for shards with `wait`. No pgrep waiters.
 ```
+
+## Owner decisions (2026-12-09)
+
+| Decision | Answer | Condition |
+|---|---|---|
+| G1 metric | Option 1: spatial accuracy on true text >=99%, accepted-wrong = 0, OCR misses flagged. | Record in `RC_SPEC.md` in Session 2, before v4. Every report also shows end-to-end exact /1432. |
+| `onnxruntime-web` as runtime dependency | Approved only if arm A2 or A3 promotes. | Airgap checks pass, licence list done, size delta reported. Until then it stays in `tmp/bakeoff/`. |
+| Airgap rows | Added to step 7 above and to the OFFLINE gate (Session 6). | |
