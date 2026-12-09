@@ -109,8 +109,13 @@ function segments(lines:Line[]):Seg[]{
     const flush=()=>{if(cur.length){const b=union(cur);
       out.push({words:cur,line:line.idx,x0:b.x0,x1:b.x1,y0:b.y0,y1:b.y1,
         text:cur.map(w=>w.text).join(' ')});cur=[];}};
+    // Adjacent table columns can sit about one text height apart. A gap that is at least
+    // 3 times the usual word gap of the line, and at least 0.8 text heights, ends a segment.
+    const gaps=line.words.slice(1).map((w,i)=>w.bbox.x0-line.words[i].bbox.x1);
+    const usual=median(gaps.filter(g=>g>=0&&g<line.h*0.5))||line.h*0.3;
     for(const w of line.words){
-      if(cur.length&&w.bbox.x0-cur[cur.length-1].bbox.x1>line.h*1.0)flush();
+      const gap=cur.length?w.bbox.x0-cur[cur.length-1].bbox.x1:0;
+      if(cur.length&&(gap>line.h*1.0||(gap>=line.h*0.8&&gap>=usual*3)))flush();
       cur.push(w);
     }
     flush();
