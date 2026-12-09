@@ -6,10 +6,12 @@ Owner step before this session (in a terminal, from `tmp/bakeoff` only):
 cd tmp/bakeoff
 npm init -y
 npm i --save-exact paddleocr@1.2.1 onnxruntime-web@1.23.2
+npm ls --depth=0 > install-check.log 2>&1
 cd ../.. && git status --short
 ```
 
 `git status` must show no change to the repo `package.json` or lockfile.
+The agent cannot read `node_modules` (deny rule). It reads `tmp/bakeoff/install-check.log` instead.
 Reason: a project settings rule denies `npm i` for the agent. The agent obeyed it. The owner installs.
 
 Then `/clear` and paste: `Read docs/recovery/PROMPT_S1B_BAKEOFF.md and follow it.`
@@ -25,8 +27,10 @@ Fixed facts. A0 = 1350/1432, accepted-wrong 3. A1 (page PSM 11) = 1339, lost 65 
 items, dev1-5 loss 8-10%: REJECTED. Do not rerun it. Promote rule is unchanged:
 exact >= 1384, new wrong = 0, accepted-wrong <= 3, dev1-5 loss <= 0.3%.
 
-0. Check tmp/bakeoff/node_modules has paddleocr 1.2.1 and onnxruntime-web 1.23.2.
-   git status: repo package.json and lockfile unchanged. If not, stop and report.
+0. Read tmp/bakeoff/install-check.log. Do not list or read node_modules (deny rule).
+   The log must show paddleocr@1.2.1 and onnxruntime-web@1.23.2. If not, stop and report.
+   git status: repo package.json and lockfile unchanged. Report what the untracked
+   root file tmp.json is (bytes, first 3 lines). Do not delete it.
 1. Models. Official PaddlePaddle sources only. Detector: PP-OCRv5 mobile det (ONNX).
    Recognizer: English mobile recognizer if an official ONNX exists, else the PP-OCRv5
    mobile recognizer (ONNX) with its dictionary. State which. Record sha256 and bytes.
