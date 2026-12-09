@@ -11,7 +11,9 @@ PROMOTE only if exact >= 1384, new wrong = 0, accepted-wrong <= 3, dev1-5 loss <
 Step 7 CSP feasibility: NOT TESTED (no promoted arm). Licence list: NOT TESTED (no install). Model sha256: none downloaded.
 A1 note: PSM set with setParameters (page read only, reset to 3). Scratch variant tmp/bakeoff/recognizeX.ts; repo src unchanged.
 S1b step 0 (2026-12-09): STOPPED. tmp/bakeoff has no package.json and no node_modules. Owner install not done. A2, A3 NOT TESTED. Repo package.json and lockfile unchanged.
-Next: owner runs the install block in PROMPT_S1B_BAKEOFF.md, then /clear and rerun the prompt.
+S1b part 2 (2026-12-09): G1 bake-off part 2. Now: A3, then A2. Step 0 OK: install log shows paddleocr@1.2.1, onnxruntime-web@1.23.2; repo package.json+lock unchanged; tmp.json = 0 bytes (untracked, kept).
+S1b step 1 (2026-12-09): STOPPED. Official HF repos PaddlePaddle/{PP-OCRv5_mobile_det,PP-OCRv5_mobile_rec,en_PP-OCRv5_mobile_rec} hold Paddle format only (inference.json, .pdiparams, .yml). No official ONNX. Nothing downloaded. A2, A3 NOT TESTED. Needs owner decision: paddle2onnx (new tool) or non-official ONNX source.
+Prev next: owner runs the install block in PROMPT_S1B_BAKEOFF.md, then /clear and rerun the prompt.
 | Gate | Baseline | Now | Threshold | Status | Evidence |
 |---|---|---|---|---|---|
 | G1 raw + integrated fixture | 16/22 | CI 711940b 22/22; HEAD NOT TESTED (rounds 3-6 changed OCR code) | 22/22 | NOT TESTED at HEAD | CI 48006930467 |
